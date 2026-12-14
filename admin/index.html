@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Panel de administración · Caribe Promo RD</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+:root{--sea:#0a6e8a;--deep:#0b2f3a;--coral:#e8492b;--coral-d:#c93a1f;--ink:#0b2a33;--mute:#5a727a;--line:#dfe8e9;--soft:#f3f8f8;--bg:#fff;--ok:#1c9d52;--warn:#b7791f}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--soft)}
+h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.01em}h1{font-size:24px}h2{font-size:20px}h3{font-size:16px}
+a{color:var(--sea)}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;border-radius:9px;border:1px solid transparent;background:var(--coral);color:#fff;font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{background:var(--coral-d)}
+.btn.sec{background:#fff;color:var(--ink);border-color:var(--line)}.btn.sec:hover{background:var(--soft)}
+.btn.sea{background:var(--sea)}.btn.sea:hover{background:#085a71}
+.btn.danger{background:#fff;color:#b42318;border-color:#f2c4bf}.btn.danger:hover{background:#fdf0ee}
+.btn.sm{min-height:32px;padding:0 10px;font-size:13px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.ico{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:14px;display:inline-grid;place-items:center;padding:0}
+.ico:hover{background:var(--soft)}
+:focus-visible{outline:3px solid #ffd34d;outline-offset:1px}
+
+/* acceso */
+#login{min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--deep)}
+.lbox{background:#fff;border-radius:16px;max-width:520px;width:100%;padding:28px;display:grid;gap:16px;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}.brand span{color:var(--coral)}
+.brand svg{width:38px;height:38px}
+.help{background:var(--soft);border-radius:10px;padding:12px 14px;font-size:14px}.help ol{margin:6px 0 0;padding-left:20px}.help li{margin:3px 0}
+.err{color:#b42318;font-weight:600}
+
+/* panel */
+#panel{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+nav.side{background:var(--deep);color:#d8eef0;padding:18px 12px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+nav.side .brand{color:#fff;font-size:17px;padding:0 8px 14px}
+nav.side button{all:unset;cursor:pointer;padding:10px 12px;border-radius:9px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+nav.side button:hover{background:rgba(255,255,255,.08)}
+nav.side button.on{background:var(--sea);color:#fff}
+nav.side small{background:rgba(255,255,255,.15);border-radius:99px;padding:0 8px;font-size:12px}
+nav.side .foot{margin-top:auto;display:grid;gap:6px;font-size:13px;padding:8px}
+nav.side .foot a{color:#d8eef0}
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:10px 22px;flex-wrap:wrap}
+.status{font-weight:700;display:flex;align-items:center;gap:8px;margin-right:auto}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--ok)}.dot.dirty{background:var(--warn)}
+#view{padding:22px;max-width:1100px;display:grid;gap:18px;align-content:start}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:14px}
+.card>header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.note{color:var(--mute);font-size:13px;margin:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.fld{display:grid;gap:4px;font-weight:600;font-size:13px;color:var(--mute)}
+.fld input,.fld select,.fld textarea{width:100%;min-height:40px;border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#fff;color:var(--ink);font-weight:400;font-size:15px}
+.fld textarea{min-height:90px;resize:vertical}
+.fld input[readonly]{background:var(--soft);color:var(--mute)}
+.fld.wide{grid-column:1/-1}
+.ck{display:inline-flex;gap:8px;align-items:center;font-weight:600;cursor:pointer;margin-right:14px}
+.ck input{width:18px;height:18px;accent-color:var(--coral)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.toolbar input,.toolbar select{min-height:40px;border:1px solid var(--line);border-radius:9px;padding:0 10px;background:#fff}
+.toolbar input{flex:1;min-width:200px}
+
+.list{display:grid;gap:8px}
+.item{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit}
+.item:hover{border-color:var(--sea)}
+.item img,.thumb{width:84px;height:58px;object-fit:cover;border-radius:8px;background:var(--soft);display:block}
+.item b{display:block}.item .meta{color:var(--mute);font-size:13px}
+.price{font-weight:800;color:var(--coral-d);text-align:right}
+.tag{display:inline-block;border-radius:6px;padding:0 7px;font-size:12px;font-weight:700;background:var(--soft);color:var(--mute);margin-left:6px}
+.tag.hid{background:#fdecc8;color:#7a4b00}.tag.new{background:#d9f6f6;color:#05616a}
+
+.photos{display:flex;gap:10px;flex-wrap:wrap}
+.ph{position:relative;width:150px}
+.ph img{width:150px;height:100px;object-fit:cover;border-radius:10px;display:block;background:var(--soft)}
+.ph .acts{display:flex;gap:4px;margin-top:4px}
+.ph .main{position:absolute;left:6px;top:6px;background:var(--coral);color:#fff;font-size:11px;font-weight:800;border-radius:5px;padding:0 6px}
+.addph{width:150px;height:100px;border:2px dashed var(--line);border-radius:10px;background:none;cursor:pointer;color:var(--mute);font-weight:700}
+.addph:hover{border-color:var(--sea);color:var(--sea)}
+.one{display:flex;gap:12px;align-items:center}
+.one img{width:150px;height:100px;object-fit:cover;border-radius:10px;background:var(--soft)}
+
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.gimg{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.gimg img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;background:var(--soft)}
+.gimg div{padding:8px 10px;font-size:13px;display:grid;gap:4px}
+.gimg .k{font-weight:700;word-break:break-all}
+.gimg .u{color:var(--mute)}
+.gimg .acts{display:flex;gap:6px;flex-wrap:wrap}
+.pick .gimg{cursor:pointer}.pick .gimg:hover{outline:3px solid var(--sea)}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--mute);background:#fff}
+.drop.over{border-color:var(--sea);background:#eef8fa}
+
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:12px}
+.row .acts{display:flex;gap:4px}
+
+#modal{position:fixed;inset:0;background:rgba(6,28,36,.55);display:none;place-items:center;z-index:50;padding:16px}
+#modal.on{display:grid}
+.mbox{background:#fff;border-radius:16px;max-width:900px;width:100%;max-height:88vh;overflow:auto;padding:20px;display:grid;gap:14px}
+.mbox.small{max-width:480px}
+.mbox header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--deep);color:#fff;border-radius:10px;padding:10px 16px;font-weight:600;z-index:60;display:none;max-width:90vw;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#toast.on{display:block}#toast.bad{background:#b42318}
+.busy{position:fixed;inset:0;background:rgba(255,255,255,.6);z-index:70;display:none;place-items:center;font-weight:800;font-size:18px}
+.busy.on{display:grid}
+.menu-btn{display:none}
+@media(max-width:820px){
+ #panel{grid-template-columns:1fr}
+ nav.side{position:fixed;inset:0 auto 0 0;width:240px;z-index:40;transform:translateX(-100%);transition:transform .2s}
+ nav.side.open{transform:none}
+ .menu-btn{display:inline-grid}
+ #view{padding:14px}.top{padding:10px 14px}
+ .item{grid-template-columns:64px minmax(0,1fr)}.item img{width:64px;height:48px}.item .price{grid-column:2;text-align:left}
+}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <form class="lbox" id="lform">
+    <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#0a6e8a"/><circle cx="31" cy="17" r="7" fill="#ffd34d"/><path d="M6 30c6-5 12-5 18 0s12 5 18 0v10a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z" fill="#fff"/></svg><div>Caribe <span>Promo</span> RD · Panel</div></div>
+    <p style="margin:0">Desde aquí controlas todo el contenido del sitio: excursiones, precios, fotos, textos, destinos y preguntas frecuentes.</p>
+    <label class="fld">Clave de acceso (token de GitHub)<input id="tok" type="password" autocomplete="current-password" placeholder="github_pat_…" required></label>
+    <label class="ck"><input type="checkbox" id="remember" checked> Recordar en este equipo</label>
+    <div id="lerr" class="err" role="alert"></div>
+    <button class="btn" type="submit">Entrar</button>
+    <details class="help"><summary><b>¿Cómo obtengo la clave?</b> (una sola vez, 2 minutos)</summary>
+      <ol>
+        <li>Abre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> con tu cuenta de GitHub.</li>
+        <li><b>Token name:</b> Panel Caribe Promo RD. <b>Expiration:</b> la fecha más lejana que te deje.</li>
+        <li><b>Repository access:</b> “Only select repositories” y elige <b>caribe-promo-rd</b>.</li>
+        <li><b>Permissions → Repository permissions → Contents:</b> “Read and write”.</li>
+        <li>Pulsa <b>Generate token</b>, cópialo y pégalo aquí.</li>
+      </ol>
+      <p class="note" style="margin-top:8px">La clave solo da acceso a este sitio y se guarda únicamente en este navegador. No la compartas.</p>
+    </details>
+  </form>
+</div>
+
+<div id="panel" hidden>
+  <nav class="side" id="side">
+    <div class="brand">Caribe <span>Promo</span> RD</div>
+    <button data-view="excursiones">Excursiones <small id="n-exc"></small></button>
+    <button data-view="destinos">Destinos <small id="n-des"></small></button>
+    <button data-view="categorias">Categorías <small id="n-cat"></small></button>
+    <button data-view="fotos">Fotos <small id="n-img"></small></button>
+    <button data-view="textos">Textos y contacto</button>
+    <button data-view="faq">Preguntas frecuentes</button>
+    <div class="foot">
+      <a href="../" target="_blank" rel="noopener">Ver sitio publicado ↗</a>
+      <a href="https://github.com/jfsevilla1981-ops/caribe-promo-rd/commits/main" target="_blank" rel="noopener">Historial de cambios ↗</a>
+      <button class="btn sec sm" data-act="logout">Cerrar sesión</button>
+    </div>
+  </nav>
+  <div>
+    <div class="top">
+      <button class="ico menu-btn" data-act="menu" aria-label="Menú">☰</button>
+      <div class="status"><span class="dot" id="dot"></span><span id="stxt">Sin cambios</span></div>
+      <button class="btn sec" data-act="preview">Vista previa</button>
+      <button class="btn sec" data-act="discard" id="bdiscard">Descartar</button>
+      <button class="btn" data-act="publish" id="bpub">Publicar cambios</button>
+    </div>
+    <main id="view"></main>
+  </div>
+</div>
+
+<div id="modal" role="dialog" aria-modal="true"></div>
+<div id="toast" role="status"></div>
+<div class="busy" id="busy"><span id="busytxt">Guardando…</span></div>
+<input type="file" id="file" accept="image/*" multiple hidden>
+
+<script>
+{
+const OWNER='jfsevilla1981-ops',REPO='caribe-promo-rd',BRANCH='main';
+const API='https://api.github.com/repos/'+OWNER+'/'+REPO;
+const SITE=new URL('../',location.href).href;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60);
+const money=p=>p===0?'Gratis':'US$'+p;
+
+let TOKEN=localStorage.getItem('cpr-token')||sessionStorage.getItem('cpr-token')||'';
+let C=null,ORIG='',DATA_SHA='',IMGS=[];
+const LOCAL_IMG={};           // fotos recién subidas (aún no visibles en el sitio publicado)
+const NEW=new Set();          // claves creadas en esta sesión (su clave se genera del nombre)
+let view='excursiones',sel=null,q='',qd='';
+
+/* ---------- GitHub ---------- */
+async function gh(path,opt={}){
+  const h={Authorization:'Bearer '+TOKEN,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
+  if(opt.body)h['Content-Type']='application/json';
+  const r=await fetch(API+path,{...opt,headers:h,cache:'no-store'});
+  if(!r.ok){let m='';try{m=(await r.json()).message}catch(e){}const e=new Error(m||('Error '+r.status));e.status=r.status;throw e}
+  return r.status===204?null:r.json();
+}
+const dec=b64=>new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+async function readFile(p){const f=await gh('/contents/'+p+'?ref='+BRANCH);return {sha:f.sha,text:dec(f.content)}}
+// Un solo commit con varios archivos. files: [{path, content} | {path, b64} | {path, del:true}]
+async function commit(files,msg){
+  const ref=await gh('/git/ref/heads/'+BRANCH);const head=ref.object.sha;
+  const cm=await gh('/git/commits/'+head);
+  const tree=[];
+  for(const f of files){
+    if(f.del)tree.push({path:f.path,mode:'100644',type:'blob',sha:null});
+    else if(f.b64){const b=await gh('/git/blobs',{method:'POST',body:JSON.stringify({content:f.b64,encoding:'base64'})});tree.push({path:f.path,mode:'100644',type:'blob',sha:b.sha})}
+    else tree.push({path:f.path,mode:'100644',type:'blob',content:f.content});
+  }
+  const t=await gh('/git/trees',{method:'POST',body:JSON.stringify({base_tree:cm.tree.sha,tree})});
+  const c=await gh('/git/commits',{method:'POST',body:JSON.stringify({message:msg,tree:t.sha,parents:[head]})});
+  await gh('/git/refs/heads/'+BRANCH,{method:'PATCH',body:JSON.stringify({sha:c.sha})});
+  return c.sha;
+}
+function parseData(t){const m=t.match(/window\.CPR\s*=\s*([\s\S]*?);\s*$/);if(!m)throw new Error('data.js no tiene el formato esperado');return JSON.parse(m[1])}
+const serialize=o=>'// Contenido de Caribe Promo RD. Se edita desde caribepromord.com/admin/ (panel de administración).\n// Precios en US$ por persona (0 = gratis). Fuentes de precios en FUENTES.md.\nwindow.CPR = '+JSON.stringify(o,null,1)+';\n';
+
+/* ---------- estado ---------- */
+function getP(path){return path.split('.').reduce((o,k)=>o==null?o:o[k],C)}
+function setP(path,v){const ks=path.split('.');const last=ks.pop();const o=ks.reduce((o,k)=>o[k],C);if(v===undefined)delete o[last];else o[last]=v}
+function changed(){
+  try{localStorage.setItem('cpr-borrador',JSON.stringify(C));localStorage.setItem('cpr-borrador-base',DATA_SHA)}catch(e){}
+  status();
+}
+function diffSections(){
+  if(!ORIG)return [];const o=JSON.parse(ORIG);const names={sitio:'textos',destinos:'destinos',categorias:'categorías',excursiones:'excursiones',creditos:'créditos de fotos'};
+  return Object.keys(names).filter(k=>JSON.stringify(o[k])!==JSON.stringify(C[k])).map(k=>names[k]);
+}
+function status(){
+  const d=diffSections();
+  $('dot').classList.toggle('dirty',d.length>0);
+  $('stxt').textContent=d.length?'Cambios sin publicar en: '+d.join(', '):'Todo publicado';
+  $('bpub').disabled=!d.length;$('bdiscard').disabled=!d.length;
+  $('n-exc').textContent=C.excursiones.length;$('n-des').textContent=C.destinos.length;$('n-cat').textContent=C.categorias.length;$('n-img').textContent=IMGS.length;
+}
+function toast(t,bad){const el=$('toast');el.textContent=t;el.className='on'+(bad?' bad':'');clearTimeout(el._t);el._t=setTimeout(()=>el.className='',bad?7000:3500)}
+function busy(t){$('busytxt').textContent=t||'';$('busy').classList.toggle('on',!!t)}
+const imgSrc=k=>LOCAL_IMG[k]||SITE+'img/'+encodeURIComponent(k)+'.webp';
+const destName=k=>(C.destinos.find(d=>d.k===k)||{}).n||'(sin destino)';
+
+/* ---------- acceso ---------- */
+async function start(){
+  busy('Cargando contenido…');
+  try{
+    const repo=await gh('');
+    if(repo.permissions&&!repo.permissions.push)throw Object.assign(new Error('Esta clave no tiene permiso de escritura (Contents: Read and write).'),{status:403});
+    const f=await readFile('data.js');DATA_SHA=f.sha;
+    const pub=parseData(f.text);ORIG=JSON.stringify(pub);
+    const draft=localStorage.getItem('cpr-borrador'),base=localStorage.getItem('cpr-borrador-base');
+    C=pub;
+    if(draft&&draft!==ORIG){
+      if(base===DATA_SHA){C=JSON.parse(draft);setTimeout(()=>toast('Recuperamos tus cambios sin publicar.'),300)}
+      else{localStorage.removeItem('cpr-borrador');setTimeout(()=>toast('El sitio cambió desde tu último borrador; se cargó la versión publicada.'),300)}
+    }
+    await loadImgs();
+    $('login').hidden=true;$('panel').hidden=false;
+    status();render();
+  }catch(e){
+    $('login').hidden=false;$('panel').hidden=true;
+    $('lerr').textContent=e.status===401?'La clave no es válida o ha caducado.':e.status===404?'Esta clave no tiene acceso al repositorio caribe-promo-rd.':'No se pudo entrar: '+e.message;
+    if(e.status===401||e.status===404||e.status===403){localStorage.removeItem('cpr-token');sessionStorage.removeItem('cpr-token')}
+  }finally{busy()}
+}
+async function loadImgs(){
+  const l=await gh('/contents/img?ref='+BRANCH);
+  IMGS=l.filter(f=>/\.webp$/i.test(f.name)).map(f=>({k:f.name.replace(/\.webp$/i,''),sha:f.sha,size:f.size})).sort((a,b)=>a.k.localeCompare(b.k));
+}
+$('lform').addEventListener('submit',ev=>{ev.preventDefault();TOKEN=$('tok').value.trim();
+  if($('remember').checked)localStorage.setItem('cpr-token',TOKEN);else{sessionStorage.setItem('cpr-token',TOKEN);localStorage.removeItem('cpr-token')}
+  $('lerr').textContent='';start()});
+
+/* ---------- campos ---------- */
+const fText=(l,p,o={})=>`<label class="fld ${o.wide?'wide':''}">${l}<input data-p="${p}" ${o.t?`data-t="${o.t}"`:''} type="${o.type||'text'}" ${o.type==='number'?'step="any" min="0"':''} value="${esc(getP(p))}" ${o.ph?`placeholder="${esc(o.ph)}"`:''} ${o.ro?'readonly':''} ${o.re?'data-re':''}></label>`;
+const fArea=(l,p,o={})=>`<label class="fld ${o.wide===false?'':'wide'}">${l}<textarea data-p="${p}" ${o.t?`data-t="${o.t}"`:''} ${o.ph?`placeholder="${esc(o.ph)}"`:''} rows="${o.rows||4}">${esc(o.t==='lines'?(getP(p)||[]).join('\n'):getP(p))}</textarea></label>`;
+const fOne=(l,p)=>`<div class="fld">${l}<div class="one"><img src="${esc(imgSrc(getP(p)))}" alt=""><div style="display:grid;gap:6px"><span class="note">${esc(getP(p)||'Sin foto')}</span><button class="btn sec sm" data-act="pickone" data-p="${p}">Cambiar foto</button></div></div></div>`;
+
+document.addEventListener('input',ev=>{
+  const t=ev.target;if(!t.dataset||!t.dataset.p||!C)return;
+  const p=t.dataset.p,ty=t.dataset.t;let v;
+  if(t.type==='checkbox')v=t.checked?true:undefined;
+  else if(ty==='num'){v=t.value===''?undefined:Math.max(0,+t.value)}
+  else if(ty==='numreq'){v=t.value===''?0:Math.max(0,+t.value)}
+  else if(ty==='lines'){const a=t.value.split('\n').map(s=>s.trim()).filter(Boolean);v=a.length?a:undefined}
+  else v=t.value;
+  setP(p,v);
+  // las claves de elementos nuevos siguen al nombre
+  const m=p.match(/^(excursiones|destinos|categorias)\.(\d+)\.(t|n)$/);
+  if(m){const it=C[m[1]][+m[2]],kf=m[1]==='excursiones'?'id':'k';if(NEW.has(it)){const nk=uniqueKey(m[1],slug(v)||'nuevo',it);renameKey(m[1],it,nk);const ro=document.querySelector(`[data-p="${m[1]}.${m[2]}.${kf}"]`);if(ro)ro.value=nk}}
+  changed();
+  if(t.dataset.re!==undefined)render();
+});
+document.addEventListener('change',ev=>{const t=ev.target;if(t.tagName==='SELECT'&&t.dataset.p)render()});
+function uniqueKey(list,base,self){const kf=list==='excursiones'?'id':'k';let k=base,i=2;while(C[list].some(x=>x!==self&&x[kf]===k))k=base+'-'+i++;return k}
+function renameKey(list,it,nk){
+  const kf=list==='excursiones'?'id':'k',old=it[kf];if(old===nk)return;it[kf]=nk;
+  if(list==='excursiones'){const ids=C.sitio.secciones.famosas.ids;const i=ids.indexOf(old);if(i>=0)ids[i]=nk}
+  if(list==='destinos')C.excursiones.forEach(e=>{if(e.d===old)e.d=nk});
+  if(list==='categorias')C.excursiones.forEach(e=>{const i=e.c.indexOf(old);if(i>=0)e.c[i]=nk});
+}
+
+/* ---------- vistas ---------- */
+function render(){
+  document.querySelectorAll('nav.side [data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===view));
+  $('side').classList.remove('open');
+  const v=$('view');
+  v.innerHTML=({excursiones:sel!=null?excEdit:excList,destinos:sel!=null?desEdit:desList,categorias:sel!=null?catEdit:catList,fotos:photos,textos:texts,faq:faqView})[view]();
+}
+
+function excList(){
+  const s=q.trim().toLowerCase();
+  const l=C.excursiones.map((e,i)=>({e,i})).filter(({e})=>(!qd||e.d===qd)&&(!s||(e.t+' '+e.id+' '+destName(e.d)).toLowerCase().includes(s)));
+  return `<div class="card"><header><div><h1>Excursiones</h1><p class="note">Toca una excursión para editarla. Los cambios se guardan como borrador hasta que pulses “Publicar cambios”.</p></div><button class="btn sea" data-act="newexc">+ Nueva excursión</button></header>
+  <div class="toolbar"><input type="search" id="q" placeholder="Buscar por nombre…" value="${esc(q)}"><select id="qd"><option value="">Todos los destinos</option>${C.destinos.map(d=>`<option value="${esc(d.k)}" ${qd===d.k?'selected':''}>${esc(d.n)}</option>`).join('')}</select></div>
+  <div class="list">${l.map(({e,i})=>`<button class="item" data-act="openexc" data-i="${i}"><img src="${esc(imgSrc(e.img[0]))}" alt="" loading="lazy"><span><b>${esc(e.t||'(sin título)')}${e.oculta?'<span class="tag hid">Oculta</span>':''}${NEW.has(e)?'<span class="tag new">Nueva</span>':''}</b><span class="meta">${esc(destName(e.d))} · ${esc(e.dur||'')}</span></span><span class="price">${e.antes?`<s style="color:var(--mute);font-weight:400">US$${e.antes}</s> `:''}${money(e.p)}</span></button>`).join('')||'<p class="note">No hay excursiones con ese filtro.</p>'}</div></div>`;
+}
+function excEdit(){
+  const i=sel,e=C.excursiones[i],P='excursiones.'+i;
+  if(!e){sel=null;return excList()}
+  return `<div class="toolbar"><button class="btn sec" data-act="back">← Volver a excursiones</button><span style="margin-left:auto"></span><a class="btn sec" href="${SITE}${e.oculta?'?borrador=1':''}#exc-${esc(e.id)}" target="_blank" rel="noopener">Ver en el sitio ↗</a><button class="btn sec" data-act="dupexc">Duplicar</button><button class="btn danger" data-act="delexc">Eliminar</button></div>
+  <div class="card"><h2>${esc(e.t||'Nueva excursión')}</h2>
+   <div class="grid2">
+    ${fText('Nombre de la excursión',P+'.t',{wide:true})}
+    ${fText('Dirección en la web (se crea sola)',P+'.id',{ro:true})}
+    <label class="fld">Destino<select data-p="${P}.d">${C.destinos.map(d=>`<option value="${esc(d.k)}" ${e.d===d.k?'selected':''}>${esc(d.n)}</option>`).join('')}</select></label>
+    ${fText('Precio por persona (US$, 0 = gratis)',P+'.p',{type:'number',t:'numreq'})}
+    ${fText('Precio anterior tachado (opcional, para ofertas)',P+'.antes',{type:'number',t:'num',ph:'Vacío = sin descuento'})}
+    ${fText('Duración',P+'.dur',{ph:'Ej.: 4 horas'})}
+    ${fText('Punto de salida / recogida',P+'.sal',{wide:true})}
+   </div>
+   <div class="fld">Categorías<div>${C.categorias.map(c=>`<label class="ck"><input type="checkbox" data-act="cat" data-k="${esc(c.k)}" ${e.c.includes(c.k)?'checked':''}>${esc(c.n)}</label>`).join('')}</div></div>
+   ${fArea('Descripción (puedes separar párrafos con una línea en blanco)',P+'.x',{rows:5})}
+   ${fArea('Qué incluye (una cosa por línea; si lo dejas vacío se muestra el texto general)',P+'.incluye',{t:'lines',rows:4,ph:'Transporte ida y vuelta\nAlmuerzo buffet\nBebidas'})}
+   <label class="ck"><input type="checkbox" data-p="${P}.oculta" ${e.oculta?'checked':''} data-re> Ocultar del sitio (se guarda pero no se muestra)</label>
+  </div>
+  <div class="card"><header><div><h2>Fotos</h2><p class="note">La primera es la principal (la de la tarjeta). Usa las flechas para cambiar el orden.</p></div></header>
+   <div class="photos">${e.img.map((k,j)=>`<div class="ph">${j===0?'<span class="main">Principal</span>':''}<img src="${esc(imgSrc(k))}" alt=""><div class="acts"><button class="ico" title="Mover antes" data-act="imgmove" data-j="${j}" data-d="-1">←</button><button class="ico" title="Mover después" data-act="imgmove" data-j="${j}" data-d="1">→</button><button class="ico" title="Quitar" data-act="imgdel" data-j="${j}">✕</button></div></div>`).join('')}<button class="addph" data-act="imgadd">+ Añadir foto</button></div></div>`;
+}
+
+function simpleList(kind,title,sub){
+  const L=C[kind];
+  return `<div class="card"><header><div><h1>${title}</h1><p class="note">${sub}</p></div><button class="btn sea" data-act="new" data-kind="${kind}">+ Añadir</button></header>
+  <div class="list">${L.map((d,i)=>{const n=kind==='destinos'?C.excursiones.filter(e=>e.d===d.k).length:C.excursiones.filter(e=>e.c.includes(d.k)).length;
+   return `<div class="item" data-act="open" data-i="${i}" role="button" tabindex="0"><img src="${esc(imgSrc(d.img))}" alt="" loading="lazy"><span><b>${esc(d.n||'(sin nombre)')}${NEW.has(d)?'<span class="tag new">Nuevo</span>':''}</b><span class="meta">${n} excursiones</span></span><span class="acts" style="display:flex;gap:4px"><button class="ico" title="Subir" data-act="move" data-kind="${kind}" data-i="${i}" data-d="-1">↑</button><button class="ico" title="Bajar" data-act="move" data-kind="${kind}" data-i="${i}" data-d="1">↓</button></span></div>`}).join('')}</div></div>`;
+}
+const desList=()=>simpleList('destinos','Destinos','Zonas del país. El orden de esta lista es el orden en la portada y el menú.');
+const catList=()=>simpleList('categorias','Categorías','Tipos de plan que se muestran en la portada y en los filtros.');
+function simpleEdit(kind,label){
+  const i=sel,d=C[kind][i],P=kind+'.'+i;if(!d){sel=null;return render()}
+  return `<div class="toolbar"><button class="btn sec" data-act="back">← Volver</button><span style="margin-left:auto"></span><button class="btn danger" data-act="del" data-kind="${kind}">Eliminar</button></div>
+  <div class="card"><h2>${esc(d.n||label)}</h2><div class="grid2">${fText('Nombre',P+'.n')}${fText('Dirección en la web (se crea sola)',P+'.k',{ro:true})}${kind==='destinos'?fText('Frase corta',P+'.s',{wide:true}):''}</div>${fOne('Foto',P+'.img')}</div>`;
+}
+const desEdit=()=>simpleEdit('destinos','Nuevo destino');
+const catEdit=()=>simpleEdit('categorias','Nueva categoría');
+
+function usage(k){
+  const u=[];if(C.sitio.hero.img===k)u.push('Portada');
+  C.destinos.forEach(d=>d.img===k&&u.push('Destino: '+d.n));C.categorias.forEach(c=>c.img===k&&u.push('Categoría: '+c.n));
+  C.excursiones.forEach(e=>e.img.includes(k)&&u.push(e.t));
+  if(ORIG){const o=JSON.parse(ORIG);if(!u.length&&JSON.stringify([o.sitio.hero,o.destinos,o.categorias,o.excursiones]).includes('"'+k+'"'))u.push('versión publicada');}
+  return u;
+}
+const kb=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.round(n/1024)+' KB';
+function gallery(pick){
+  return `<div class="gallery">${IMGS.map(im=>{const u=usage(im.k);const cr=(C.creditos||[]).find(c=>c.k===im.k);
+   return `<div class="gimg" ${pick?`data-act="picked" data-k="${esc(im.k)}" role="button" tabindex="0"`:''}><img src="${esc(imgSrc(im.k))}" alt="" loading="lazy"><div><span class="k">${esc(im.k)}</span>${pick?'':`<span class="u">${u.length?'En uso: '+esc(u.slice(0,3).join(', '))+(u.length>3?' y '+(u.length-3)+' más':''):'Sin usar'} · ${kb(im.size)}</span><span class="u">${cr?'Crédito: '+esc(cr.au):'Sin crédito (foto propia)'}</span><span class="acts"><button class="btn sec sm" data-act="credit" data-k="${esc(im.k)}">Crédito</button>${u.length?'':`<button class="btn danger sm" data-act="imgremove" data-k="${esc(im.k)}">Borrar</button>`}</span>`}</div></div>`}).join('')}</div>`;
+}
+function photos(){
+  return `<div class="card"><header><div><h1>Fotos</h1><p class="note">Sube fotos nuevas y úsalas en excursiones, destinos, categorías o la portada. Se optimizan solas (formato WebP, máximo 1600 px) y quedan publicadas al momento; tardan 1 o 2 minutos en verse en el sitio.</p></div><button class="btn sea" data-act="upload">+ Subir fotos</button></header>
+  <div class="drop" id="drop">Arrastra fotos aquí o pulsa “Subir fotos”.</div>${gallery(false)}</div>`;
+}
+
+function texts(){
+  const S='sitio',ids=C.sitio.secciones.famosas.ids;
+  const conf=C.sitio.confianza.map((x,i)=>`<div class="row"><div class="grid2">${fText('Título',`${S}.confianza.${i}.t`)}${fText('Texto',`${S}.confianza.${i}.x`)}</div><div class="acts"><button class="ico" data-act="lmove" data-l="sitio.confianza" data-i="${i}" data-d="-1">↑</button><button class="ico" data-act="lmove" data-l="sitio.confianza" data-i="${i}" data-d="1">↓</button><button class="ico" data-act="ldel" data-l="sitio.confianza" data-i="${i}">✕</button></div></div>`).join('');
+  return `<div class="card"><h1>Textos y contacto</h1><p class="note">Todo lo que se lee en el sitio y no es una excursión.</p></div>
+  <div class="card"><h2>Contacto</h2><div class="grid2">${fText('WhatsApp (con código de país, solo números)',S+'.whatsapp',{ph:'Ej.: 18095551234'})}${fText('Correo de ventas',S+'.email',{type:'email',ph:'ventas@caribepromord.com'})}</div><p class="note">Con el WhatsApp puesto, los botones “Reservar por WhatsApp” abren el chat con el mensaje listo.</p></div>
+  <div class="card"><h2>Portada</h2><div class="grid2">${fText('Título grande',S+'.hero.titulo',{wide:true})}${fArea('Texto debajo del título. {excursiones} y {destinos} se cambian solos por los números reales.',S+'.hero.texto',{rows:2})}${fOne('Foto de fondo',S+'.hero.img')}${fText('Descripción de la foto (para Google y accesibilidad)',S+'.hero.alt')}</div></div>
+  <div class="card"><header><h2>Franja de ventajas (debajo de la portada)</h2><button class="btn sec sm" data-act="ladd" data-l="sitio.confianza">+ Añadir</button></header>${conf}</div>
+  <div class="card"><h2>Títulos de las secciones de la portada</h2><div class="grid2">
+   ${fText('Categorías: título',S+'.secciones.categorias.t')}<span></span>
+   ${fText('Ofertas flash: título',S+'.secciones.flash.t')}${fText('Ofertas flash: texto',S+'.secciones.flash.x')}
+   ${fText('Las más famosas: título',S+'.secciones.famosas.t')}${fText('Las más famosas: texto',S+'.secciones.famosas.x')}
+   ${fText('Destinos: título',S+'.secciones.destinos.t')}${fText('Destinos: texto',S+'.secciones.destinos.x')}
+   ${fText('Menos de US$50: título',S+'.secciones.menos50.t')}${fText('Menos de US$50: texto ({n} = cantidad)',S+'.secciones.menos50.x')}
+   ${fText('Preguntas frecuentes: título',S+'.secciones.faq.t')}</div></div>
+  <div class="card"><header><div><h2>Las más famosas del país</h2><p class="note">Excursiones del carrusel destacado de la portada, en este orden.</p></div></header>
+   <div class="list">${ids.map((id,i)=>{const e=C.excursiones.find(x=>x.id===id);return `<div class="row"><span>${e?esc(e.t):'<s>'+esc(id)+'</s> (ya no existe)'}</span><div class="acts"><button class="ico" data-act="lmove" data-l="sitio.secciones.famosas.ids" data-i="${i}" data-d="-1">↑</button><button class="ico" data-act="lmove" data-l="sitio.secciones.famosas.ids" data-i="${i}" data-d="1">↓</button><button class="ico" data-act="ldel" data-l="sitio.secciones.famosas.ids" data-i="${i}">✕</button></div></div>`}).join('')}</div>
+   <div class="toolbar"><select id="famadd"><option value="">Añadir excursión…</option>${C.excursiones.filter(e=>!ids.includes(e.id)).map(e=>`<option value="${esc(e.id)}">${esc(e.t)}</option>`).join('')}</select></div></div>
+  <div class="card"><h2>Ficha de cada excursión</h2><div class="grid2">${fText('Confirmación',S+'.ficha.confirmacion')}${fText('Nota bajo las fotos',S+'.ficha.fotos')}${fArea('“Qué incluye” cuando la excursión no tiene lista propia',S+'.ficha.incluye',{rows:2})}${fArea('Texto de opiniones',S+'.ficha.opiniones',{rows:2})}${fArea('Nota bajo el botón de reserva',S+'.ficha.nota',{rows:2})}</div></div>
+  <div class="card"><h2>Pie de página y créditos</h2><div class="grid2">${fArea('Frase del pie',S+'.pie.texto',{rows:2})}${fArea('Nota de contacto',S+'.pie.nota',{rows:2})}${fArea('Introducción de la página de créditos',S+'.creditosIntro',{rows:2})}</div></div>
+  <div class="card"><h2>Google y redes sociales</h2><div class="grid2">${fText('Título de la página (pestaña y Google)',S+'.seo.titulo',{wide:true})}${fArea('Descripción para Google y al compartir el enlace',S+'.seo.descripcion',{rows:2})}</div><p class="note">La foto al compartir el enlace es la foto de la portada.</p></div>`;
+}
+
+function faqView(){
+  const L=C.sitio.faq;
+  return `<div class="card"><header><div><h1>Preguntas frecuentes</h1><p class="note">Aparecen en la portada y en cada ficha de excursión.</p></div><button class="btn sea" data-act="ladd" data-l="sitio.faq">+ Añadir pregunta</button></header>
+  ${L.map((x,i)=>`<div class="row"><div style="display:grid;gap:8px">${fText('Pregunta',`sitio.faq.${i}.q`)}${fArea('Respuesta',`sitio.faq.${i}.a`,{rows:3})}</div><div class="acts"><button class="ico" data-act="lmove" data-l="sitio.faq" data-i="${i}" data-d="-1">↑</button><button class="ico" data-act="lmove" data-l="sitio.faq" data-i="${i}" data-d="1">↓</button><button class="ico" data-act="ldel" data-l="sitio.faq" data-i="${i}">✕</button></div></div>`).join('')}</div>`;
+}
+
+/* ---------- modales ---------- */
+let modalCb=null;
+function modal(html,cls){$('modal').innerHTML=`<div class="mbox ${cls||''}">${html}</div>`;$('modal').classList.add('on')}
+function closeModal(){$('modal').classList.remove('on');$('modal').innerHTML='';modalCb=null}
+function ask(title,text,okTxt,danger){return new Promise(res=>{modal(`<h2>${esc(title)}</h2><p style="margin:0">${text}</p><div class="toolbar" style="justify-content:flex-end"><button class="btn sec" data-act="mno">Cancelar</button><button class="btn ${danger?'danger':''}" data-act="myes">${esc(okTxt||'Aceptar')}</button></div>`,'small');modalCb=res})}
+function picker(cb){modal(`<header><h2>Elige una foto</h2><span style="display:flex;gap:8px"><button class="btn sea sm" data-act="upload">+ Subir nueva</button><button class="ico" data-act="mclose" aria-label="Cerrar">✕</button></span></header><div class="pick">${gallery(true)}</div>`);modalCb=cb}
+
+/* ---------- fotos ---------- */
+async function toWebp(file){
+  const bmp=await createImageBitmap(file);const s=Math.min(1,1600/Math.max(bmp.width,bmp.height));
+  const cv=document.createElement('canvas');cv.width=Math.round(bmp.width*s);cv.height=Math.round(bmp.height*s);
+  cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height);
+  let b=await new Promise(r=>cv.toBlob(r,'image/webp',.82));
+  if(!b||b.type!=='image/webp')b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.85)); // Safari antiguo no genera WebP; los navegadores la muestran igual
+  return b;
+}
+const toB64=blob=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.readAsDataURL(blob)});
+async function uploadFiles(files){
+  files=[...files].filter(f=>f.type.startsWith('image/'));if(!files.length)return [];
+  busy('Subiendo '+files.length+(files.length>1?' fotos…':' foto…'));
+  try{
+    const out=[],keys=[];
+    for(const f of files){
+      let base=slug(f.name.replace(/\.[^.]+$/,''))||'foto',k=base,i=2;
+      while(IMGS.some(x=>x.k===k)||keys.includes(k))k=base+'-'+i++;
+      const url=await toB64(await toWebp(f));keys.push(k);
+      out.push({path:'img/'+k+'.webp',b64:url.split(',')[1],url,k});
+    }
+    await commit(out.map(({path,b64})=>({path,b64})),'Panel: subir '+(out.length>1?out.length+' fotos':'foto '+out[0].k));
+    out.forEach(o=>{LOCAL_IMG[o.k]=o.url});
+    await loadImgs();status();
+    toast(out.length>1?out.length+' fotos subidas.':'Foto subida.');
+    return keys;
+  }catch(e){toast('No se pudo subir: '+e.message,true);return []}finally{busy()}
+}
+$('file').addEventListener('change',async ev=>{const ks=await uploadFiles(ev.target.files);ev.target.value='';
+  if(modalCb&&$('modal').classList.contains('on')&&$('modal').querySelector('.pick')){if(ks.length){const cb=modalCb;closeModal();cb(ks[0])}}else render()});
+document.addEventListener('dragover',ev=>{const d=ev.target.closest&&ev.target.closest('#drop');if(d){ev.preventDefault();d.classList.add('over')}});
+document.addEventListener('dragleave',ev=>{const d=ev.target.closest&&ev.target.closest('#drop');if(d)d.classList.remove('over')});
+document.addEventListener('drop',async ev=>{const d=ev.target.closest&&ev.target.closest('#drop');if(!d)return;ev.preventDefault();d.classList.remove('over');await uploadFiles(ev.dataTransfer.files);render()});
+
+/* ---------- publicar ---------- */
+const attr=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+function patchHead(h){
+  const s=C.sitio,t=attr(s.seo.titulo),d=attr(s.seo.descripcion),img='https://caribepromord.com/img/'+s.hero.img+'.webp';
+  return h.replace(/<title>[^<]*<\/title>/,`<title>${t}</title>`)
+   .replace(/(<meta name="description" content=")[^"]*"/,`$1${d}"`)
+   .replace(/(<meta property="og:title" content=")[^"]*"/,`$1${t}"`)
+   .replace(/(<meta property="og:description" content=")[^"]*"/,`$1${d}"`)
+   .replace(/(<meta property="og:image" content=")[^"]*"/,`$1${attr(img)}"`);
+}
+function problems(){
+  const p=[],ids=new Set();
+  C.excursiones.forEach(e=>{if(!e.t)p.push('Hay una excursión sin nombre.');if(ids.has(e.id))p.push('Dos excursiones tienen la misma dirección: '+e.id);ids.add(e.id);
+    if(!C.destinos.some(d=>d.k===e.d))p.push(`“${e.t}” no tiene destino.`);if(!e.img.length)p.push(`“${e.t}” no tiene fotos.`);if(typeof e.p!=='number'||isNaN(e.p))p.push(`“${e.t}” no tiene precio.`)});
+  C.destinos.forEach(d=>{if(!d.n)p.push('Hay un destino sin nombre.')});C.categorias.forEach(c=>{if(!c.n)p.push('Hay una categoría sin nombre.')});
+  return [...new Set(p)];
+}
+async function publish(){
+  const pr=problems();if(pr.length){modal(`<h2>Revisa esto antes de publicar</h2><ul>${pr.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="toolbar" style="justify-content:flex-end"><button class="btn" data-act="mclose">Entendido</button></div>`,'small');return}
+  const sec=diffSections();
+  busy('Publicando…');
+  try{
+    const cur=await readFile('data.js');
+    if(cur.sha!==DATA_SHA){busy();const ok=await ask('El contenido cambió en otro lugar','Alguien (u otra pestaña) publicó cambios después de que abriste el panel. Si publicas ahora, tu versión los reemplaza.','Publicar mi versión',true);if(!ok)return;busy('Publicando…')}
+    const files=[{path:'data.js',content:serialize(C)}];
+    for(const p of ['index.html','404.html']){const f=await readFile(p);const n=patchHead(f.text);if(n!==f.text)files.push({path:p,content:n})}
+    await commit(files,'Panel: actualizar '+sec.join(', '));
+    const f=await readFile('data.js');DATA_SHA=f.sha;ORIG=JSON.stringify(C);NEW.clear();
+    localStorage.removeItem('cpr-borrador');status();render();
+    toast('¡Publicado! Los cambios se verán en el sitio en 1 o 2 minutos.');
+  }catch(e){toast('No se pudo publicar: '+e.message,true)}finally{busy()}
+}
+
+/* ---------- acciones ---------- */
+function newExc(){const e={id:'',t:'',d:qd||C.destinos[0]?.k||'',c:[],p:0,dur:'',img:[],sal:'',x:''};NEW.add(e);e.id=uniqueKey('excursiones','nueva-excursion',e);C.excursiones.push(e);sel=C.excursiones.length-1;changed();render();document.querySelector('[data-p$=".t"]')?.focus()}
+const A={
+  async logout(){localStorage.removeItem('cpr-token');sessionStorage.removeItem('cpr-token');location.reload()},
+  menu(){$('side').classList.toggle('open')},
+  preview(){try{localStorage.setItem('cpr-borrador',JSON.stringify(C))}catch(e){}window.open(SITE+'?borrador=1','_blank','noopener')},
+  async discard(){if(await ask('¿Descartar los cambios?','Se perderán todos los cambios que no has publicado.','Descartar',true)){C=JSON.parse(ORIG);NEW.clear();sel=null;localStorage.removeItem('cpr-borrador');status();render()}},
+  publish,
+  back(){sel=null;render()},
+  newexc:newExc,
+  openexc(t){sel=+t.dataset.i;render();scrollTo(0,0)},
+  async delexc(){const e=C.excursiones[sel];if(!await ask('¿Eliminar excursión?',`Se eliminará “${esc(e.t)}”. Si solo quieres quitarla un tiempo, mejor márcala como oculta.`,'Eliminar',true))return;
+    C.excursiones.splice(sel,1);const ids=C.sitio.secciones.famosas.ids;const i=ids.indexOf(e.id);if(i>=0)ids.splice(i,1);sel=null;changed();render()},
+  dupexc(){const e=JSON.parse(JSON.stringify(C.excursiones[sel]));e.t+=' (copia)';NEW.add(e);e.id=uniqueKey('excursiones',slug(e.t),e);C.excursiones.splice(sel+1,0,e);sel++;changed();render()},
+  cat(t){const e=C.excursiones[sel];const k=t.dataset.k;if(t.checked){if(!e.c.includes(k))e.c.push(k)}else e.c=e.c.filter(x=>x!==k);changed()},
+  imgmove(t){const a=C.excursiones[sel].img,j=+t.dataset.j,k=j+(+t.dataset.d);if(k<0||k>=a.length)return;[a[j],a[k]]=[a[k],a[j]];changed();render()},
+  imgdel(t){C.excursiones[sel].img.splice(+t.dataset.j,1);changed();render()},
+  imgadd(){picker(k=>{const a=C.excursiones[sel].img;if(!a.includes(k))a.push(k);changed();render()})},
+  pickone(t){const p=t.dataset.p;picker(k=>{setP(p,k);changed();render()})},
+  picked(t){const cb=modalCb;closeModal();cb&&cb(t.dataset.k)},
+  upload(){$('file').click()},
+  mclose:closeModal,
+  myes(){const cb=modalCb;closeModal();cb&&cb(true)},
+  mno(){const cb=modalCb;closeModal();cb&&cb(false)},
+  open(t){if(t.closest('[data-act="move"]'))return;sel=+t.dataset.i;render()},
+  move(t){const L=C[t.dataset.kind],i=+t.dataset.i,k=i+(+t.dataset.d);if(k<0||k>=L.length)return;[L[i],L[k]]=[L[k],L[i]];changed();render()},
+  new(t){const kind=t.dataset.kind;const it={k:'',n:'',img:IMGS[0]?.k||''};if(kind==='destinos')it.s='';NEW.add(it);it.k=uniqueKey(kind,kind==='destinos'?'nuevo-destino':'nueva-categoria',it);C[kind].push(it);sel=C[kind].length-1;changed();render()},
+  async del(t){const kind=t.dataset.kind,d=C[kind][sel];
+    const n=kind==='destinos'?C.excursiones.filter(e=>e.d===d.k).length:C.excursiones.filter(e=>e.c.includes(d.k)).length;
+    if(kind==='destinos'&&n){modal(`<h2>No se puede eliminar todavía</h2><p>“${esc(d.n)}” tiene ${n} excursiones. Cámbialas de destino o elimínalas primero.</p><div class="toolbar" style="justify-content:flex-end"><button class="btn" data-act="mclose">Entendido</button></div>`,'small');return}
+    if(!await ask('¿Eliminar?',`Se eliminará “${esc(d.n)}”${n?` y se quitará de ${n} excursiones`:''}.`,'Eliminar',true))return;
+    if(kind==='categorias')C.excursiones.forEach(e=>e.c=e.c.filter(x=>x!==d.k));
+    C[kind].splice(sel,1);sel=null;changed();render()},
+  lmove(t){const L=getP(t.dataset.l),i=+t.dataset.i,k=i+(+t.dataset.d);if(k<0||k>=L.length)return;[L[i],L[k]]=[L[k],L[i]];changed();render()},
+  ldel(t){getP(t.dataset.l).splice(+t.dataset.i,1);changed();render()},
+  ladd(t){const l=t.dataset.l;getP(l).push(l==='sitio.faq'?{q:'',a:''}:{t:'',x:''});changed();render()},
+  credit(t){const k=t.dataset.k;C.creditos=C.creditos||[];const c=C.creditos.find(x=>x.k===k)||{k,t:'',au:'',lic:'',url:''};
+    modal(`<header><h2>Crédito de la foto ${esc(k)}</h2><button class="ico" data-act="mclose">✕</button></header><p class="note">Solo hace falta para fotos de otras personas (por ejemplo, de Wikimedia). Deja el autor vacío si la foto es tuya.</p>
+    <div class="grid2"><label class="fld">Autor<input id="cr-au" value="${esc(c.au)}"></label><label class="fld">Licencia<input id="cr-lic" value="${esc(c.lic)}" placeholder="CC BY-SA 4.0"></label><label class="fld wide">Título de la foto original<input id="cr-t" value="${esc(c.t)}"></label><label class="fld wide">Enlace al original<input id="cr-url" value="${esc(c.url)}" placeholder="https://"></label></div>
+    <div class="toolbar" style="justify-content:flex-end"><button class="btn sec" data-act="mclose">Cancelar</button><button class="btn" data-act="crsave" data-k="${esc(k)}">Guardar</button></div>`,'small')},
+  crsave(t){const k=t.dataset.k,v={k,t:$('cr-t').value.trim(),lic:$('cr-lic').value.trim(),au:$('cr-au').value.trim(),url:$('cr-url').value.trim()};
+    C.creditos=(C.creditos||[]).filter(x=>x.k!==k);if(v.au){if(!v.t)v.t=k;C.creditos.push(v);C.creditos.sort((a,b)=>a.k.localeCompare(b.k))}closeModal();changed();render()},
+  async imgremove(t){const k=t.dataset.k;if(usage(k).length)return;
+    if(!await ask('¿Borrar la foto?',`La foto “${esc(k)}” se borrará del sitio ahora mismo.`,'Borrar',true))return;
+    busy('Borrando foto…');try{await commit([{path:'img/'+k+'.webp',del:true}],'Panel: borrar foto '+k);delete LOCAL_IMG[k];C.creditos=(C.creditos||[]).filter(x=>x.k!==k);await loadImgs();changed();render();toast('Foto borrada.')}catch(e){toast('No se pudo borrar: '+e.message,true)}finally{busy()}},
+};
+document.addEventListener('click',ev=>{
+  const v=ev.target.closest('[data-view]');if(v){view=v.dataset.view;sel=null;render();scrollTo(0,0);return}
+  const t=ev.target.closest('[data-act]');if(!t)return;
+  if(t.dataset.act==='open'&&ev.target.closest('[data-act="move"]'))return A.move(ev.target.closest('[data-act="move"]'));
+  if(t.tagName!=='INPUT')ev.preventDefault();
+  A[t.dataset.act]&&A[t.dataset.act](t);
+});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('modal').classList.contains('on')){const cb=modalCb,wasAsk=!!$('modal').querySelector('[data-act=myes]');closeModal();if(cb&&wasAsk)cb(false)}
+  if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches('[role=button][data-act]')){ev.preventDefault();ev.target.click()}});
+document.addEventListener('input',ev=>{if(ev.target.id==='q'){q=ev.target.value;const pos=ev.target.selectionStart;render();const n=$('q');n.focus();n.setSelectionRange(pos,pos)}});
+document.addEventListener('change',ev=>{if(ev.target.id==='qd'){qd=ev.target.value;render()}if(ev.target.id==='famadd'&&ev.target.value){C.sitio.secciones.famosas.ids.push(ev.target.value);changed();render()}});
+window.addEventListener('beforeunload',ev=>{if(C&&diffSections().length){ev.preventDefault();ev.returnValue=''}});
+
+if(TOKEN)start();
+}
+</script>
+</body>
+</html>

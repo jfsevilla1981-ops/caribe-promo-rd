@@ -196,18 +196,24 @@ footer .logo b{color:#fff}
 <button class="wafloat" id="wa" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.4z"/></svg></button>
 
 <footer><div class="wrap">
-  <div><a class="logo" href="#" data-home><b>Caribe <span>Promo</span><i>RD</i></b></a><p>Las excursiones más famosas de República Dominicana al precio más bajo.</p></div>
+  <div><a class="logo" href="#" data-home><b>Caribe <span>Promo</span><i>RD</i></b></a><p id="fdesc"></p></div>
   <div><b>Destinos</b><p id="fdest"></p></div>
   <div><b>Ayuda</b><p><a href="#ayuda">Preguntas frecuentes</a><br><a href="#ofertas">Ofertas</a><br><a href="#excursiones">Todas las excursiones</a><br><a href="#creditos">Créditos de fotos</a></p></div>
-  <div><b>Contacto</b><p>WhatsApp: número por confirmar<br>Correo: por confirmar</p><p class="note" style="color:#a9c3c8">Cada solicitud se confirma por WhatsApp antes de pagar.</p></div>
+  <div><b>Contacto</b><p id="fcont"></p><p class="note" style="color:#a9c3c8" id="fnote"></p></div>
 </div></footer>
 
 <script src="data.js"></script>
 <script>
 {
-const WA_NUM=''; // número de WhatsApp en formato internacional, p. ej. '18095551234'
+// Todo el contenido viene de data.js (window.CPR), que se edita desde /admin/.
+// Vista previa del panel: index.html?borrador=1 usa el borrador guardado en este navegador.
+let CPR=window.CPR;
+if(/[?&]borrador=1/.test(location.search)){try{const b=JSON.parse(localStorage.getItem('cpr-borrador')||'null');if(b&&b.sitio){CPR=b;document.body.insertAdjacentHTML('afterbegin','<div class="preview">Vista previa del borrador: estos cambios aún no están publicados</div>')}}catch(e){}}
+const S=CPR.sitio;
+const WA_NUM=String(S.whatsapp||'').replace(/\D/g,'');
 const waOpen=t=>{if(WA_NUM){location.href='https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(t);return true}return false};
-const D=window.DESTINOS,C=window.CATEGORIAS,E=window.EXCURSIONES;
+const D=CPR.destinos,C=CPR.categorias,E=CPR.excursiones.filter(e=>!e.oculta&&D.some(d=>d.k===e.d));
+const tpl=(t,v)=>String(t||'').replace(/\{(\w+)\}/g,(m,k)=>k in v?v[k]:m);
 const app=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dn=k=>(D.find(d=>d.k===k)||{}).n||'';
@@ -229,19 +235,15 @@ function card(e){
 }
 
 function trust(){
-  const t=[['Precios comparados','La opción más barata de cada excursión famosa'],['Promos cada día','Descuentos y súper precios desde US$10'],['Reserva por WhatsApp','Te confirmamos fecha y recogida antes de pagar'],['Respuesta rápida','Un asesor dominicano te atiende en español']];
-  return `<div class="trust"><div class="wrap">${t.map(([a,b],i)=>`<div><svg viewBox="0 0 34 34" aria-hidden="true">${TICON[i]}</svg><span><b>${a}</b>${b}</span></div>`).join('')}</div></div>`;
+  const t=(S.confianza||[]).filter(x=>x.t||x.x);if(!t.length)return '';
+  return `<div class="trust"><div class="wrap">${t.map((x,i)=>`<div><svg viewBox="0 0 34 34" aria-hidden="true">${TICON[i%TICON.length]}</svg><span><b>${esc(x.t)}</b>${esc(x.x)}</span></div>`).join('')}</div></div>`;
 }
 
 function rail(id,list){return `<div class="rail" id="${id}">${list.map(card).join('')}</div>`}
 function railNav(id){return `<div class="railnav"><button data-rail="${id}" data-dir="-1" aria-label="Anterior">‹</button><button data-rail="${id}" data-dir="1" aria-label="Siguiente">›</button></div>`}
 
 function faq(){
-  const q=[['¿El precio publicado ya es mi reserva?','No. Es el precio de referencia más bajo que encontramos. Al enviar tu solicitud te confirmamos por WhatsApp el precio final según fecha, personas y hotel, y solo entonces pagas.'],
-  ['¿Incluye recogida en el hotel?','Depende de la excursión y de la zona. En cada ficha aparece desde dónde sale; si tu hotel queda lejos te avisamos del suplemento antes de reservar.'],
-  ['¿Cómo pago?','Te enviamos las opciones de pago al confirmar la disponibilidad.'],
-  ['¿Por qué son tan baratas?','Comparamos los operadores de cada destino y publicamos la opción más económica de cada excursión famosa.']];
-  return `<div class="faq">${q.map(([a,b])=>`<details><summary>${a}</summary><p>${b}</p></details>`).join('')}</div>`;
+  return `<div class="faq">${(S.faq||[]).map(x=>`<details><summary>${esc(x.q)}</summary><p>${esc(x.a)}</p></details>`).join('')}</div>`;
 }
 
 function msLeft(){const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);return m-n}
@@ -249,23 +251,23 @@ function home(){
   const day=new Date();const off=(day.getFullYear()*372+day.getMonth()*31+day.getDate())%E.length;
   const flash=[...E].sort((a,b)=>((E.indexOf(a)*7+off)%E.length)-((E.indexOf(b)*7+off)%E.length)).slice(0,8);
   const under=E.filter(e=>e.p<50).sort((a,b)=>a.p-b.p);
-  const famous=['isla-saona','cayo-levantado','damajagua','isla-catalina','santo-domingo-dia','ballenas-cayo-levantado','salto-el-limon','buggy-punta-cana'].map(i=>E.find(e=>e.id===i));
-  return `<section class="hero" style="padding:0"><div class="bgart"><img src="img/${window.HERO}.webp" alt="Playa de Isla Saona"></div><div class="wrap">
-    <h1>Excursiones en República Dominicana al precio más bajo</h1>
-    <p>${E.length} excursiones famosas en ${D.length} destinos, desde US$10. Compara, elige y reserva por WhatsApp.</p>
+  const SE=S.secciones;const famous=(SE.famosas.ids||[]).map(i=>E.find(e=>e.id===i)).filter(Boolean);
+  return `<section class="hero" style="padding:0"><div class="bgart"><img src="img/${esc(S.hero.img)}.webp" alt="${esc(S.hero.alt)}"></div><div class="wrap">
+    <h1>${esc(S.hero.titulo)}</h1>
+    <p>${esc(tpl(S.hero.texto,{excursiones:E.length,destinos:D.length}))}</p>
     <form class="finder" id="finder"><label>Destino<select id="fdst"><option value="">Toda la República Dominicana</option>${D.map(d=>`<option value="${d.k}">${esc(d.n)}</option>`).join('')}</select></label>
     <label>Tipo de plan<select id="fcat"><option value="">Cualquiera</option>${C.map(c=>`<option value="${c.k}">${esc(c.n)}</option>`).join('')}</select></label>
     <label>Presupuesto<select id="fmax"><option value="200">Sin límite</option><option value="30">Hasta US$30</option><option value="50">Hasta US$50</option><option value="75">Hasta US$75</option></select></label>
     <button class="btn">Buscar</button></form>
   </div></section>${trust()}
-  <section><div class="wrap"><div class="head"><div><h2>¿Qué te apetece hacer?</h2></div></div>
+  <section><div class="wrap"><div class="head"><div><h2>${esc(SE.categorias.t)}</h2></div></div>
     <div class="icons">${C.map(c=>`<a href="#cat-${c.k}">${ph(c.img,c.n)}<span>${esc(c.n)}</span></a>`).join('')}</div></div></section>
-  <section class="flash"><div class="wrap"><div class="head"><div><h2>Ofertas flash de hoy</h2><p>Nuevas promos cada día. Cambian en</p><div class="clock" id="clock"></div></div>${railNav('r-flash')}</div>${rail('r-flash',flash)}</div></section>
-  <section><div class="wrap"><div class="head"><div><h2>Las más famosas del país</h2><p>Las excursiones que todo el mundo quiere hacer, en su versión más económica.</p></div>${railNav('r-fam')}</div>${rail('r-fam',famous)}</div></section>
-  <section class="band"><div class="wrap"><div class="head"><div><h2>Destinos</h2><p>Explora por zona.</p></div><a href="#excursiones">Ver todo →</a></div>
-    <div class="dests">${D.map(d=>{const g=E.filter(e=>e.d===d.k);return `<a class="dest" href="#destino-${d.k}">${ph(d.img,d.n)}<div><h3>${esc(d.n)}</h3><small>${g.length} excursiones · desde ${money(Math.min(...g.map(e=>e.p)))}</small></div></a>`}).join('')}</div></div></section>
-  <section><div class="wrap"><div class="head"><div><h2>Por menos de US$50</h2><p>${under.length} planes para disfrutar sin gastar de más.</p></div><a href="#cat-menos50">Ver todas →</a></div><div class="grid">${under.slice(0,8).map(card).join('')}</div></div></section>
-  <section class="warm" id="ayuda"><div class="wrap"><div class="head"><h2>Preguntas frecuentes</h2></div>${faq()}</div></section>`;
+  <section class="flash"><div class="wrap"><div class="head"><div><h2>${esc(SE.flash.t)}</h2><p>${esc(SE.flash.x)}</p><div class="clock" id="clock"></div></div>${railNav('r-flash')}</div>${rail('r-flash',flash)}</div></section>
+  ${famous.length?`<section><div class="wrap"><div class="head"><div><h2>${esc(SE.famosas.t)}</h2><p>${esc(SE.famosas.x)}</p></div>${railNav('r-fam')}</div>${rail('r-fam',famous)}</div></section>`:''}
+  <section class="band"><div class="wrap"><div class="head"><div><h2>${esc(SE.destinos.t)}</h2><p>${esc(SE.destinos.x)}</p></div><a href="#excursiones">Ver todo →</a></div>
+    <div class="dests">${D.map(d=>{const g=E.filter(e=>e.d===d.k);if(!g.length)return '';return `<a class="dest" href="#destino-${d.k}">${ph(d.img,d.n)}<div><h3>${esc(d.n)}</h3><small>${g.length} excursiones · desde ${money(Math.min(...g.map(e=>e.p)))}</small></div></a>`}).join('')}</div></div></section>
+  <section><div class="wrap"><div class="head"><div><h2>${esc(SE.menos50.t)}</h2><p>${esc(tpl(SE.menos50.x,{n:under.length}))}</p></div><a href="#cat-menos50">Ver todas →</a></div><div class="grid">${under.slice(0,8).map(card).join('')}</div></div></section>
+  <section class="warm" id="ayuda"><div class="wrap"><div class="head"><h2>${esc(SE.faq.t)}</h2></div>${faq()}</div></section>`;
 }
 
 function filtered(){
@@ -290,16 +292,16 @@ function listPage(title){
 
 function detail(e){
   const rel=E.filter(x=>x.id!==e.id&&(x.d===e.d||x.c.some(c=>e.c.includes(c)))).slice(0,4);
-  const dimg=D.find(d=>d.k===e.d).img;const pool=[...new Set([...e.img,dimg,...E.filter(x=>x.d===e.d&&x.id!==e.id).flatMap(x=>x.img)])];
+  const dimg=(D.find(d=>d.k===e.d)||{}).img;const pool=[...new Set([...e.img,...(dimg?[dimg]:[]),...E.filter(x=>x.d===e.d&&x.id!==e.id).flatMap(x=>x.img)])];
   return `<div class="wrap"><div class="crumbs"><a data-home>Inicio</a> / <a href="#destino-${e.d}">${esc(dn(e.d))}</a> / <span>${esc(e.t)}</span></div>
   <div class="dtop"><div><span class="loc">${esc(dn(e.d))}</span><h1>${esc(e.t)}</h1></div><button class="btn ghost" data-fav="${e.id}" aria-pressed="${fav.includes(e.id)}">${fav.includes(e.id)?'♥ Guardada':'♡ Guardar'}</button></div>
-  <div class="mosaic">${pool.slice(0,3).map((im,i)=>`<div>${ph(im,e.t+(i?' · '+dn(e.d):''))}</div>`).join('')}</div><p class="note" style="margin-top:6px">Fotos de referencia del destino.</p>
+  <div class="mosaic">${pool.slice(0,3).map((im,i)=>`<div>${ph(im,e.t+(i?' · '+dn(e.d):''))}</div>`).join('')}</div>${S.ficha.fotos?`<p class="note" style="margin-top:6px">${esc(S.ficha.fotos)}</p>`:''}
   <div class="detail"><div>
-    <div class="facts"><div><b>Duración</b>${esc(e.dur)}</div><div><b>Salida</b>${esc(e.sal)}</div><div><b>Confirmación</b>Por WhatsApp antes de pagar</div></div>
-    <div class="block"><h2>Descripción</h2><p style="font-size:17px;margin:0">${esc(e.x)}</p></div>
-    <div class="block"><h2>Qué incluye</h2><p class="note" style="font-size:15px">Se detalla al confirmar con el operador: transporte, comida, bebidas y equipo varían según la opción.</p></div>
+    <div class="facts"><div><b>Duración</b>${esc(e.dur)}</div><div><b>Salida</b>${esc(e.sal)}</div><div><b>Confirmación</b>${esc(S.ficha.confirmacion)}</div></div>
+    <div class="block"><h2>Descripción</h2>${String(e.x||'').split(/\n+/).map(p=>`<p style="font-size:17px;margin:0 0 10px">${esc(p)}</p>`).join('')}</div>
+    <div class="block"><h2>Qué incluye</h2>${e.incluye&&e.incluye.length?`<ul>${e.incluye.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:`<p class="note" style="font-size:15px">${esc(S.ficha.incluye)}</p>`}</div>
     <div class="block"><h2>Punto de salida</h2><p style="margin:0">${esc(e.sal)}</p></div>
-    <div class="block"><h2>Opiniones</h2><p class="note" style="font-size:15px">Todavía no hay opiniones de clientes de Caribe Promo RD para esta excursión.</p></div>
+    <div class="block"><h2>Opiniones</h2><p class="note" style="font-size:15px">${esc(S.ficha.opiniones)}</p></div>
     <div class="block"><h2>Preguntas frecuentes</h2>${faq()}</div>
   </div>
   <aside><form class="book" data-book="${e.id}"><div class="pr">${e.p===0?'<b>Gratis</b><small>propina voluntaria</small>':`<small>Desde</small>${e.antes?`<s>US$${e.antes}</s>`:''}<b>${money(e.p)}</b><small>por persona</small>`}</div>
@@ -307,13 +309,13 @@ function detail(e){
     <label>Hotel o punto de recogida<input name="hotel" placeholder="Ej.: hotel en Bávaro"></label>
     <div class="total"><span>Total estimado</span><span id="tot">${money(e.p*2)}</span></div>
     <button class="btn wa" type="submit">Reservar por WhatsApp</button>
-    <p class="note">No pagas nada ahora. Te confirmamos disponibilidad y precio final.</p><div class="out" role="status"></div></form></aside></div></div>
+    <p class="note">${esc(S.ficha.nota)}</p><div class="out" role="status"></div></form></aside></div></div>
   <section class="band"><div class="wrap"><div class="head"><h2>También te puede gustar</h2></div><div class="grid">${rel.map(card).join('')}</div></div></section>`;
 }
 
 function favs(){const l=E.filter(e=>fav.includes(e.id));return `<section><div class="wrap"><div class="crumbs"><a data-home>Inicio</a> / <span>Favoritas</span></div><h1 style="font-size:clamp(30px,4.4vw,44px);margin:6px 0 20px">Tus favoritas</h1>${l.length?`<div class="grid">${l.map(card).join('')}</div>`:'<p class="empty">Toca el corazón de una excursión para guardarla aquí.</p>'}</div></section>`}
 
-function credits(){return `<section><div class="wrap"><div class="crumbs"><a data-home>Inicio</a> / <span>Créditos de fotos</span></div><h1 style="font-size:clamp(28px,4vw,40px);margin:6px 0 16px">Créditos de fotos</h1><p class="note" style="font-size:15px;margin-bottom:16px">Fotos de Wikimedia Commons con licencia libre. Haz clic para ver el original y su licencia.</p><ul>${window.CREDITOS.map(c=>`<li><a href="${esc(c.url)}">${esc(c.t)}</a> · ${esc(c.au)} · ${esc(c.lic)}</li>`).join('')}</ul></div></section>`}
+function credits(){return `<section><div class="wrap"><div class="crumbs"><a data-home>Inicio</a> / <span>Créditos de fotos</span></div><h1 style="font-size:clamp(28px,4vw,40px);margin:6px 0 16px">Créditos de fotos</h1><p class="note" style="font-size:15px;margin-bottom:16px">${esc(S.creditosIntro||'')}</p><ul>${(CPR.creditos||[]).map(c=>`<li><a href="${esc(c.url)}">${esc(c.t)}</a> · ${esc(c.au)} · ${esc(c.lic)}</li>`).join('')}</ul></div></section>`}
 let tick;
 function route(){
   clearInterval(tick);
@@ -333,7 +335,9 @@ function route(){
   if(!(h==='ayuda'))window.scrollTo(0,0);else document.getElementById('ayuda')?.scrollIntoView();
 }
 
-document.getElementById('fdest').innerHTML=D.map(d=>`<a href="#destino-${d.k}">${esc(d.n)}</a>`).join('<br>');
+document.getElementById('fdesc').textContent=S.pie.texto;document.getElementById('fnote').textContent=S.pie.nota;
+document.getElementById('fcont').innerHTML='WhatsApp: '+(WA_NUM?`<a href="https://wa.me/${WA_NUM}">+${WA_NUM}</a>`:'número por confirmar')+'<br>Correo: '+(S.email?`<a href="mailto:${esc(S.email)}">${esc(S.email)}</a>`:'por confirmar');
+document.getElementById('fdest').innerHTML=D.filter(d=>E.some(e=>e.d===d.k)).map(d=>`<a href="#destino-${d.k}">${esc(d.n)}</a>`).join('<br>');
 document.getElementById('hsearch').addEventListener('submit',ev=>{ev.preventDefault();F={...F,q:document.getElementById('hq').value,dest:[],cat:[]};if(location.hash==='#excursiones')route();else location.hash='excursiones'});
 document.addEventListener('submit',ev=>{
   const f=ev.target;
