@@ -30,7 +30,7 @@ function page(L,is404){
 <script>/* Si el visitante ya eligió otro idioma, se abre directamente en ese idioma (conservando ?ref= y la sección). */try{var l=localStorage.getItem('cpr-lang'),P=${P};if(l&&P[l]&&l!==document.documentElement.lang&&!/[?&]borrador=1/.test(location.search)){window.CPR_REDIR=1;location.replace(P[l]+location.search+location.hash)}}catch(e){}</script>
 <link rel="canonical" href="${url}">
 ${alt}
-<link rel="icon" href="/img/caribe-promo-logo.webp" type="image/webp">
+<link rel="icon" href="/img/caribe-promo-favicon.webp" type="image/webp">
 <meta name="theme-color" content="#003875">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Caribe Promo RD"><meta property="og:locale" content="${OG[L.k]}">
 <meta property="og:title" content="${t}">

@@ -10,7 +10,7 @@ window.CPR = {
    "descripcion": "Excursiones baratas en República Dominicana: Isla Saona, Cayo Levantado, Damajagua, Zona Colonial y más, al mejor precio."
   },
   "hero": {
-   "titulo": "Excursiones en República Dominicana al precio más bajo",
+   "titulo": "Más aventura. Menos gasto.",
    "texto": "{excursiones} excursiones famosas en {destinos} destinos, desde US$10. Compara, elige y reserva por WhatsApp.",
    "img": "saona2",
    "alt": "Playa de Isla Saona"
@@ -1088,7 +1088,7 @@ window.CPR = {
      "descripcion": "Cheap excursions in the Dominican Republic: Saona Island, Cayo Levantado, Damajagua, the Colonial Zone and more, at the best price."
     },
     "hero": {
-     "titulo": "Dominican Republic excursions at the lowest price",
+     "titulo": "More adventure. Spend less.",
      "texto": "{excursiones} famous excursions in {destinos} destinations, from US$10. Compare, choose and book on WhatsApp.",
      "alt": "Saona Island beach"
     },
@@ -1449,7 +1449,7 @@ window.CPR = {
      "descripcion": "Excursions pas chères en République dominicaine : île Saona, Cayo Levantado, Damajagua, la Zone coloniale et plus encore, au meilleur prix."
     },
     "hero": {
-     "titulo": "Excursions en République dominicaine au prix le plus bas",
+     "titulo": "Plus d’aventure. Moins de dépenses.",
      "texto": "{excursiones} excursions célèbres dans {destinos} destinations, dès 10 US$. Comparez, choisissez et réservez sur WhatsApp.",
      "alt": "Plage de l’île Saona"
     },
@@ -1810,7 +1810,7 @@ window.CPR = {
      "descripcion": "Tanie wycieczki na Dominikanie: wyspa Saona, Cayo Levantado, Damajagua, Strefa Kolonialna i wiele więcej w najlepszej cenie."
     },
     "hero": {
-     "titulo": "Wycieczki na Dominikanie w najniższej cenie",
+     "titulo": "Więcej przygód. Mniej wydatków.",
      "texto": "Słynne wycieczki: {excursiones}, kierunki: {destinos}, już od 10 US$. Porównaj, wybierz i zarezerwuj przez WhatsApp.",
      "alt": "Plaża na wyspie Saona"
     },
@@ -2171,7 +2171,7 @@ window.CPR = {
      "descripcion": "Недорогие экскурсии в Доминиканской Республике: остров Саона, Кайо-Левантадо, Дамахагуа, Колониальная зона и многое другое по лучшей цене."
     },
     "hero": {
-     "titulo": "Экскурсии по Доминикане по самой низкой цене",
+     "titulo": "Больше приключений. Меньше расходов.",
      "texto": "Знаменитые экскурсии: {excursiones}, направления: {destinos}, от 10 US$. Сравните, выберите и забронируйте в WhatsApp.",
      "alt": "Пляж острова Саона"
     },

@@ -4,6 +4,7 @@
 // Idiomas: la página define <html lang="..">; los textos fijos están en i18n.js y las traducciones
 // del contenido en CPR.traducciones[idioma] (si falta alguna, se muestra el texto en español).
 const LANG=document.documentElement.lang||'es';
+const IS_PREVIEW=new URLSearchParams(location.search).get('borrador')==='1';
 const LANGS=window.CPR_IDIOMAS||[{k:'es',n:'Español',path:'/'}];
 const UI0=(window.CPR_UI||{}).es||{},UI=(window.CPR_UI||{})[LANG]||UI0;
 const tpl=(t,v)=>String(t||'').replace(/\{(\w+)\}/g,(m,k)=>k in v?v[k]:m);
@@ -27,7 +28,7 @@ function localize(c,l){
 const CPR=localize(CPR0,LANG);
 const S=CPR.sitio;
 const WA_NUM=String(S.whatsapp||'').replace(/\D/g,'');
-const waOpen=t=>{if(WA_NUM){location.href='https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(t);return true}return false};
+const waOpen=t=>{if(IS_PREVIEW)return false;if(WA_NUM){location.href='https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(t);return true}return false};
 const D=CPR.destinos,C=CPR.categorias,E=CPR.excursiones.filter(e=>!e.oculta&&D.some(d=>d.k===e.d));
 // Versión en español de cada excursión: la duración se usa para los filtros y la reserva llega al equipo en español.
 const ES=Object.fromEntries(CPR0.excursiones.map(e=>[e.id,e]));const esD=k=>(CPR0.destinos.find(d=>d.k===k)||{}).n||'';
@@ -43,13 +44,13 @@ let F={q:'',dest:[],cat:[],max:200,dur:'',sort:'precio'};
 
 const ph=(im,alt)=>`<img src="/img/${esc(im)}.webp" alt="${esc(alt)}" loading="lazy">`;
 const TICON=['<circle cx="17" cy="17" r="15" fill="#d9f6f6"/><path d="M10 17l5 5 9-10" stroke="#00898c" stroke-width="3" fill="none"/>','<circle cx="17" cy="17" r="15" fill="#fff3c4"/><path d="M8 16l8-8h9v9l-8 8z" fill="#ff5533"/>','<circle cx="17" cy="17" r="15" fill="#dcf5e9"/><path d="M9 25l2-5a8 8 0 1 1 3 3z" fill="#1c9d52"/>','<circle cx="17" cy="17" r="15" fill="#ffe7d6"/><path d="M17 9v8l5 3" stroke="#ff5533" stroke-width="3" fill="none" stroke-linecap="round"/>'];
-const price=e=>e.p===0?`<b>${u('free')}</b><small>${u('tip')}</small>`:`<small>${u('from')}</small>${e.antes?`<s>${usd(e.antes)}</s>`:''}<b>${money(e.p)}</b><small>${u('pp')}</small>`;
+const price=e=>e.p===0?`<b>${u('free')}</b><small>${u('tip')}</small>`:`<small>${u('from')}</small>${e.antes>e.p?`<s>${usd(e.antes)}</s>`:''}<b>${money(e.p)}</b><small>${u('pp')}</small>`;
 
 function card(e){
-  const badge=e.antes?`<span class="badge off">-${Math.round(100-e.p/e.antes*100)}%</span>`:e.p===0?`<span class="badge">${u('free')}</span>`:e.p<=30?`<span class="badge">${u('super')}</span>`:'';
+  const badge=e.antes>e.p?`<span class="badge off">-${Math.round(100-e.p/e.antes*100)}%</span>`:e.p===0?`<span class="badge">${u('free')}</span>`:e.p<=30?`<span class="badge">${u('super')}</span>`:'';
   return `<article class="card"><button class="heart ${fav.includes(e.id)?'on':''}" data-fav="${e.id}" aria-label="${esc(u('save_fav'))}" aria-pressed="${fav.includes(e.id)}"><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.8-8 11-8 11z"/></svg></button>
   <a href="#exc-${esc(e.id)}"><div class="ph">${ph(e.img[0],e.t)}${badge}</div>
-  <div class="t"><span class="loc">${esc(dn(e.d))}</span><h3>${esc(e.t)}</h3><div class="chips"><span>${esc(e.dur)}</span>${e.c.includes('menos50')?`<span>${u('under50')}</span>`:''}</div>
+  <div class="t"><span class="loc">${esc(dn(e.d))}</span><h3>${esc(e.t)}</h3><div class="chips"><span>${esc(e.dur)}</span>${e.p<50?`<span>${u('under50')}</span>`:''}</div>
   <div class="pr">${price(e)}</div></div></a></article>`;
 }
 
@@ -67,8 +68,7 @@ function faq(){
 
 function msLeft(){const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);return m-n}
 function home(){
-  const day=new Date();const off=(day.getFullYear()*372+day.getMonth()*31+day.getDate())%E.length;
-  const flash=[...E].filter(e=>e.p<50).sort((a,b)=>a.p-b.p).slice(0,8);
+  const flash=[...E].filter(e=>e.antes>e.p).sort((a,b)=>(1-b.p/b.antes)-(1-a.p/a.antes));
   const under=E.filter(e=>e.p<50).sort((a,b)=>a.p-b.p);
   const SE=S.secciones;const famous=(SE.famosas.ids||[]).map(i=>E.find(e=>e.id===i)).filter(Boolean);
   return `<section class="hero" style="padding:0"><div class="bgart"><img src="/img/${esc(S.hero.img)}.webp" alt="${esc(S.hero.alt)}" fetchpriority="high"></div><div class="wrap">
@@ -81,7 +81,7 @@ function home(){
   </div></section>${trust()}
   <section><div class="wrap"><div class="head"><div><h2>${esc(SE.categorias.t)}</h2></div></div>
     <div class="icons">${C.map(c=>`<a href="#cat-${c.k}">${ph(c.img,c.n)}<span>${esc(c.n)}</span></a>`).join('')}</div></div></section>
-  <section class="flash"><div class="wrap"><div class="head"><div><h2>${esc(SE.menos50.t)}</h2><p>${esc(tpl(SE.menos50.x,{n:under.length}))}</p></div>${railNav('r-flash')}</div>${rail('r-flash',flash)}</div></section>
+  ${flash.length?`<section class="flash"><div class="wrap"><div class="head"><div><h2>${u('actual_offers')}</h2></div>${railNav('r-flash')}</div>${rail('r-flash',flash)}</div></section>`:''}
   ${famous.length?`<section><div class="wrap"><div class="head"><div><h2>${esc(SE.famosas.t)}</h2><p>${esc(SE.famosas.x)}</p></div>${railNav('r-fam')}</div>${rail('r-fam',famous)}</div></section>`:''}
   <section class="band"><div class="wrap"><div class="head"><div><h2>${esc(SE.destinos.t)}</h2><p>${esc(SE.destinos.x)}</p></div><a href="#excursiones">${u('see_all')}</a></div>
     <div class="dests">${D.map(d=>{const g=E.filter(e=>e.d===d.k);if(!g.length)return '';return `<a class="dest" href="#destino-${d.k}">${ph(d.img,d.n)}<div><h3>${esc(d.n)}</h3><small>${u('dest_count',{n:g.length,p:money(Math.min(...g.map(e=>e.p)))})}</small></div></a>`}).join('')}</div></div></section>
@@ -92,7 +92,7 @@ function home(){
 function filtered(){
   const s=F.q.trim().toLowerCase();
   // La búsqueda mira el texto en el idioma de la página y también en español (nombres de lugares, etc.).
-  let r=E.filter(e=>{const o=ES[e.id]||{};return (!F.dest.length||F.dest.includes(e.d))&&(!F.cat.length||F.cat.some(c=>e.c.includes(c)))&&e.p<=F.max&&(!s||[e.t,e.x,dn(e.d),o.t,o.x,esD(e.d)].join(' ').toLowerCase().includes(s))&&
+  let r=E.filter(e=>{const o=ES[e.id]||{};return (!F.dest.length||F.dest.includes(e.d))&&(!F.cat.length||F.cat.some(c=>c==='menos50'?e.p<50:e.c.includes(c)))&&e.p<=F.max&&(!s||[e.t,e.x,dn(e.d),o.t,o.x,esD(e.d)].join(' ').toLowerCase().includes(s))&&
     (!F.dur||(F.dur==='corta'&&hrs(e)<=4)||(F.dur==='media'&&hrs(e)>4&&hrs(e)<8)||(F.dur==='dia'&&hrs(e)>=8))});
   return F.sort==='precio'?r.sort((a,b)=>a.p-b.p):F.sort==='caro'?r.sort((a,b)=>b.p-a.p):r.sort((a,b)=>a.t.localeCompare(b.t,LANG));
 }
@@ -195,7 +195,7 @@ document.getElementById('hsearch').addEventListener('submit',ev=>{ev.preventDefa
 document.addEventListener('submit',ev=>{
   const f=ev.target;
   if(f.id==='finder'){ev.preventDefault();F={...F,q:'',dest:f.fdst.value?[f.fdst.value]:[],cat:f.fcat.value?[f.fcat.value]:[],max:+f.fmax.value};if(location.hash==='#excursiones')route();else location.hash='excursiones';return}
-  if(f.dataset.book){ev.preventDefault();if(f.dataset.sending)return;const e=E.find(x=>x.id===f.dataset.book),e0=ES[e.id]||e;const v=Object.fromEntries(new FormData(f));
+  if(f.dataset.book){ev.preventDefault();if(IS_PREVIEW){const o=f.querySelector('.out');o.textContent=u('preview_blocked');o.classList.add('on');return}if(f.dataset.sending)return;const e=E.find(x=>x.id===f.dataset.book),e0=ES[e.id]||e;const v=Object.fromEntries(new FormData(f));
     const socio=window.CPRReservas?CPRReservas.socio():'';
     // Mensaje de WhatsApp en el idioma del cliente; el registro interno (TOP HUB) siempre en español.
     const msg=u('wa_msg',{t:e.t,d:dn(e.d),f:v.fecha,n:v.personas,h:v.hotel||'-',tot:money(e.p*v.personas)});
@@ -230,7 +230,7 @@ document.addEventListener('click',ev=>{
   else if(t.dataset.clear!==undefined){F={q:'',dest:[],cat:[],max:200,dur:'',sort:'precio'};const h=location.hash;if(h==='#excursiones')route();else location.hash='excursiones'}
   else if(t.dataset.ftoggle!==undefined){document.getElementById('filters').classList.toggle('open')}
 });
-document.getElementById('wa').addEventListener('click',()=>{if(waOpen(u('wa_hello')))return;const o=document.createElement('div');o.className='out on';o.style.cssText='position:fixed;right:18px;bottom:88px;z-index:41;max-width:280px;box-shadow:0 8px 24px rgba(0,0,0,.2)';o.textContent=u('wa_soon');document.body.append(o);setTimeout(()=>o.remove(),4000)});
+document.getElementById('wa').addEventListener('click',()=>{if(waOpen(u('wa_hello')))return;const o=document.createElement('div');o.className='out on';o.style.cssText='position:fixed;right:18px;bottom:88px;z-index:41;max-width:280px;box-shadow:0 8px 24px rgba(0,0,0,.2)';o.textContent=u(IS_PREVIEW?'preview_blocked':'wa_soon');document.body.append(o);setTimeout(()=>o.remove(),4000)});
 saveFav();
 window.addEventListener('hashchange',route);
 route();
