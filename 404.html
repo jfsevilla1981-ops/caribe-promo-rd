@@ -163,6 +163,7 @@ textarea{min-height:80px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .total{display:flex;justify-content:space-between;font-weight:800;font-size:17px;border-top:1px dashed var(--line);padding-top:10px}
 .note{font-size:13px;color:var(--mute);margin:0}
+.book .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}.book .socio{margin:0;font-size:13px;background:var(--soft);border-radius:10px;padding:8px 10px}
 .out{display:none;background:var(--soft);border-radius:12px;padding:12px;white-space:pre-wrap;font-size:14px}.out.on{display:block}
 details{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:800;min-height:52px;display:flex;align-items:center}details p{margin:0 0 14px;color:var(--mute)}
 .faq{max-width:860px}
@@ -203,6 +204,7 @@ footer .logo b{color:#fff}
 </div></footer>
 
 <script src="data.js"></script>
+<script src="reservas.js"></script>
 <script>
 {
 // Todo el contenido viene de data.js (window.CPR), que se edita desde /admin/.
@@ -307,8 +309,13 @@ function detail(e){
   <aside><form class="book" data-book="${e.id}"><div class="pr">${e.p===0?'<b>Gratis</b><small>propina voluntaria</small>':`<small>Desde</small>${e.antes?`<s>US$${e.antes}</s>`:''}<b>${money(e.p)}</b><small>por persona</small>`}</div>
     <div class="row2"><label>Fecha<input type="date" name="fecha" required></label><label>Personas<input type="number" name="personas" min="1" max="30" value="2" required></label></div>
     <label>Hotel o punto de recogida<input name="hotel" placeholder="Ej.: hotel en Bávaro"></label>
+    <label>Nombre completo<input name="name" autocomplete="name" maxlength="100" required></label>
+    <label>Correo electrónico<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+    <label>WhatsApp (opcional)<input name="telefono" type="tel" autocomplete="tel" maxlength="30" placeholder="+1 809 000 0000"></label>
+    <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    ${window.CPRReservas&&CPRReservas.socio()?`<p class="socio">Recomendado por el socio <b>${esc(CPRReservas.socio())}</b> de Recomienda RD</p>`:''}
     <div class="total"><span>Total estimado</span><span id="tot">${money(e.p*2)}</span></div>
-    <button class="btn wa" type="submit">Reservar por WhatsApp</button>
+    <button class="btn wa" type="submit">${WA_NUM?'Reservar por WhatsApp':'Enviar solicitud de reserva'}</button>
     <p class="note">${esc(S.ficha.nota)}</p><div class="out" role="status"></div></form></aside></div></div>
   <section class="band"><div class="wrap"><div class="head"><h2>También te puede gustar</h2></div><div class="grid">${rel.map(card).join('')}</div></div></section>`;
 }
@@ -342,9 +349,17 @@ document.getElementById('hsearch').addEventListener('submit',ev=>{ev.preventDefa
 document.addEventListener('submit',ev=>{
   const f=ev.target;
   if(f.id==='finder'){ev.preventDefault();F={...F,q:'',dest:f.fdst.value?[f.fdst.value]:[],cat:f.fcat.value?[f.fcat.value]:[],max:+f.fmax.value};if(location.hash==='#excursiones')route();else location.hash='excursiones';return}
-  if(f.dataset.book){ev.preventDefault();const e=E.find(x=>x.id===f.dataset.book);const v=Object.fromEntries(new FormData(f));
+  if(f.dataset.book){ev.preventDefault();if(f.dataset.sending)return;const e=E.find(x=>x.id===f.dataset.book);const v=Object.fromEntries(new FormData(f));
+    const socio=window.CPRReservas?CPRReservas.socio():'';
     const msg=`Hola Caribe Promo RD, quiero reservar:\n${e.t} (${dn(e.d)})\nFecha: ${v.fecha}\nPersonas: ${v.personas}\nHotel: ${v.hotel||'-'}\nTotal estimado: ${money(e.p*v.personas)}`;
-    if(waOpen(msg))return;const o=f.querySelector('.out');o.textContent='Muy pronto podrás enviar esta solicitud directo por WhatsApp. Este es tu mensaje:\n\n'+msg;o.classList.add('on')}
+    const detalle=`Excursión: ${e.t} (${dn(e.d)})\nFecha: ${v.fecha}\nPersonas: ${v.personas}\nHotel o recogida: ${v.hotel||'-'}\nWhatsApp del cliente: ${v.telefono||'-'}\nPrecio: ${money(e.p)} por persona · Total estimado: ${money(e.p*v.personas)}`+(socio?`\nCódigo del socio: ${socio}`:'');
+    const o=f.querySelector('.out'),b=f.querySelector('button[type=submit]'),bt=b.textContent;f.dataset.sending='1';b.disabled=true;b.textContent='Enviando…';
+    if(f.dataset.lastMessage!==detalle){f.dataset.reference=window.CPRReservas?CPRReservas.uuid():'';f.dataset.lastMessage=detalle}
+    const fin=r=>{f.dataset.sending='';b.disabled=false;b.textContent=bt;const ref=r&&r.ok&&r.reference?' #'+String(r.reference).slice(0,8):'';
+      if(waOpen(msg+(ref?`\nSolicitud${ref}`:'')+(socio?`\nCódigo del socio: ${socio}`:'')))return;
+      o.textContent=r&&r.ok?`¡Recibimos tu solicitud${ref}! Te escribiremos a ${v.email} para confirmar disponibilidad y el pago.`:'No pudimos enviar la solicitud. Revisa tu conexión e inténtalo de nuevo.';o.classList.add('on')};
+    if(!window.CPRReservas){fin(null);return}
+    CPRReservas.enviar({id:f.dataset.reference,name:v.name,email:v.email,website:v.website,message:detalle,channel:WA_NUM?'whatsapp':'form'}).then(fin,()=>fin(null))}
 });
 document.addEventListener('input',ev=>{
   const t=ev.target;
@@ -373,5 +388,6 @@ window.addEventListener('hashchange',route);
 route();
 }
 </script>
+<script src="hub.js"></script>
 </body>
 </html>
