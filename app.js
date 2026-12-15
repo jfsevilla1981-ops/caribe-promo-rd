@@ -68,10 +68,10 @@ function faq(){
 function msLeft(){const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);return m-n}
 function home(){
   const day=new Date();const off=(day.getFullYear()*372+day.getMonth()*31+day.getDate())%E.length;
-  const flash=[...E].sort((a,b)=>((E.indexOf(a)*7+off)%E.length)-((E.indexOf(b)*7+off)%E.length)).slice(0,8);
+  const flash=[...E].filter(e=>e.p<50).sort((a,b)=>a.p-b.p).slice(0,8);
   const under=E.filter(e=>e.p<50).sort((a,b)=>a.p-b.p);
   const SE=S.secciones;const famous=(SE.famosas.ids||[]).map(i=>E.find(e=>e.id===i)).filter(Boolean);
-  return `<section class="hero" style="padding:0"><div class="bgart"><img src="/img/${esc(S.hero.img)}.webp" alt="${esc(S.hero.alt)}"></div><div class="wrap">
+  return `<section class="hero" style="padding:0"><div class="bgart"><img src="/img/${esc(S.hero.img)}.webp" alt="${esc(S.hero.alt)}" fetchpriority="high"></div><div class="wrap">
     <h1>${esc(S.hero.titulo)}</h1>
     <p>${esc(tpl(S.hero.texto,{excursiones:E.length,destinos:D.length}))}</p>
     <form class="finder" id="finder"><label>${u('destination')}<select id="fdst"><option value="">${u('all_dr')}</option>${D.map(d=>`<option value="${d.k}">${esc(d.n)}</option>`).join('')}</select></label>
@@ -81,7 +81,7 @@ function home(){
   </div></section>${trust()}
   <section><div class="wrap"><div class="head"><div><h2>${esc(SE.categorias.t)}</h2></div></div>
     <div class="icons">${C.map(c=>`<a href="#cat-${c.k}">${ph(c.img,c.n)}<span>${esc(c.n)}</span></a>`).join('')}</div></div></section>
-  <section class="flash"><div class="wrap"><div class="head"><div><h2>${esc(SE.flash.t)}</h2><p>${esc(SE.flash.x)}</p><div class="clock" id="clock"></div></div>${railNav('r-flash')}</div>${rail('r-flash',flash)}</div></section>
+  <section class="flash"><div class="wrap"><div class="head"><div><h2>${esc(SE.menos50.t)}</h2><p>${esc(tpl(SE.menos50.x,{n:under.length}))}</p></div>${railNav('r-flash')}</div>${rail('r-flash',flash)}</div></section>
   ${famous.length?`<section><div class="wrap"><div class="head"><div><h2>${esc(SE.famosas.t)}</h2><p>${esc(SE.famosas.x)}</p></div>${railNav('r-fam')}</div>${rail('r-fam',famous)}</div></section>`:''}
   <section class="band"><div class="wrap"><div class="head"><div><h2>${esc(SE.destinos.t)}</h2><p>${esc(SE.destinos.x)}</p></div><a href="#excursiones">${u('see_all')}</a></div>
     <div class="dests">${D.map(d=>{const g=E.filter(e=>e.d===d.k);if(!g.length)return '';return `<a class="dest" href="#destino-${d.k}">${ph(d.img,d.n)}<div><h3>${esc(d.n)}</h3><small>${u('dest_count',{n:g.length,p:money(Math.min(...g.map(e=>e.p)))})}</small></div></a>`}).join('')}</div></div></section>

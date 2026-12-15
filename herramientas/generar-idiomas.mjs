@@ -30,8 +30,8 @@ function page(L,is404){
 <script>/* Si el visitante ya eligió otro idioma, se abre directamente en ese idioma (conservando ?ref= y la sección). */try{var l=localStorage.getItem('cpr-lang'),P=${P};if(l&&P[l]&&l!==document.documentElement.lang&&!/[?&]borrador=1/.test(location.search)){window.CPR_REDIR=1;location.replace(P[l]+location.search+location.hash)}}catch(e){}</script>
 <link rel="canonical" href="${url}">
 ${alt}
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#0a6e8a">
+<link rel="icon" href="/img/caribe-promo-logo.webp" type="image/webp">
+<meta name="theme-color" content="#003875">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Caribe Promo RD"><meta property="og:locale" content="${OG[L.k]}">
 <meta property="og:title" content="${t}">
 <meta property="og:description" content="${d}">
@@ -48,8 +48,7 @@ ${is404?'<meta name="robots" content="noindex">\n':''}
 <body>
 <header><div class="wrap">
   <a class="logo" href="#" data-home data-t-aria="home" aria-label="${u('home')}">
-    <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#0a6e8a"/><circle cx="31" cy="17" r="7" fill="#ffd34d"/><path d="M6 30c6-5 12-5 18 0s12 5 18 0v10a6 6 0 0 1-6 6H12a6 6 0 0 1-6-6z" fill="#fff"/><path d="M6 36c6-5 12-5 18 0s12 5 18 0" fill="none" stroke="#e8492b" stroke-width="3"/></svg>
-    <b>Caribe <span>Promo</span><i>RD</i></b>
+    <img class="brand-logo" src="/img/caribe-promo-logo.webp" alt="Caribe Promo RD" width="280" height="167" decoding="async">
   </a>
   <form class="hsearch" id="hsearch" role="search"><input id="hq" type="search" data-t-ph="search_ph" placeholder="${u('search_ph')}" data-t-aria="search_lbl" aria-label="${u('search_lbl')}"><button data-t-aria="search" aria-label="${u('search')}">⌕</button></form>
   <nav class="hlinks" data-t-aria="nav" aria-label="${u('nav')}">
@@ -64,7 +63,7 @@ ${is404?'<meta name="robots" content="noindex">\n':''}
 <button class="wafloat" id="wa" data-t-aria="wa_aria" aria-label="${u('wa_aria')}"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.4z"/></svg></button>
 
 <footer><div class="wrap">
-  <div><a class="logo" href="#" data-home><b>Caribe <span>Promo</span><i>RD</i></b></a><p id="fdesc"></p></div>
+  <div><a class="logo" href="#" data-home><img class="brand-logo" src="/img/caribe-promo-logo.webp" alt="Caribe Promo RD" width="280" height="167" decoding="async"></a><p id="fdesc"></p></div>
   <div><b data-t="f_dest">${u('f_dest')}</b><p id="fdest"></p></div>
   <div><b data-t="f_help">${u('f_help')}</b><p><a href="#ayuda" data-t="faq">${u('faq')}</a><br><a href="#ofertas" data-t="offers">${u('offers')}</a><br><a href="#excursiones" data-t="all">${u('all')}</a><br><a href="#creditos" data-t="credits">${u('credits')}</a></p></div>
   <div><b data-t="contact">${u('contact')}</b><p id="fcont"></p><p class="note" style="color:#a9c3c8" id="fnote"></p><p id="flang">${LANGS.map(x=>`<a hreflang="${x.k}" lang="${x.k}" href="${x.path}">${html(x.n)}</a>`).join(' · ')}</p></div>
