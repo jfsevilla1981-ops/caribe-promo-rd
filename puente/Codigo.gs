@@ -49,7 +49,10 @@ function solicitud(p) {
     id: /^[0-9a-f-]{36}$/i.test(p.id || '') ? p.id : Utilities.getUuid(),
     name: nombre, email: correo, website: '', message: mensaje,
     source: TOP + '/es/', language: /^(es|en|fr|pl|ru|it)$/.test(p.language || '') ? p.language : 'es',
-    channel: p.channel === 'whatsapp' ? 'whatsapp' : 'form'
+    channel: p.channel === 'whatsapp' ? 'whatsapp' : 'form',
+    // Marca comercial: así TOP HUB, el CRM y los informes de socios distinguen las ventas de Caribe Promo RD.
+    brand: 'caribe-promo-rd',
+    brand_page: (SITIO + '/' + pagina.replace(/^\/+/, '')).slice(0, 500)
   };
   if (p.referral_receipt) body.referral_receipt = corto(p.referral_receipt, 600);
   var r = UrlFetchApp.fetch(TOP + '/api/inquiries', {
