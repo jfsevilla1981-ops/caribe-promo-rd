@@ -6,7 +6,7 @@
    El sitio es estático: el "puente" es una aplicación web de Google Apps Script de Juan
    (proyecto "Puente Caribe Promo RD - Reservas QR"), que reenvía al backend como hace el worker de Luxury. */
 (function(){
-  var PUENTE='https://script.google.com/macros/s/PUENTE_ID/exec';
+  var PUENTE='https://script.google.com/macros/s/AKfycbzs1OnrAgwFsvdNkVnNWJZOExPslHHDcweBsxOufx3zCP3Zo4DuVKZeqmZKKpZxoB02/exec';
   var KEY='cpr-ref';
   var q=new URLSearchParams(location.search);
   var preview=q.get('borrador')==='1';

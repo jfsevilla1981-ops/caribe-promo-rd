@@ -57,8 +57,9 @@ function solicitud(p) {
     headers: { origin: TOP, 'X-Inquiry-Request': '1' }, payload: JSON.stringify(body)
   });
   var d = {}; try { d = JSON.parse(r.getContentText()); } catch (err) {}
-  if (r.getResponseCode() !== 200 || !d.ok) return { ok: false, error: 'backend ' + r.getResponseCode(), detalle: d.error || null };
-  return { ok: true, reference: d.reference || body.id, status: d.status || '', atribuida: !!body.referral_receipt };
+  var c = r.getResponseCode();
+  if (c < 200 || c > 299 || d.ok === false) return { ok: false, error: 'backend ' + c, detalle: d.error || null };
+  return { ok: true, reference: d.reference || body.id, status: d.status || (c === 202 ? 'accepted' : ''), atribuida: !!body.referral_receipt };
 }
 
 function json(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
