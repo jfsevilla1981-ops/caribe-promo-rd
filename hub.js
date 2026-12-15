@@ -16,6 +16,8 @@
   var A={};try{A=JSON.parse(get(sessionStorage,'cpr-hub-a')||'{}')}catch(e){}
   ['ref','utm_source','utm_medium','utm_campaign'].forEach(function(k){var v=q.get(k);if(v)A[k]=String(v).slice(0,60)});
   if(A.ref)A.ref=A.ref.toUpperCase();
+  // Si el visitante llegó antes con un código QR válido, sus visitas siguen atribuidas a ese socio.
+  if(!A.ref){try{var R=JSON.parse(localStorage.getItem('cpr-ref')||'null');if(R&&R.ref_code&&(!R.expires_at||R.expires_at>Date.now()))A.ref=R.ref_code}catch(e){}}
   if(!A.origen){var r='';try{r=document.referrer?new URL(document.referrer).hostname:''}catch(e){}if(r&&r!==location.hostname)A.origen=r}
   put(sessionStorage,'cpr-hub-a',JSON.stringify(A));
   var idioma=(document.documentElement.lang||navigator.language||'es').slice(0,2);
@@ -43,8 +45,8 @@
   },true);
   // Solicitudes de reserva (antes de abrir WhatsApp)
   document.addEventListener('submit',function(e){
-    var f=e.target;if(!f.dataset||!f.dataset.book)return;var x=exc(f.dataset.book),v={};
+    var f=e.target;if(!f.dataset||!f.dataset.book||f.dataset.sending||!f.checkValidity())return;var x=exc(f.dataset.book),v={};
     try{new FormData(f).forEach(function(val,k){v[k]=String(val).slice(0,200)})}catch(err){}
-    send('solicitud',{datos:JSON.stringify({experiencia:x?x.t:f.dataset.book,destino:x?x.d:'',fecha:v.fecha||'',personas:v.personas||'',hotel:v.hotel||'',precio:x?x.p:''})});
+    send('solicitud',{datos:JSON.stringify({experiencia:x?x.t:f.dataset.book,destino:x?x.d:'',fecha:v.fecha||'',personas:v.personas||'',hotel:v.hotel||'',precio:x?x.p:'',nombre:v.name||'',email:v.email||'',whatsapp:v.telefono||''})});
   },true);
 })();
