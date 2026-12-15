@@ -4,6 +4,8 @@
 // Idiomas: la página define <html lang="..">; los textos fijos están en i18n.js y las traducciones
 // del contenido en CPR.traducciones[idioma] (si falta alguna, se muestra el texto en español).
 const LANG=document.documentElement.lang||'es';
+const designParam=new URLSearchParams(location.search).get('design');
+document.documentElement.dataset.design=['1','2','3','4'].includes(designParam)?designParam:'1';
 const IS_PREVIEW=new URLSearchParams(location.search).get('borrador')==='1';
 const LANGS=window.CPR_IDIOMAS||[{k:'es',n:'Español',path:'/'}];
 const UI0=(window.CPR_UI||{}).es||{},UI=(window.CPR_UI||{})[LANG]||UI0;
@@ -68,25 +70,33 @@ function faq(){
 
 function msLeft(){const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);return m-n}
 function home(){
-  const flash=[...E].filter(e=>e.antes>e.p).sort((a,b)=>(1-b.p/b.antes)-(1-a.p/a.antes));
-  const under=E.filter(e=>e.p<50).sort((a,b)=>a.p-b.p);
-  const SE=S.secciones;const famous=(SE.famosas.ids||[]).map(i=>E.find(e=>e.id===i)).filter(Boolean);
-  return `<section class="hero" style="padding:0"><div class="bgart"><img src="/img/${esc(S.hero.img)}.webp" alt="${esc(S.hero.alt)}" fetchpriority="high"></div><div class="wrap">
-    <h1>${esc(S.hero.titulo)}</h1>
-    <p>${esc(tpl(S.hero.texto,{excursiones:E.length,destinos:D.length}))}</p>
-    <form class="finder" id="finder"><label>${u('destination')}<select id="fdst"><option value="">${u('all_dr')}</option>${D.map(d=>`<option value="${d.k}">${esc(d.n)}</option>`).join('')}</select></label>
-    <label>${u('plan')}<select id="fcat"><option value="">${u('any')}</option>${C.map(c=>`<option value="${c.k}">${esc(c.n)}</option>`).join('')}</select></label>
-    <label>${u('budget')}<select id="fmax"><option value="200">${u('nolimit')}</option>${[30,50,75].map(n=>`<option value="${n}">${u('upto',{n})}</option>`).join('')}</select></label>
-    <button class="btn">${u('search')}</button></form>
-  </div></section>${trust()}
-  <section><div class="wrap"><div class="head"><div><h2>${esc(SE.categorias.t)}</h2></div></div>
-    <div class="icons">${C.map(c=>`<a href="#cat-${c.k}">${ph(c.img,c.n)}<span>${esc(c.n)}</span></a>`).join('')}</div></div></section>
-  ${flash.length?`<section class="flash"><div class="wrap"><div class="head"><div><h2>${u('actual_offers')}</h2></div>${railNav('r-flash')}</div>${rail('r-flash',flash)}</div></section>`:''}
-  ${famous.length?`<section><div class="wrap"><div class="head"><div><h2>${esc(SE.famosas.t)}</h2><p>${esc(SE.famosas.x)}</p></div>${railNav('r-fam')}</div>${rail('r-fam',famous)}</div></section>`:''}
-  <section class="band"><div class="wrap"><div class="head"><div><h2>${esc(SE.destinos.t)}</h2><p>${esc(SE.destinos.x)}</p></div><a href="#excursiones">${u('see_all')}</a></div>
-    <div class="dests">${D.map(d=>{const g=E.filter(e=>e.d===d.k);if(!g.length)return '';return `<a class="dest" href="#destino-${d.k}">${ph(d.img,d.n)}<div><h3>${esc(d.n)}</h3><small>${u('dest_count',{n:g.length,p:money(Math.min(...g.map(e=>e.p)))})}</small></div></a>`}).join('')}</div></div></section>
-  <section><div class="wrap"><div class="head"><div><h2>${esc(SE.menos50.t)}</h2><p>${esc(tpl(SE.menos50.x,{n:under.length}))}</p></div><a href="#cat-menos50">${u('see_all2')}</a></div><div class="grid">${under.slice(0,8).map(card).join('')}</div></div></section>
-  <section class="warm" id="ayuda"><div class="wrap"><div class="head"><h2>${esc(SE.faq.t)}</h2></div>${faq()}</div></section>`;
+  const layout=String(new URLSearchParams(location.search).get('design')||'1');
+  const v=['1','2','3','4'].includes(layout)?layout:'1';
+  document.documentElement.dataset.design=v;
+  const phrases={
+    es:['Descubre la República Dominicana','con Caribe Promo RD','Planifica tus excursiones en Punta Cana','Vive el Caribe con los mejores precios','Excursiones, naturaleza, playas y aventura a los mejores precios.','Ver ofertas','Explora nuestras excursiones','Reservar ahora','Tours destacados','Nuestros destinos favoritos','Categorías','Vive el Caribe a tu manera','Ofertas especiales','Experiencias únicas al mejor precio','Más aventura.','Menos gasto.','Buggies / ATV','Snorkeling','Cabalgatas','Catamaranes','Cascadas','Cultura','Ver detalles'],
+    en:['Discover the Dominican Republic','with Caribe Promo RD','Plan your excursions in Punta Cana','Experience the Caribbean at the best prices','Excursions, nature, beaches and adventure at great prices.','See deals','Explore our tours','Book now','Featured tours','Favorite destinations','Categories','Experience the Caribbean your way','Special offers','Unique experiences at great prices','More adventure.','Spend less.','Buggies / ATV','Snorkeling','Horseback riding','Catamarans','Waterfalls','Culture','View details'],
+    fr:['Découvrez la République dominicaine','avec Caribe Promo RD','Planifiez vos excursions à Punta Cana','Vivez les Caraïbes aux meilleurs prix','Excursions, nature, plages et aventures à petits prix.','Voir les offres','Explorer nos excursions','Réserver','Excursions à découvrir','Destinations favorites','Catégories','Les Caraïbes à votre façon','Offres spéciales','Expériences uniques à petits prix','Plus d’aventure.','Moins de dépenses.','Buggys / ATV','Snorkeling','Équitation','Catamarans','Cascades','Culture','Voir les détails'],
+    pl:['Odkryj Dominikanę','z Caribe Promo RD','Zaplanuj wycieczki w Punta Cana','Poznaj Karaiby w najlepszych cenach','Wycieczki, przyroda, plaże i przygody w dobrych cenach.','Zobacz oferty','Odkryj wycieczki','Zarezerwuj','Polecane wycieczki','Ulubione kierunki','Kategorie','Karaiby po Twojemu','Oferty specjalne','Wyjątkowe przeżycia w dobrej cenie','Więcej przygód.','Mniej wydatków.','Buggy / ATV','Snorkeling','Jazda konna','Katamarany','Wodospady','Kultura','Szczegóły'],
+    ru:['Откройте Доминикану','с Caribe Promo RD','Планируйте экскурсии в Пунта-Кане','Карибы по выгодным ценам','Экскурсии, природа, пляжи и приключения по выгодным ценам.','Смотреть акции','Выбрать экскурсии','Забронировать','Популярные экскурсии','Любимые направления','Категории','Карибы по-вашему','Специальные предложения','Уникальные впечатления по выгодным ценам','Больше приключений.','Меньше расходов.','Багги / ATV','Снорклинг','Конные прогулки','Катамараны','Водопады','Культура','Подробнее']
+  };
+  const w=phrases[LANG]||phrases.es, t=i=>esc(w[i]);
+  const picks=['buggy-punta-cana','snorkel-bayahibe','cabalgata-punta-cana','isla-saona','salto-el-limon','free-tour-zona-colonial'];
+  const activities=picks.map((id,i)=>({e:E.find(e=>e.id===id),label:w[16+i],icon:['bike','waves','horse','boat','water','city'][i]})).filter(x=>x.e);
+  const iconPaths={bike:'<circle cx="7" cy="25" r="5"/><circle cx="29" cy="25" r="5"/><path d="M7 25l6-13 9 13H7l8-8h10l4 8M13 12h-5m14 0h5"/>',waves:'<rect x="3" y="12" width="14" height="12" rx="4"/><rect x="19" y="12" width="14" height="12" rx="4"/><path d="M17 16h2m10-4V4h5v9"/>',horse:'<path d="M5 26l5-11 8 2 5-12 5 3 5 10-7 4-5-4-3 8m-8-8-3 12m12-9 4 10m5-12 3 12"/>',boat:'<path d="M18 4v20H5zM21 6v18h12zM3 28h31l-5 5H8z"/>',water:'<path d="M6 5h24M11 6v19m7-19v24m7-24v19M3 31q4-4 8 0t8 0t8 0t7 0"/>',city:'<path d="M4 31h28M6 31V15h9V8h8v23M23 19h7v12M9 19h2m-2 5h2m7-11h2m-2 6h2m-2 6h2"/>'};
+  const ico=k=>`<svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[k]}</svg>`;
+  const navs=(circle=false)=>`<div class="ref-activities ${circle?'ref-circles':''}">${activities.slice(0,circle?4:6).map(x=>`<a href="#exc-${esc(x.e.id)}">${circle?ph(x.e.img[0],x.e.t):ico(x.icon)}<span>${esc(x.label)}</span></a>`).join('')}</div>`;
+  const tiles=()=>`<div class="ref-tiles">${activities.slice(0,4).map(x=>`<article><a href="#exc-${esc(x.e.id)}">${ph(x.e.img[0],x.e.t)}<div><h3>${esc(x.e.t)}</h3><p>${esc(dn(x.e.d))}</p><span class="ref-tile-price">${price(x.e)}</span><span class="ref-details">${t(22)} →</span></div></a></article>`).join('')}</div>`;
+  const dests=()=>`<div class="ref-destinations">${['punta-cana','bayahibe','samana','puerto-plata'].map(k=>D.find(d=>d.k===k)).filter(Boolean).map(d=>`<a href="#destino-${d.k}">${ph(d.img,d.n)}<div><b>${esc(d.n)}</b><span>→</span></div></a>`).join('')}</div>`;
+  const finder=()=>`<form class="finder ref-finder" id="finder"><label>${u('destination')}<select id="fdst"><option value="">${u('all_dr')}</option>${D.map(d=>`<option value="${d.k}">${esc(d.n)}</option>`).join('')}</select></label><label>${u('plan')}<select id="fcat"><option value="">${u('any')}</option>${C.map(c=>`<option value="${c.k}">${esc(c.n)}</option>`).join('')}</select></label><label>${u('budget')}<select id="fmax"><option value="200">${u('nolimit')}</option>${[30,50,75].map(n=>`<option value="${n}">${u('upto',{n})}</option>`).join('')}</select></label><button class="btn" type="submit" aria-label="${u('search')}">⌕</button></form>`;
+  const photo=(name,alt)=>`<img class="ref-hero-photo" src="/img/${name}.webp" alt="${esc(alt)}" fetchpriority="high">`;
+  const intro=(h,sub,cta,link)=>`<div class="ref-copy"><h1>${h}</h1><p>${sub}</p>${cta?`<a class="btn ref-cta" href="${link}">${cta} →</a>`:''}</div>`;
+  let primary='';
+  if(v==='1') primary=`<section class="ref-hero ref-market">${photo('bavaro1',S.hero.alt)}${intro(t(14)+'<br><em>'+t(15)+'</em>',t(4),t(5),'#ofertas')}</section><section class="ref-section">${navs()}${tiles()}</section>`;
+  if(v==='2') primary=`<section class="ref-hero ref-editorial">${photo('rincon1',S.hero.alt)}${intro(t(0)+'<br><small>'+t(1)+'</small>',t(4),t(6),'#excursiones')}</section><section class="ref-editorial-band"><div class="ref-section ref-circle-row">${navs(true)}<strong>${t(11)}</strong></div></section><section class="ref-section"><h2>${t(8)}</h2>${tiles()}</section>`;
+  if(v==='3') primary=`<section class="ref-hero ref-search">${photo('saona0',S.hero.alt)}${intro(t(2),t(13),'','')}${finder()}</section><section class="ref-section"><h2 class="ref-center">${t(9)}</h2>${dests()}</section><section class="ref-section"><h2>${t(8)}</h2>${tiles()}</section>`;
+  if(v==='4') primary=`<div class="ref-promo-strip"><b>★ &nbsp; ${t(12)}</b><span>${u('under50')}</span><a href="#ofertas">${t(5)} →</a></div><section class="ref-deals-layout"><aside class="ref-sidebar"><h2>${t(10)}</h2>${activities.map(x=>`<a href="#exc-${esc(x.e.id)}">${ico(x.icon)}${esc(x.label)}</a>`).join('')}<a href="#excursiones">${u('all')} →</a></aside><div><section class="ref-hero ref-deals">${photo('snorkel0','Snorkeling')}${intro(t(3), '',t(7),'#excursiones')}</section><div class="ref-section"><div class="head"><h2>${t(8)}</h2><a href="#excursiones">${u('see_all')}</a></div>${tiles()}</div></div></section>`;
+  return `<div class="ref-page">${primary}</div>${trust()}<section class="band" id="destinos"><div class="wrap"><div class="head"><h2>${esc(S.secciones.destinos.t)}</h2><a href="#excursiones">${u('see_all')}</a></div><div class="dests">${D.map(d=>`<a class="dest" href="#destino-${d.k}">${ph(d.img,d.n)}<div><h3>${esc(d.n)}</h3></div></a>`).join('')}</div></div></section><section><div class="wrap"><div class="head"><h2>${u('under50')}</h2><a href="#ofertas">${u('see_all')}</a></div><div class="grid">${E.filter(e=>e.p<50).slice(0,8).map(card).join('')}</div></div></section><section class="warm" id="ayuda"><div class="wrap"><h2>${u('faq')}</h2>${faq()}</div></section>`;
 }
 
 function filtered(){
@@ -158,7 +168,7 @@ function route(){
   langLinks();
   const ck=document.getElementById('clock');
   if(ck){const f=()=>{const s=Math.floor(msLeft()/1000);ck.innerHTML=[s/3600,s/60%60,s%60].map(n=>`<span>${String(Math.floor(n)).padStart(2,'0')}</span>`).join(':')};f();tick=setInterval(f,1000)}
-  if(!(h==='ayuda'))window.scrollTo(0,0);else document.getElementById('ayuda')?.scrollIntoView();
+  if(h==='ayuda'||h==='destinos')document.getElementById(h)?.scrollIntoView();else window.scrollTo(0,0);
 }
 
 /* ---------- idiomas ---------- */
