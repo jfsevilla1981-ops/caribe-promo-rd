@@ -19,7 +19,7 @@
   var actual=leer();
   var codigoURL=String(q.get('ref')||'').trim().toUpperCase().slice(0,40);
   var listo=Promise.resolve(actual);
-  if(codigoURL&&!preview&&!actual){
+  if(codigoURL&&!preview&&!actual&&!window.CPR_REDIR){
     // Primer clic preservado: un código válido y vigente no se reemplaza por otro.
     listo=llamar({accion:'referido',ref:codigoURL,ref_source:q.get('ref_source')==='qr'?'qr':''}).then(function(d){
       if(d&&d.ok&&d.ref_code&&d.receipt){
@@ -37,7 +37,7 @@
     enviar:function(datos){
       return listo.then(function(ref){
         return llamar({accion:'solicitud',id:datos.id||uuid(),name:datos.name,email:datos.email,website:datos.website||'',
-          message:datos.message,pagina:location.pathname+location.hash,language:'es',channel:datos.channel||'form',
+          message:datos.message,pagina:location.pathname+location.hash,language:document.documentElement.lang||'es',channel:datos.channel||'form',
           referral_receipt:ref&&ref.receipt||undefined});
       });
     },

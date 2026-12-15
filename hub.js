@@ -6,7 +6,7 @@
   var HUB='https://script.google.com/macros/s/AKfycbxiofGxu3QRlF9gKgCqUk4C0bJCpweyl-J9n5MNMebGMR7Q7b2DCRzXrg0Q3Lm_yS9G/exec';
   var SITIO='s4';
   var q=new URLSearchParams(location.search);
-  if(q.get('borrador')==='1'||/^\/admin/.test(location.pathname))return;
+  if(q.get('borrador')==='1'||/^\/admin/.test(location.pathname)||window.CPR_REDIR)return; // CPR_REDIR: la página se está abriendo en el idioma elegido
   var uid=function(){return Date.now().toString(36)+Math.random().toString(36).slice(2,8)};
   var get=function(st,k){try{return st.getItem(k)}catch(e){return null}};
   var put=function(st,k,v){try{st.setItem(k,v)}catch(e){}};

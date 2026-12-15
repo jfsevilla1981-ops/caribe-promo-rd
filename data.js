@@ -1079,5 +1079,1451 @@ window.CPR = {
    "au": "Soman",
    "url": "https://commons.wikimedia.org/wiki/File:DO-zona_colonial_santo_domingo%2C_night-time_%282%29.JPG"
   }
- ]
+ ],
+ "traducciones": {
+  "en": {
+   "sitio": {
+    "seo": {
+     "titulo": "Caribe Promo RD | Cheap excursions in the Dominican Republic",
+     "descripcion": "Cheap excursions in the Dominican Republic: Saona Island, Cayo Levantado, Damajagua, the Colonial Zone and more, at the best price."
+    },
+    "hero": {
+     "titulo": "Dominican Republic excursions at the lowest price",
+     "texto": "{excursiones} famous excursions in {destinos} destinations, from US$10. Compare, choose and book on WhatsApp.",
+     "alt": "Saona Island beach"
+    },
+    "confianza": [
+     {
+      "t": "Prices compared",
+      "x": "The cheapest option for every famous excursion"
+     },
+     {
+      "t": "Daily deals",
+      "x": "Discounts and super prices from US$10"
+     },
+     {
+      "t": "Book on WhatsApp",
+      "x": "We confirm date and pickup before you pay"
+     },
+     {
+      "t": "Fast replies",
+      "x": "A Dominican advisor will help you"
+     }
+    ],
+    "secciones": {
+     "categorias": {
+      "t": "What do you feel like doing?"
+     },
+     "flash": {
+      "t": "Today's flash deals",
+      "x": "New deals every day. They change in"
+     },
+     "famosas": {
+      "t": "The country's most famous trips",
+      "x": "The excursions everyone wants to do, in their most affordable version."
+     },
+     "destinos": {
+      "t": "Destinations",
+      "x": "Explore by area."
+     },
+     "menos50": {
+      "t": "Under US$50",
+      "x": "{n} trips to enjoy without overspending."
+     },
+     "faq": {
+      "t": "Frequently asked questions"
+     }
+    },
+    "faq": [
+     {
+      "q": "Is the listed price already my booking?",
+      "a": "No. It is the lowest reference price we found. When you send your request, we confirm the final price on WhatsApp based on date, number of people and hotel, and only then do you pay."
+     },
+     {
+      "q": "Is hotel pickup included?",
+      "a": "It depends on the excursion and the area. Each listing shows where it departs from; if your hotel is far away, we tell you about any surcharge before you book."
+     },
+     {
+      "q": "How do I pay?",
+      "a": "We send you the payment options once availability is confirmed."
+     },
+     {
+      "q": "Why are they so cheap?",
+      "a": "We compare the operators in each destination and list the most affordable option for every famous excursion."
+     }
+    ],
+    "ficha": {
+     "confirmacion": "On WhatsApp before you pay",
+     "incluye": "Confirmed with the operator when you book: transport, food, drinks and equipment vary by option.",
+     "opiniones": "There are no Caribe Promo RD customer reviews for this excursion yet.",
+     "fotos": "Reference photos of the destination.",
+     "nota": "You pay nothing now. We will confirm availability and the final price."
+    },
+    "pie": {
+     "texto": "The Dominican Republic's most famous excursions at the lowest price.",
+     "nota": "Every request is confirmed on WhatsApp before you pay."
+    },
+    "creditosIntro": "Freely licensed photos from Wikimedia Commons. Click to see the original and its license."
+   },
+   "destinos": {
+    "punta-cana": {
+     "n": "Punta Cana & Bávaro",
+     "s": "Islands, buggies, parties and white-sand beaches."
+    },
+    "bayahibe": {
+     "n": "Bayahíbe & La Romana",
+     "s": "Gateway to Saona and Catalina, snorkeling and Altos de Chavón."
+    },
+    "santo-domingo": {
+     "n": "Santo Domingo",
+     "s": "The Colonial Zone, caves and the flavor of the capital."
+    },
+    "samana": {
+     "n": "Samaná & Las Terrenas",
+     "s": "Whales, cays, waterfalls and Los Haitises."
+    },
+    "puerto-plata": {
+     "n": "Puerto Plata & North Coast",
+     "s": "Damajagua, Cayo Arena, cacao and surfing in Cabarete."
+    },
+    "jarabacoa": {
+     "n": "Jarabacoa",
+     "s": "Mountains, rivers, rafting and Dominican coffee."
+    }
+   },
+   "categorias": {
+    "islas": {
+     "n": "Islands & sea"
+    },
+    "aventura": {
+     "n": "Adventure"
+    },
+    "naturaleza": {
+     "n": "Nature & waterfalls"
+    },
+    "cultura": {
+     "n": "City & culture"
+    },
+    "fiesta": {
+     "n": "Party & nightlife"
+    },
+    "menos50": {
+     "n": "Under US$50"
+    }
+   },
+   "excursiones": {
+    "isla-saona": {
+     "t": "Saona Island by catamaran and speedboat",
+     "dur": "9 to 12 hours",
+     "sal": "Hotels in Punta Cana and Bávaro, or Bayahíbe pier",
+     "x": "The country's most famous excursion: catamaran with music, speedboat, the natural pool with starfish and Saona beach inside Cotubanamá National Park."
+    },
+    "buggy-punta-cana": {
+     "t": "Buggy ride through the Punta Cana countryside",
+     "dur": "3 hours",
+     "sal": "Pickup from hotels in Punta Cana and Bávaro",
+     "x": "Drive your own buggy along dirt and mud trails, visit a typical house with coffee, cacao and mamajuana tasting, and take a swim in a cenote or at Macao beach."
+    },
+    "party-boat": {
+     "t": "Party boat in Punta Cana",
+     "dur": "4 hours",
+     "sal": "Bávaro beach",
+     "x": "Boat with music, open bar and a snorkeling stop at the reef, plus a swim in the natural pool off Bávaro."
+    },
+    "cabalgata-punta-cana": {
+     "t": "Beach horseback ride in Punta Cana",
+     "dur": "3 hours",
+     "sal": "Ranch in the Macao and Uvero Alto area",
+     "x": "Horseback ride along tropical trails down to the seashore, for beginners and experienced riders."
+    },
+    "cueva-buggy": {
+     "t": "Flintstones Cave and buggy",
+     "dur": "5 hours",
+     "sal": "Pickup from hotels in Punta Cana and Bávaro",
+     "x": "Buggy route to a freshwater cave where you can swim, with stops at Macao beach and a typical Dominican house."
+    },
+    "scuba-doo": {
+     "t": "Scuba Doo: dive with no experience",
+     "dur": "3.5 hours",
+     "sal": "Bávaro beach",
+     "x": "Underwater scooter with a bubble helmet to see the reef without knowing how to dive, with an instructor and optional photos."
+    },
+    "ojos-indigenas": {
+     "t": "Ojos Indígenas: lagoons and wildlife",
+     "dur": "3 hours",
+     "sal": "Ojos Indígenas Ecological Reserve, Puntacana Village",
+     "x": "Trail through the ecological reserve with a swim in turquoise freshwater lagoons and local wildlife watching."
+    },
+    "parasailing": {
+     "t": "Parasailing in Punta Cana",
+     "dur": "1.5 hours",
+     "sal": "Bávaro beach",
+     "x": "Fly over the Caribbean Sea with an aerial view of the whole Bávaro coast, solo, in pairs or in threes."
+    },
+    "monkeyland": {
+     "t": "Monkeyland",
+     "dur": "5 hours",
+     "sal": "Pickup from hotels in Punta Cana and Bávaro",
+     "x": "Squirrel monkey sanctuary in the middle of the jungle: feed them from your hand, plus a visit to a cacao and coffee plantation."
+    },
+    "pub-crawl": {
+     "t": "Punta Cana pub crawl",
+     "dur": "5.5 hours",
+     "sal": "Bávaro, with transport between bars",
+     "x": "Night tour of Bávaro's liveliest bars and clubs, with welcome shots and entry to the last stop."
+    },
+    "santo-domingo-dia": {
+     "t": "Santo Domingo day trip from Punta Cana",
+     "dur": "9 to 11.5 hours",
+     "sal": "Pickup from hotels in Punta Cana and Bávaro",
+     "x": "The first city of the Americas: the Colonial Zone, the First Cathedral, the Alcázar de Colón and Los Tres Ojos cave, with lunch."
+    },
+    "montana-redonda": {
+     "t": "Montaña Redonda and Esmeralda beach",
+     "dur": "4.5 hours",
+     "sal": "Pickup from hotels in Punta Cana and Bávaro, route to Miches",
+     "x": "The swings overlooking Redonda lagoon, Miches bay and the most unspoiled coast in the east."
+    },
+    "isla-catalina": {
+     "t": "Catalina Island with snorkeling",
+     "dur": "8 to 9 hours",
+     "sal": "La Romana or pickup from hotels in the east",
+     "x": "Catamaran to Catalina Island, snorkeling at the Wall and the Aquarium, a white-sand beach and lunch."
+    },
+    "snorkel-bayahibe": {
+     "t": "Snorkeling in Bayahíbe",
+     "dur": "2 hours",
+     "sal": "Bayahíbe beach",
+     "x": "Boat to the reefs of Cotubanamá National Park with snorkeling gear and a guide included."
+    },
+    "buggy-canaverales": {
+     "t": "Buggy or ATV through the sugar cane fields",
+     "dur": "3 hours",
+     "sal": "Bayahíbe and Dominicus",
+     "x": "Route through the sugar cane fields of La Romana with a stop in a rural village and tasting of local products."
+    },
+    "altos-de-chavon": {
+     "t": "Altos de Chavón",
+     "dur": "3 to 4 hours",
+     "sal": "Hotels in Bayahíbe, La Romana and Punta Cana",
+     "x": "Replica of a 16th-century Mediterranean village above the Chavón river, with an amphitheater, St. Stanislaus church and a viewpoint."
+    },
+    "free-tour-zona-colonial": {
+     "t": "Free walking tour of the Colonial Zone",
+     "dur": "1 to 1.5 hours",
+     "sal": "Parque Colón, Colonial Zone",
+     "x": "Guided walk in Spanish through the cobbled streets of the oldest colonial city in the Americas. Pay what you think it is worth at the end."
+    },
+    "zona-colonial-guiada": {
+     "t": "Guided tour of the Colonial Zone",
+     "dur": "2 hours",
+     "sal": "Colonial Zone",
+     "x": "The First Cathedral, Las Damas street, Ozama Fortress and the Alcázar de Colón with an official guide."
+    },
+    "tres-ojos": {
+     "t": "Los Tres Ojos Park",
+     "dur": "2 hours",
+     "sal": "Santo Domingo Este",
+     "x": "Limestone caves with crystal-clear underground lakes, 15 minutes from the Colonial Zone."
+    },
+    "tres-ojos-boca-chica": {
+     "t": "Tres Ojos, La Caleta and Boca Chica beach",
+     "dur": "7 hours",
+     "sal": "Pickup in Santo Domingo",
+     "x": "Morning at Los Tres Ojos caves, a stop at La Caleta and an afternoon at Boca Chica, the locals' favorite beach."
+    },
+    "food-tour-santo-domingo": {
+     "t": "Santo Domingo food tour",
+     "dur": "3 hours",
+     "sal": "Colonial Zone",
+     "x": "Mangú, chicharrón, habichuelas con dulce and Dominican coffee at stops around the Colonial Zone."
+    },
+    "taller-chocolate": {
+     "t": "Kah Kow chocolate workshop",
+     "dur": "20 minutes to 2 hours",
+     "sal": "Kah Kow Experience, Colonial Zone",
+     "x": "From bean to bar: learn how Dominican cacao is processed and make your own chocolate."
+    },
+    "cayo-levantado": {
+     "t": "Cayo Levantado",
+     "dur": "7 hours",
+     "sal": "Samaná pier",
+     "x": "Boat to Bacardi Island in Samaná bay: white sand, turquoise water and a free beach day."
+    },
+    "ballenas-cayo-levantado": {
+     "t": "Humpback whales and Cayo Levantado",
+     "dur": "3.5 to 7 hours",
+     "sal": "Samaná pier",
+     "x": "Humpback whale watching in Samaná bay during the season (mid-January to late March) and an afternoon at Cayo Levantado."
+    },
+    "salto-el-limon": {
+     "t": "El Limón Waterfall",
+     "dur": "3 hours",
+     "sal": "El Limón, between Samaná and Las Terrenas",
+     "x": "Jungle hike to a 40-meter waterfall with a pool for swimming."
+    },
+    "los-haitises": {
+     "t": "Los Haitises and Cayo Levantado",
+     "dur": "7 to 8 hours",
+     "sal": "Samaná pier",
+     "x": "Karst hills, mangroves and caves with Taíno pictographs in Los Haitises National Park, plus a stop at Cayo Levantado."
+    },
+    "playa-rincon": {
+     "t": "Playa Rincón",
+     "dur": "7 hours",
+     "sal": "Samaná and Las Terrenas",
+     "x": "One of the most beautiful beaches in the Caribbean: white sand, coconut palms and the mouth of the Caño Frío river."
+    },
+    "cuatrimoto-samana": {
+     "t": "ATV ride in Samaná",
+     "dur": "3.5 to 7 hours",
+     "sal": "Samaná",
+     "x": "ATV route along mountain trails, coconut groves and hidden beaches of the peninsula."
+    },
+    "damajagua": {
+     "t": "27 Waterfalls of Damajagua and buggy",
+     "dur": "2 to 6.5 hours",
+     "sal": "Puerto Plata, Sosúa and Cabarete",
+     "x": "Jump and slide down the natural waterfalls of the Damajagua river with a helmet and life jacket, and add a buggy ride."
+    },
+    "cayo-arena": {
+     "t": "Cayo Arena",
+     "dur": "8 hours",
+     "sal": "Pickup in Puerto Plata, Sosúa and Cabarete",
+     "x": "A sand islet in the middle of the sea with snorkeling on coral reefs and a ride through the Punta Rucia mangroves."
+    },
+    "cacao-chocolate-mountain": {
+     "t": "Chocolate Mountain cacao tour",
+     "dur": "4 to 4.5 hours",
+     "sal": "Puerto Plata and Cabarete",
+     "x": "Visit to a mountain cacao farm with tasting and artisan chocolate making."
+    },
+    "laguna-azul-playa-grande": {
+     "t": "Laguna Azul and Playa Grande",
+     "dur": "9 hours",
+     "sal": "Puerto Plata, Sosúa and Cabarete",
+     "x": "A swim in the freshwater Blue Lagoon and an afternoon at Playa Grande, one of the most beautiful beaches on the north coast."
+    },
+    "cabalgata-puerto-plata": {
+     "t": "Beach horseback ride in Puerto Plata",
+     "dur": "4 hours",
+     "sal": "Puerto Plata",
+     "x": "Horseback ride through fields and along the beach on the Puerto Plata coast."
+    },
+    "surf-cabarete": {
+     "t": "Surf lesson in Cabarete",
+     "dur": "3.5 hours",
+     "sal": "Playa Encuentro, Cabarete",
+     "x": "Beginner lesson with board included at Playa Encuentro, the country's most famous surf beach."
+    },
+    "cola-de-pato": {
+     "t": "Canyoning at Cola de Pato",
+     "dur": "6.5 to 10.5 hours",
+     "sal": "Cabarete and Sosúa",
+     "x": "Rappelling, jumps and natural slides in the Cola de Pato river canyon."
+    },
+    "rafting-yaque": {
+     "t": "Rafting on the Yaque del Norte river",
+     "dur": "3 hours",
+     "sal": "Jarabacoa",
+     "x": "Class III and IV rapids on the country's longest river, with a guide, helmet and life jacket."
+    },
+    "parapente-jarabacoa": {
+     "t": "Paragliding in Jarabacoa",
+     "dur": "15 to 30-minute flight",
+     "sal": "Jarabacoa",
+     "x": "Tandem flight with a pilot over the Jarabacoa valley and the Cordillera Central."
+    },
+    "finca-cafe-monte-alto": {
+     "t": "Monte Alto coffee farm",
+     "dur": "1 hour 45 minutes to 2 hours",
+     "sal": "Jarabacoa",
+     "x": "From bean to cup on a mountain coffee farm, with tasting."
+    }
+   }
+  },
+  "fr": {
+   "sitio": {
+    "seo": {
+     "titulo": "Caribe Promo RD | Excursions pas chères en République dominicaine",
+     "descripcion": "Excursions pas chères en République dominicaine : île Saona, Cayo Levantado, Damajagua, la Zone coloniale et plus encore, au meilleur prix."
+    },
+    "hero": {
+     "titulo": "Excursions en République dominicaine au prix le plus bas",
+     "texto": "{excursiones} excursions célèbres dans {destinos} destinations, dès 10 US$. Comparez, choisissez et réservez sur WhatsApp.",
+     "alt": "Plage de l’île Saona"
+    },
+    "confianza": [
+     {
+      "t": "Prix comparés",
+      "x": "L’option la moins chère de chaque excursion célèbre"
+     },
+     {
+      "t": "Promos chaque jour",
+      "x": "Réductions et super prix dès 10 US$"
+     },
+     {
+      "t": "Réservation sur WhatsApp",
+      "x": "Nous confirmons la date et la prise en charge avant le paiement"
+     },
+     {
+      "t": "Réponse rapide",
+      "x": "Un conseiller dominicain vous accompagne"
+     }
+    ],
+    "secciones": {
+     "categorias": {
+      "t": "Qu’avez-vous envie de faire ?"
+     },
+     "flash": {
+      "t": "Promos flash du jour",
+      "x": "De nouvelles promos chaque jour. Elles changent dans"
+     },
+     "famosas": {
+      "t": "Les plus célèbres du pays",
+      "x": "Les excursions que tout le monde veut faire, dans leur version la plus économique."
+     },
+     "destinos": {
+      "t": "Destinations",
+      "x": "Explorez par région."
+     },
+     "menos50": {
+      "t": "Moins de 50 US$",
+      "x": "{n} activités pour profiter sans trop dépenser."
+     },
+     "faq": {
+      "t": "Questions fréquentes"
+     }
+    },
+    "faq": [
+     {
+      "q": "Le prix affiché vaut-il réservation ?",
+      "a": "Non. C’est le prix de référence le plus bas que nous ayons trouvé. Après l’envoi de votre demande, nous vous confirmons sur WhatsApp le prix final selon la date, le nombre de personnes et l’hôtel, et vous ne payez qu’à ce moment-là."
+     },
+     {
+      "q": "La prise en charge à l’hôtel est-elle incluse ?",
+      "a": "Cela dépend de l’excursion et de la zone. Chaque fiche indique le lieu de départ ; si votre hôtel est éloigné, nous vous informons du supplément avant la réservation."
+     },
+     {
+      "q": "Comment payer ?",
+      "a": "Nous vous envoyons les options de paiement une fois la disponibilité confirmée."
+     },
+     {
+      "q": "Pourquoi sont-elles si bon marché ?",
+      "a": "Nous comparons les prestataires de chaque destination et publions l’option la plus économique de chaque excursion célèbre."
+     }
+    ],
+    "ficha": {
+     "confirmacion": "Sur WhatsApp avant le paiement",
+     "incluye": "Précisé lors de la confirmation avec le prestataire : transport, repas, boissons et équipement varient selon l’option.",
+     "opiniones": "Il n’y a pas encore d’avis de clients de Caribe Promo RD pour cette excursion.",
+     "fotos": "Photos de référence de la destination.",
+     "nota": "Vous ne payez rien maintenant. Nous vous confirmons la disponibilité et le prix final."
+    },
+    "pie": {
+     "texto": "Les excursions les plus célèbres de République dominicaine au prix le plus bas.",
+     "nota": "Chaque demande est confirmée sur WhatsApp avant le paiement."
+    },
+    "creditosIntro": "Photos de Wikimedia Commons sous licence libre. Cliquez pour voir l’original et sa licence."
+   },
+   "destinos": {
+    "punta-cana": {
+     "n": "Punta Cana et Bávaro",
+     "s": "Îles, buggys, fête et plages de sable blanc."
+    },
+    "bayahibe": {
+     "n": "Bayahíbe et La Romana",
+     "s": "Porte d’entrée vers Saona et Catalina, snorkeling et Altos de Chavón."
+    },
+    "santo-domingo": {
+     "n": "Saint-Domingue",
+     "s": "La Zone coloniale, des grottes et l’ambiance de la capitale."
+    },
+    "samana": {
+     "n": "Samaná et Las Terrenas",
+     "s": "Baleines, îlots, cascades et Los Haitises."
+    },
+    "puerto-plata": {
+     "n": "Puerto Plata et côte nord",
+     "s": "Damajagua, Cayo Arena, cacao et surf à Cabarete."
+    },
+    "jarabacoa": {
+     "n": "Jarabacoa",
+     "s": "Montagne, rivières, rafting et café dominicain."
+    }
+   },
+   "categorias": {
+    "islas": {
+     "n": "Îles et mer"
+    },
+    "aventura": {
+     "n": "Aventure"
+    },
+    "naturaleza": {
+     "n": "Nature et cascades"
+    },
+    "cultura": {
+     "n": "Ville et culture"
+    },
+    "fiesta": {
+     "n": "Fête et vie nocturne"
+    },
+    "menos50": {
+     "n": "Moins de 50 US$"
+    }
+   },
+   "excursiones": {
+    "isla-saona": {
+     "t": "Île Saona en catamaran et vedette",
+     "dur": "9 à 12 heures",
+     "sal": "Hôtels de Punta Cana et Bávaro, ou quai de Bayahíbe",
+     "x": "L’excursion la plus célèbre du pays : catamaran en musique, vedette rapide, la piscine naturelle aux étoiles de mer et la plage de Saona dans le parc national Cotubanamá."
+    },
+    "buggy-punta-cana": {
+     "t": "Buggy dans la campagne de Punta Cana",
+     "dur": "3 heures",
+     "sal": "Prise en charge dans les hôtels de Punta Cana et Bávaro",
+     "x": "Conduisez votre buggy sur des chemins de terre et de boue, visitez une maison typique avec dégustation de café, cacao et mamajuana, et baignez-vous dans un cénote ou à la plage de Macao."
+    },
+    "party-boat": {
+     "t": "Party boat à Punta Cana",
+     "dur": "4 heures",
+     "sal": "Plage de Bávaro",
+     "x": "Bateau avec musique, open bar et arrêt snorkeling sur le récif, avec baignade dans la piscine naturelle face à Bávaro."
+    },
+    "cabalgata-punta-cana": {
+     "t": "Balade à cheval sur la plage à Punta Cana",
+     "dur": "3 heures",
+     "sal": "Ranch dans la zone de Macao et Uvero Alto",
+     "x": "Balade à cheval sur des sentiers tropicaux jusqu’au bord de mer, pour débutants comme pour cavaliers confirmés."
+    },
+    "cueva-buggy": {
+     "t": "Grotte des Pierrafeu et buggy",
+     "dur": "5 heures",
+     "sal": "Prise en charge dans les hôtels de Punta Cana et Bávaro",
+     "x": "Parcours en buggy jusqu’à une grotte d’eau douce où l’on peut se baigner, avec arrêts à la plage de Macao et dans une maison dominicaine typique."
+    },
+    "scuba-doo": {
+     "t": "Scuba Doo : plongez sans expérience",
+     "dur": "3 heures et demie",
+     "sal": "Plage de Bávaro",
+     "x": "Scooter sous-marin avec casque à bulle pour admirer le récif sans savoir plonger, avec moniteur et photos en option."
+    },
+    "ojos-indigenas": {
+     "t": "Ojos Indígenas : lagunes et faune",
+     "dur": "3 heures",
+     "sal": "Réserve écologique Ojos Indígenas, Puntacana Village",
+     "x": "Sentier dans la réserve écologique avec baignade dans des lagunes d’eau douce turquoise et observation de la faune locale."
+    },
+    "parasailing": {
+     "t": "Parachute ascensionnel à Punta Cana",
+     "dur": "1 heure et demie",
+     "sal": "Plage de Bávaro",
+     "x": "Survolez la mer des Caraïbes avec une vue aérienne de toute la côte de Bávaro, en solo, en duo ou en trio."
+    },
+    "monkeyland": {
+     "t": "Monkeyland",
+     "dur": "5 heures",
+     "sal": "Prise en charge dans les hôtels de Punta Cana et Bávaro",
+     "x": "Sanctuaire de singes écureuils en pleine jungle : nourrissez-les dans votre main, avec visite d’une plantation de cacao et de café."
+    },
+    "pub-crawl": {
+     "t": "Tournée des bars à Punta Cana",
+     "dur": "5 heures et demie",
+     "sal": "Bávaro, avec transport entre les bars",
+     "x": "Virée nocturne dans les bars et discothèques les plus animés de Bávaro, avec shots de bienvenue et entrée au dernier arrêt."
+    },
+    "santo-domingo-dia": {
+     "t": "Saint-Domingue en une journée depuis Punta Cana",
+     "dur": "9 à 11 heures et demie",
+     "sal": "Prise en charge dans les hôtels de Punta Cana et Bávaro",
+     "x": "La première ville des Amériques : Zone coloniale, cathédrale Primada, Alcázar de Colón et la grotte de Los Tres Ojos, avec déjeuner."
+    },
+    "montana-redonda": {
+     "t": "Montaña Redonda et plage Esmeralda",
+     "dur": "4 heures et demie",
+     "sal": "Prise en charge dans les hôtels de Punta Cana et Bávaro, route vers Miches",
+     "x": "Les balançoires avec vue sur la lagune Redonda, la baie de Miches et la côte la plus sauvage de l’est."
+    },
+    "isla-catalina": {
+     "t": "Île Catalina avec snorkeling",
+     "dur": "8 à 9 heures",
+     "sal": "La Romana ou prise en charge dans les hôtels de l’est",
+     "x": "Catamaran jusqu’à l’île Catalina, snorkeling au Mur et à l’Aquarium, plage de sable blanc et déjeuner."
+    },
+    "snorkel-bayahibe": {
+     "t": "Snorkeling à Bayahíbe",
+     "dur": "2 heures",
+     "sal": "Plage de Bayahíbe",
+     "x": "Bateau vers les récifs du parc national Cotubanamá, équipement de snorkeling et guide inclus."
+    },
+    "buggy-canaverales": {
+     "t": "Buggy ou quad dans les champs de canne à sucre",
+     "dur": "3 heures",
+     "sal": "Bayahíbe et Dominicus",
+     "x": "Parcours dans les champs de canne à sucre de La Romana avec arrêt dans un village rural et dégustation de produits locaux."
+    },
+    "altos-de-chavon": {
+     "t": "Altos de Chavón",
+     "dur": "3 à 4 heures",
+     "sal": "Hôtels de Bayahíbe, La Romana et Punta Cana",
+     "x": "Réplique d’un village méditerranéen du XVIe siècle au-dessus du fleuve Chavón, avec amphithéâtre, église Saint-Stanislas et belvédère."
+    },
+    "free-tour-zona-colonial": {
+     "t": "Visite gratuite de la Zone coloniale",
+     "dur": "1 heure à 1 heure et demie",
+     "sal": "Parque Colón, Zone coloniale",
+     "x": "Promenade guidée en espagnol dans les rues pavées de la plus ancienne ville coloniale des Amériques. Vous payez ce que vous voulez à la fin."
+    },
+    "zona-colonial-guiada": {
+     "t": "Visite guidée de la Zone coloniale",
+     "dur": "2 heures",
+     "sal": "Zone coloniale",
+     "x": "Cathédrale Primada, rue Las Damas, forteresse Ozama et Alcázar de Colón avec un guide officiel."
+    },
+    "tres-ojos": {
+     "t": "Parc Los Tres Ojos",
+     "dur": "2 heures",
+     "sal": "Saint-Domingue Est",
+     "x": "Grottes calcaires avec des lacs souterrains d’eau cristalline, à 15 minutes de la Zone coloniale."
+    },
+    "tres-ojos-boca-chica": {
+     "t": "Tres Ojos, La Caleta et plage de Boca Chica",
+     "dur": "7 heures",
+     "sal": "Prise en charge à Saint-Domingue",
+     "x": "Matinée dans les grottes de Los Tres Ojos, arrêt à La Caleta et après-midi à la plage de Boca Chica, la préférée des habitants de la capitale."
+    },
+    "food-tour-santo-domingo": {
+     "t": "Circuit gastronomique à Saint-Domingue",
+     "dur": "3 heures",
+     "sal": "Zone coloniale",
+     "x": "Mangú, chicharrón, habichuelas con dulce et café dominicain lors d’arrêts dans la Zone coloniale."
+    },
+    "taller-chocolate": {
+     "t": "Atelier chocolat Kah Kow",
+     "dur": "20 minutes à 2 heures",
+     "sal": "Kah Kow Experience, Zone coloniale",
+     "x": "De la fève à la tablette : découvrez la transformation du cacao dominicain et fabriquez votre propre chocolat."
+    },
+    "cayo-levantado": {
+     "t": "Cayo Levantado",
+     "dur": "7 heures",
+     "sal": "Quai de Samaná",
+     "x": "Bateau vers l’île Bacardi dans la baie de Samaná : sable blanc, eau turquoise et journée libre à la plage."
+    },
+    "ballenas-cayo-levantado": {
+     "t": "Baleines à bosse et Cayo Levantado",
+     "dur": "3 heures et demie à 7 heures",
+     "sal": "Quai de Samaná",
+     "x": "Observation des baleines à bosse dans la baie de Samaná pendant la saison (de mi-janvier à fin mars) et après-midi à Cayo Levantado."
+    },
+    "salto-el-limon": {
+     "t": "Cascade El Limón",
+     "dur": "3 heures",
+     "sal": "El Limón, entre Samaná et Las Terrenas",
+     "x": "Randonnée dans la jungle jusqu’à une cascade de 40 mètres avec un bassin pour se baigner."
+    },
+    "los-haitises": {
+     "t": "Los Haitises et Cayo Levantado",
+     "dur": "7 à 8 heures",
+     "sal": "Quai de Samaná",
+     "x": "Mogotes, mangroves et grottes aux pictogrammes taïnos dans le parc national Los Haitises, avec arrêt à Cayo Levantado."
+    },
+    "playa-rincon": {
+     "t": "Playa Rincón",
+     "dur": "7 heures",
+     "sal": "Samaná et Las Terrenas",
+     "x": "L’une des plus belles plages des Caraïbes : sable blanc, cocotiers et l’embouchure du Caño Frío."
+    },
+    "cuatrimoto-samana": {
+     "t": "Quad à Samaná",
+     "dur": "3 heures et demie à 7 heures",
+     "sal": "Samaná",
+     "x": "Parcours en quad sur des chemins de montagne, des cocoteraies et des plages cachées de la péninsule."
+    },
+    "damajagua": {
+     "t": "Les 27 cascades de Damajagua et buggy",
+     "dur": "2 à 6 heures et demie",
+     "sal": "Puerto Plata, Sosúa et Cabarete",
+     "x": "Sautez et glissez dans les cascades naturelles de la rivière Damajagua avec casque et gilet, et ajoutez une balade en buggy."
+    },
+    "cayo-arena": {
+     "t": "Cayo Arena",
+     "dur": "8 heures",
+     "sal": "Prise en charge à Puerto Plata, Sosúa et Cabarete",
+     "x": "Îlot de sable en pleine mer avec snorkeling sur les récifs coralliens et promenade dans les mangroves de Punta Rucia."
+    },
+    "cacao-chocolate-mountain": {
+     "t": "Circuit du cacao Chocolate Mountain",
+     "dur": "4 heures à 4 heures et demie",
+     "sal": "Puerto Plata et Cabarete",
+     "x": "Visite d’une plantation de cacao en montagne avec dégustation et fabrication de chocolat artisanal."
+    },
+    "laguna-azul-playa-grande": {
+     "t": "Laguna Azul et Playa Grande",
+     "dur": "9 heures",
+     "sal": "Puerto Plata, Sosúa et Cabarete",
+     "x": "Baignade dans le lagon bleu d’eau douce et après-midi à Playa Grande, l’une des plus belles plages de la côte nord."
+    },
+    "cabalgata-puerto-plata": {
+     "t": "Balade à cheval sur la plage à Puerto Plata",
+     "dur": "4 heures",
+     "sal": "Puerto Plata",
+     "x": "Balade à cheval entre champs et plage sur la côte de Puerto Plata."
+    },
+    "surf-cabarete": {
+     "t": "Cours de surf à Cabarete",
+     "dur": "3 heures et demie",
+     "sal": "Playa Encuentro, Cabarete",
+     "x": "Cours pour débutants, planche incluse, à Playa Encuentro, la plage de surf la plus célèbre du pays."
+    },
+    "cola-de-pato": {
+     "t": "Canyoning à Cola de Pato",
+     "dur": "6 heures et demie à 10 heures et demie",
+     "sal": "Cabarete et Sosúa",
+     "x": "Rappel, sauts et toboggans naturels dans le canyon de la rivière Cola de Pato."
+    },
+    "rafting-yaque": {
+     "t": "Rafting sur le fleuve Yaque del Norte",
+     "dur": "3 heures",
+     "sal": "Jarabacoa",
+     "x": "Rapides de classe III et IV sur le plus long fleuve du pays, avec guide, casque et gilet."
+    },
+    "parapente-jarabacoa": {
+     "t": "Parapente à Jarabacoa",
+     "dur": "15 à 30 minutes de vol",
+     "sal": "Jarabacoa",
+     "x": "Vol en biplace avec pilote au-dessus de la vallée de Jarabacoa et de la Cordillère centrale."
+    },
+    "finca-cafe-monte-alto": {
+     "t": "Plantation de café Monte Alto",
+     "dur": "1 heure 45 à 2 heures",
+     "sal": "Jarabacoa",
+     "x": "Du grain à la tasse dans une plantation de café de montagne, avec dégustation."
+    }
+   }
+  },
+  "pl": {
+   "sitio": {
+    "seo": {
+     "titulo": "Caribe Promo RD | Tanie wycieczki na Dominikanie",
+     "descripcion": "Tanie wycieczki na Dominikanie: wyspa Saona, Cayo Levantado, Damajagua, Strefa Kolonialna i wiele więcej w najlepszej cenie."
+    },
+    "hero": {
+     "titulo": "Wycieczki na Dominikanie w najniższej cenie",
+     "texto": "Słynne wycieczki: {excursiones}, kierunki: {destinos}, już od 10 US$. Porównaj, wybierz i zarezerwuj przez WhatsApp.",
+     "alt": "Plaża na wyspie Saona"
+    },
+    "confianza": [
+     {
+      "t": "Porównane ceny",
+      "x": "Najtańsza opcja każdej słynnej wycieczki"
+     },
+     {
+      "t": "Codzienne promocje",
+      "x": "Rabaty i super ceny od 10 US$"
+     },
+     {
+      "t": "Rezerwacja przez WhatsApp",
+      "x": "Potwierdzamy datę i odbiór, zanim zapłacisz"
+     },
+     {
+      "t": "Szybka odpowiedź",
+      "x": "Pomoże Ci dominikański doradca"
+     }
+    ],
+    "secciones": {
+     "categorias": {
+      "t": "Na co masz ochotę?"
+     },
+     "flash": {
+      "t": "Dzisiejsze błyskawiczne promocje",
+      "x": "Nowe promocje każdego dnia. Zmiana za"
+     },
+     "famosas": {
+      "t": "Najsłynniejsze wycieczki w kraju",
+      "x": "Wycieczki, które każdy chce przeżyć, w najbardziej przystępnej wersji."
+     },
+     "destinos": {
+      "t": "Kierunki",
+      "x": "Odkrywaj według regionu."
+     },
+     "menos50": {
+      "t": "Poniżej 50 US$",
+      "x": "Propozycje na udany wypoczynek bez wydawania fortuny: {n}."
+     },
+     "faq": {
+      "t": "Najczęściej zadawane pytania"
+     }
+    },
+    "faq": [
+     {
+      "q": "Czy podana cena oznacza już rezerwację?",
+      "a": "Nie. To najniższa cena referencyjna, jaką znaleźliśmy. Po wysłaniu prośby potwierdzimy przez WhatsApp ostateczną cenę zależnie od daty, liczby osób i hotelu – dopiero wtedy płacisz."
+     },
+     {
+      "q": "Czy odbiór z hotelu jest wliczony?",
+      "a": "To zależy od wycieczki i regionu. Na stronie każdej wycieczki podajemy miejsce wyjazdu; jeśli Twój hotel jest daleko, poinformujemy Cię o dopłacie przed rezerwacją."
+     },
+     {
+      "q": "Jak zapłacić?",
+      "a": "Po potwierdzeniu dostępności wyślemy Ci możliwe formy płatności."
+     },
+     {
+      "q": "Dlaczego są takie tanie?",
+      "a": "Porównujemy organizatorów w każdym regionie i publikujemy najtańszą opcję każdej słynnej wycieczki."
+     }
+    ],
+    "ficha": {
+     "confirmacion": "Przez WhatsApp przed płatnością",
+     "incluye": "Ustalane przy potwierdzeniu z organizatorem: transport, jedzenie, napoje i sprzęt zależą od wybranej opcji.",
+     "opiniones": "Nie ma jeszcze opinii klientów Caribe Promo RD o tej wycieczce.",
+     "fotos": "Zdjęcia poglądowe miejsca.",
+     "nota": "Teraz nic nie płacisz. Potwierdzimy dostępność i ostateczną cenę."
+    },
+    "pie": {
+     "texto": "Najsłynniejsze wycieczki na Dominikanie w najniższej cenie.",
+     "nota": "Każda prośba jest potwierdzana przez WhatsApp przed płatnością."
+    },
+    "creditosIntro": "Zdjęcia z Wikimedia Commons na wolnych licencjach. Kliknij, aby zobaczyć oryginał i jego licencję."
+   },
+   "destinos": {
+    "punta-cana": {
+     "n": "Punta Cana i Bávaro",
+     "s": "Wyspy, buggy, imprezy i plaże z białym piaskiem."
+    },
+    "bayahibe": {
+     "n": "Bayahíbe i La Romana",
+     "s": "Brama na Saonę i Catalinę, snorkeling i Altos de Chavón."
+    },
+    "santo-domingo": {
+     "n": "Santo Domingo",
+     "s": "Strefa Kolonialna, jaskinie i klimat stolicy."
+    },
+    "samana": {
+     "n": "Samaná i Las Terrenas",
+     "s": "Wieloryby, wysepki, wodospady i Los Haitises."
+    },
+    "puerto-plata": {
+     "n": "Puerto Plata i północne wybrzeże",
+     "s": "Damajagua, Cayo Arena, kakao i surfing w Cabarete."
+    },
+    "jarabacoa": {
+     "n": "Jarabacoa",
+     "s": "Góry, rzeki, rafting i dominikańska kawa."
+    }
+   },
+   "categorias": {
+    "islas": {
+     "n": "Wyspy i morze"
+    },
+    "aventura": {
+     "n": "Przygoda"
+    },
+    "naturaleza": {
+     "n": "Przyroda i wodospady"
+    },
+    "cultura": {
+     "n": "Miasto i kultura"
+    },
+    "fiesta": {
+     "n": "Imprezy i nocne życie"
+    },
+    "menos50": {
+     "n": "Poniżej 50 US$"
+    }
+   },
+   "excursiones": {
+    "isla-saona": {
+     "t": "Wyspa Saona katamaranem i motorówką",
+     "dur": "9–12 godzin",
+     "sal": "Hotele w Punta Cana i Bávaro lub przystań w Bayahíbe",
+     "x": "Najsłynniejsza wycieczka w kraju: katamaran z muzyką, szybka motorówka, naturalny basen z rozgwiazdami i plaża na Saonie w Parku Narodowym Cotubanamá."
+    },
+    "buggy-punta-cana": {
+     "t": "Buggy po bezdrożach Punta Cana",
+     "dur": "3 godziny",
+     "sal": "Odbiór z hoteli w Punta Cana i Bávaro",
+     "x": "Poprowadź własne buggy po polnych i błotnistych drogach, odwiedź typowy dom z degustacją kawy, kakao i mamajuany, a potem wykąp się w cenocie lub na plaży Macao."
+    },
+    "party-boat": {
+     "t": "Party boat w Punta Cana",
+     "dur": "4 godziny",
+     "sal": "Plaża Bávaro",
+     "x": "Łódź z muzyką, open barem i postojem na snorkeling przy rafie oraz kąpielą w naturalnym basenie naprzeciw Bávaro."
+    },
+    "cabalgata-punta-cana": {
+     "t": "Przejażdżka konna po plaży w Punta Cana",
+     "dur": "3 godziny",
+     "sal": "Ranczo w okolicy Macao i Uvero Alto",
+     "x": "Konna przejażdżka tropikalnymi ścieżkami aż na brzeg morza, dla początkujących i doświadczonych jeźdźców."
+    },
+    "cueva-buggy": {
+     "t": "Jaskinia Flintstonów i buggy",
+     "dur": "5 godzin",
+     "sal": "Odbiór z hoteli w Punta Cana i Bávaro",
+     "x": "Trasa buggy do jaskini ze słodką wodą, w której można się kąpać, z przystankami na plaży Macao i w typowym dominikańskim domu."
+    },
+    "scuba-doo": {
+     "t": "Scuba Doo: nurkowanie bez doświadczenia",
+     "dur": "3,5 godziny",
+     "sal": "Plaża Bávaro",
+     "x": "Podwodny skuter z hełmem-bańką, by podziwiać rafę bez umiejętności nurkowania, z instruktorem i opcjonalnymi zdjęciami."
+    },
+    "ojos-indigenas": {
+     "t": "Ojos Indígenas: laguny i zwierzęta",
+     "dur": "3 godziny",
+     "sal": "Rezerwat Ekologiczny Ojos Indígenas, Puntacana Village",
+     "x": "Szlak przez rezerwat ekologiczny z kąpielą w turkusowych lagunach słodkowodnych i obserwacją lokalnej fauny."
+    },
+    "parasailing": {
+     "t": "Parasailing w Punta Cana",
+     "dur": "1,5 godziny",
+     "sal": "Plaża Bávaro",
+     "x": "Leć nad Morzem Karaibskim z widokiem z lotu ptaka na całe wybrzeże Bávaro – solo, we dwoje lub we troje."
+    },
+    "monkeyland": {
+     "t": "Monkeyland",
+     "dur": "5 godzin",
+     "sal": "Odbiór z hoteli w Punta Cana i Bávaro",
+     "x": "Azyl sajmiri w środku dżungli: karmisz małpki z ręki, a do tego wizyta na plantacji kakao i kawy."
+    },
+    "pub-crawl": {
+     "t": "Pub crawl w Punta Cana",
+     "dur": "5,5 godziny",
+     "sal": "Bávaro, z transportem między barami",
+     "x": "Nocna wędrówka po najbardziej tętniących życiem barach i klubach Bávaro, z powitalnymi shotami i wejściem do ostatniego lokalu."
+    },
+    "santo-domingo-dia": {
+     "t": "Santo Domingo w jeden dzień z Punta Cana",
+     "dur": "9–11,5 godziny",
+     "sal": "Odbiór z hoteli w Punta Cana i Bávaro",
+     "x": "Pierwsze miasto Ameryki: Strefa Kolonialna, Katedra Prymasowska, Alcázar de Colón i jaskinia Los Tres Ojos, z obiadem."
+    },
+    "montana-redonda": {
+     "t": "Montaña Redonda i plaża Esmeralda",
+     "dur": "4,5 godziny",
+     "sal": "Odbiór z hoteli w Punta Cana i Bávaro, trasa do Miches",
+     "x": "Huśtawki z widokiem na lagunę Redonda, zatokę Miches i najdziksze wybrzeże wschodu."
+    },
+    "isla-catalina": {
+     "t": "Wyspa Catalina ze snorkelingiem",
+     "dur": "8–9 godzin",
+     "sal": "La Romana lub odbiór z hoteli na wschodzie",
+     "x": "Katamaranem na wyspę Catalina, snorkeling przy Ścianie i w Akwarium, plaża z białym piaskiem i obiad."
+    },
+    "snorkel-bayahibe": {
+     "t": "Snorkeling w Bayahíbe",
+     "dur": "2 godziny",
+     "sal": "Plaża Bayahíbe",
+     "x": "Łodzią na rafy Parku Narodowego Cotubanamá, sprzęt do snorkelingu i przewodnik w cenie."
+    },
+    "buggy-canaverales": {
+     "t": "Buggy lub quad wśród plantacji trzciny cukrowej",
+     "dur": "3 godziny",
+     "sal": "Bayahíbe i Dominicus",
+     "x": "Trasa przez pola trzciny cukrowej La Romany z postojem w wiejskiej osadzie i degustacją lokalnych produktów."
+    },
+    "altos-de-chavon": {
+     "t": "Altos de Chavón",
+     "dur": "3–4 godziny",
+     "sal": "Hotele w Bayahíbe, La Romanie i Punta Cana",
+     "x": "Replika XVI-wiecznego śródziemnomorskiego miasteczka nad rzeką Chavón, z amfiteatrem, kościołem św. Stanisława i punktem widokowym."
+    },
+    "free-tour-zona-colonial": {
+     "t": "Darmowy spacer po Strefie Kolonialnej",
+     "dur": "1–1,5 godziny",
+     "sal": "Parque Colón, Strefa Kolonialna",
+     "x": "Spacer z przewodnikiem hiszpańskojęzycznym po brukowanych uliczkach najstarszego kolonialnego miasta Ameryki. Na koniec płacisz tyle, ile uznasz za stosowne."
+    },
+    "zona-colonial-guiada": {
+     "t": "Zwiedzanie Strefy Kolonialnej z przewodnikiem",
+     "dur": "2 godziny",
+     "sal": "Strefa Kolonialna",
+     "x": "Katedra Prymasowska, ulica Las Damas, Twierdza Ozama i Alcázar de Colón z licencjonowanym przewodnikiem."
+    },
+    "tres-ojos": {
+     "t": "Park Los Tres Ojos",
+     "dur": "2 godziny",
+     "sal": "Santo Domingo Este",
+     "x": "Wapienne jaskinie z podziemnymi jeziorami o krystalicznie czystej wodzie, 15 minut od Strefy Kolonialnej."
+    },
+    "tres-ojos-boca-chica": {
+     "t": "Tres Ojos, La Caleta i plaża Boca Chica",
+     "dur": "7 godzin",
+     "sal": "Odbiór w Santo Domingo",
+     "x": "Rano jaskinie Los Tres Ojos, przystanek w La Caleta, a po południu plaża Boca Chica, ulubiona plaża mieszkańców stolicy."
+    },
+    "food-tour-santo-domingo": {
+     "t": "Szlak kulinarny po Santo Domingo",
+     "dur": "3 godziny",
+     "sal": "Strefa Kolonialna",
+     "x": "Mangú, chicharrón, habichuelas con dulce i dominikańska kawa podczas przystanków w Strefie Kolonialnej."
+    },
+    "taller-chocolate": {
+     "t": "Warsztaty czekoladowe Kah Kow",
+     "dur": "20 minut – 2 godziny",
+     "sal": "Kah Kow Experience, Strefa Kolonialna",
+     "x": "Od ziarna do tabliczki: poznaj proces przetwarzania dominikańskiego kakao i zrób własną czekoladę."
+    },
+    "cayo-levantado": {
+     "t": "Cayo Levantado",
+     "dur": "7 godzin",
+     "sal": "Przystań w Samaná",
+     "x": "Łodzią na wyspę Bacardi w zatoce Samaná: biały piasek, turkusowa woda i dzień na plaży."
+    },
+    "ballenas-cayo-levantado": {
+     "t": "Humbaki i Cayo Levantado",
+     "dur": "3,5–7 godzin",
+     "sal": "Przystań w Samaná",
+     "x": "Obserwacja humbaków w zatoce Samaná w sezonie (od połowy stycznia do końca marca) i popołudnie na Cayo Levantado."
+    },
+    "salto-el-limon": {
+     "t": "Wodospad El Limón",
+     "dur": "3 godziny",
+     "sal": "El Limón, między Samaná a Las Terrenas",
+     "x": "Wędrówka przez dżunglę do 40-metrowego wodospadu z naturalnym basenem do kąpieli."
+    },
+    "los-haitises": {
+     "t": "Los Haitises i Cayo Levantado",
+     "dur": "7–8 godzin",
+     "sal": "Przystań w Samaná",
+     "x": "Krasowe wzgórza, namorzyny i jaskinie z piktogramami Tainów w Parku Narodowym Los Haitises oraz postój na Cayo Levantado."
+    },
+    "playa-rincon": {
+     "t": "Playa Rincón",
+     "dur": "7 godzin",
+     "sal": "Samaná i Las Terrenas",
+     "x": "Jedna z najpiękniejszych plaż Karaibów: biały piasek, palmy kokosowe i ujście rzeki Caño Frío."
+    },
+    "cuatrimoto-samana": {
+     "t": "Quady na półwyspie Samaná",
+     "dur": "3,5–7 godzin",
+     "sal": "Samaná",
+     "x": "Trasa quadem górskimi drogami, przez gaje kokosowe i do ukrytych plaż półwyspu."
+    },
+    "damajagua": {
+     "t": "27 wodospadów Damajagua i buggy",
+     "dur": "2–6,5 godziny",
+     "sal": "Puerto Plata, Sosúa i Cabarete",
+     "x": "Skacz i zjeżdżaj po naturalnych kaskadach rzeki Damajagua w kasku i kamizelce, a do tego przejażdżka buggy."
+    },
+    "cayo-arena": {
+     "t": "Cayo Arena",
+     "dur": "8 godzin",
+     "sal": "Odbiór w Puerto Plata, Sosúa i Cabarete",
+     "x": "Piaszczysta wysepka na środku morza ze snorkelingiem na rafach koralowych i rejsem przez namorzyny Punta Rucia."
+    },
+    "cacao-chocolate-mountain": {
+     "t": "Wycieczka kakaowa Chocolate Mountain",
+     "dur": "4–4,5 godziny",
+     "sal": "Puerto Plata i Cabarete",
+     "x": "Wizyta na górskiej plantacji kakao z degustacją i ręcznym wyrobem czekolady."
+    },
+    "laguna-azul-playa-grande": {
+     "t": "Laguna Azul i Playa Grande",
+     "dur": "9 godzin",
+     "sal": "Puerto Plata, Sosúa i Cabarete",
+     "x": "Kąpiel w słodkowodnej Błękitnej Lagunie i popołudnie na Playa Grande, jednej z najpiękniejszych plaż północnego wybrzeża."
+    },
+    "cabalgata-puerto-plata": {
+     "t": "Przejażdżka konna po plaży w Puerto Plata",
+     "dur": "4 godziny",
+     "sal": "Puerto Plata",
+     "x": "Konna przejażdżka wśród pól i po plaży na wybrzeżu Puerto Plata."
+    },
+    "surf-cabarete": {
+     "t": "Lekcja surfingu w Cabarete",
+     "dur": "3,5 godziny",
+     "sal": "Playa Encuentro, Cabarete",
+     "x": "Lekcja dla początkujących z deską w cenie na Playa Encuentro, najsłynniejszej plaży surfingowej w kraju."
+    },
+    "cola-de-pato": {
+     "t": "Canyoning w Cola de Pato",
+     "dur": "6,5–10,5 godziny",
+     "sal": "Cabarete i Sosúa",
+     "x": "Zjazdy na linie, skoki i naturalne zjeżdżalnie w kanionie rzeki Cola de Pato."
+    },
+    "rafting-yaque": {
+     "t": "Rafting na rzece Yaque del Norte",
+     "dur": "3 godziny",
+     "sal": "Jarabacoa",
+     "x": "Bystrza klasy III i IV na najdłuższej rzece kraju, z przewodnikiem, kaskiem i kamizelką."
+    },
+    "parapente-jarabacoa": {
+     "t": "Paralotniarstwo w Jarabacoa",
+     "dur": "15–30 minut lotu",
+     "sal": "Jarabacoa",
+     "x": "Lot w tandemie z pilotem nad doliną Jarabacoa i Kordylierą Centralną."
+    },
+    "finca-cafe-monte-alto": {
+     "t": "Plantacja kawy Monte Alto",
+     "dur": "1 godz. 45 min – 2 godziny",
+     "sal": "Jarabacoa",
+     "x": "Od ziarna do filiżanki na górskiej plantacji kawy, z degustacją."
+    }
+   }
+  },
+  "ru": {
+   "sitio": {
+    "seo": {
+     "titulo": "Caribe Promo RD | Недорогие экскурсии в Доминикане",
+     "descripcion": "Недорогие экскурсии в Доминиканской Республике: остров Саона, Кайо-Левантадо, Дамахагуа, Колониальная зона и многое другое по лучшей цене."
+    },
+    "hero": {
+     "titulo": "Экскурсии по Доминикане по самой низкой цене",
+     "texto": "Знаменитые экскурсии: {excursiones}, направления: {destinos}, от 10 US$. Сравните, выберите и забронируйте в WhatsApp.",
+     "alt": "Пляж острова Саона"
+    },
+    "confianza": [
+     {
+      "t": "Сравнённые цены",
+      "x": "Самый дешёвый вариант каждой знаменитой экскурсии"
+     },
+     {
+      "t": "Акции каждый день",
+      "x": "Скидки и супер цены от 10 US$"
+     },
+     {
+      "t": "Бронирование в WhatsApp",
+      "x": "Подтверждаем дату и трансфер до оплаты"
+     },
+     {
+      "t": "Быстрый ответ",
+      "x": "Вам поможет консультант из Доминиканы"
+     }
+    ],
+    "secciones": {
+     "categorias": {
+      "t": "Чем хотите заняться?"
+     },
+     "flash": {
+      "t": "Горящие предложения дня",
+      "x": "Новые акции каждый день. Обновление через"
+     },
+     "famosas": {
+      "t": "Самые известные экскурсии страны",
+      "x": "Экскурсии, о которых мечтает каждый, в самом доступном варианте."
+     },
+     "destinos": {
+      "t": "Направления",
+      "x": "Выбирайте по региону."
+     },
+     "menos50": {
+      "t": "До 50 US$",
+      "x": "Вариантов отдыха без лишних трат: {n}."
+     },
+     "faq": {
+      "t": "Частые вопросы"
+     }
+    },
+    "faq": [
+     {
+      "q": "Указанная цена — это уже бронирование?",
+      "a": "Нет. Это самая низкая ориентировочная цена, которую мы нашли. После отправки заявки мы подтвердим в WhatsApp окончательную цену с учётом даты, количества человек и отеля, и только после этого вы платите."
+     },
+     {
+      "q": "Трансфер из отеля включён?",
+      "a": "Зависит от экскурсии и района. В описании каждой экскурсии указано место отправления; если ваш отель далеко, мы сообщим о доплате до бронирования."
+     },
+     {
+      "q": "Как оплатить?",
+      "a": "Мы пришлём варианты оплаты после подтверждения наличия мест."
+     },
+     {
+      "q": "Почему так дёшево?",
+      "a": "Мы сравниваем организаторов в каждом регионе и публикуем самый выгодный вариант каждой знаменитой экскурсии."
+     }
+    ],
+    "ficha": {
+     "confirmacion": "В WhatsApp до оплаты",
+     "incluye": "Уточняется при подтверждении с организатором: трансфер, питание, напитки и снаряжение зависят от варианта.",
+     "opiniones": "Отзывов клиентов Caribe Promo RD об этой экскурсии пока нет.",
+     "fotos": "Фотографии места для примера.",
+     "nota": "Сейчас вы ничего не платите. Мы подтвердим наличие мест и окончательную цену."
+    },
+    "pie": {
+     "texto": "Самые известные экскурсии Доминиканской Республики по самой низкой цене.",
+     "nota": "Каждая заявка подтверждается в WhatsApp до оплаты."
+    },
+    "creditosIntro": "Фотографии с Wikimedia Commons под свободными лицензиями. Нажмите, чтобы увидеть оригинал и его лицензию."
+   },
+   "destinos": {
+    "punta-cana": {
+     "n": "Пунта-Кана и Баваро",
+     "s": "Острова, багги, вечеринки и пляжи с белым песком."
+    },
+    "bayahibe": {
+     "n": "Байяибе и Ла-Романа",
+     "s": "Ворота на Саону и Каталину, снорклинг и Альтос-де-Чавон."
+    },
+    "santo-domingo": {
+     "n": "Санто-Доминго",
+     "s": "Колониальная зона, пещеры и атмосфера столицы."
+    },
+    "samana": {
+     "n": "Самана и Лас-Терренас",
+     "s": "Киты, острова, водопады и Лос-Аитисес."
+    },
+    "puerto-plata": {
+     "n": "Пуэрто-Плата и северное побережье",
+     "s": "Дамахагуа, Кайо-Арена, какао и сёрфинг в Кабарете."
+    },
+    "jarabacoa": {
+     "n": "Харабакоа",
+     "s": "Горы, реки, рафтинг и доминиканский кофе."
+    }
+   },
+   "categorias": {
+    "islas": {
+     "n": "Острова и море"
+    },
+    "aventura": {
+     "n": "Приключения"
+    },
+    "naturaleza": {
+     "n": "Природа и водопады"
+    },
+    "cultura": {
+     "n": "Город и культура"
+    },
+    "fiesta": {
+     "n": "Вечеринки и ночная жизнь"
+    },
+    "menos50": {
+     "n": "До 50 US$"
+    }
+   },
+   "excursiones": {
+    "isla-saona": {
+     "t": "Остров Саона на катамаране и катере",
+     "dur": "9–12 часов",
+     "sal": "Отели Пунта-Каны и Баваро или причал Байяибе",
+     "x": "Самая известная экскурсия страны: катамаран с музыкой, скоростной катер, природный бассейн с морскими звёздами и пляж Саоны в национальном парке Котубанама."
+    },
+    "buggy-punta-cana": {
+     "t": "Багги по окрестностям Пунта-Каны",
+     "dur": "3 часа",
+     "sal": "Трансфер из отелей Пунта-Каны и Баваро",
+     "x": "Сами ведите багги по грунтовым и грязевым дорогам, загляните в типичный дом с дегустацией кофе, какао и мамахуаны и искупайтесь в сеноте или на пляже Макао."
+    },
+    "party-boat": {
+     "t": "Пати-бот в Пунта-Кане",
+     "dur": "4 часа",
+     "sal": "Пляж Баваро",
+     "x": "Лодка с музыкой, безлимитным баром и остановкой для снорклинга у рифа, а также купание в природном бассейне напротив Баваро."
+    },
+    "cabalgata-punta-cana": {
+     "t": "Конная прогулка по пляжу в Пунта-Кане",
+     "dur": "3 часа",
+     "sal": "Ранчо в районе Макао и Уверо-Альто",
+     "x": "Прогулка верхом по тропическим тропам до самого берега моря, для новичков и опытных наездников."
+    },
+    "cueva-buggy": {
+     "t": "Пещера Флинтстоунов и багги",
+     "dur": "5 часов",
+     "sal": "Трансфер из отелей Пунта-Каны и Баваро",
+     "x": "Маршрут на багги к пещере с пресной водой, где можно искупаться, с остановками на пляже Макао и в типичном доминиканском доме."
+    },
+    "scuba-doo": {
+     "t": "Scuba Doo: погружение без опыта",
+     "dur": "3,5 часа",
+     "sal": "Пляж Баваро",
+     "x": "Подводный скутер со шлемом-пузырём, чтобы увидеть риф, не умея нырять, с инструктором и фото по желанию."
+    },
+    "ojos-indigenas": {
+     "t": "Охос-Индихенас: лагуны и животные",
+     "dur": "3 часа",
+     "sal": "Экологический заповедник Охос-Индихенас, Puntacana Village",
+     "x": "Тропа по экологическому заповеднику с купанием в бирюзовых пресных лагунах и наблюдением за местной фауной."
+    },
+    "parasailing": {
+     "t": "Парасейлинг в Пунта-Кане",
+     "dur": "1,5 часа",
+     "sal": "Пляж Баваро",
+     "x": "Полёт над Карибским морем с видом на всё побережье Баваро — в одиночку, вдвоём или втроём."
+    },
+    "monkeyland": {
+     "t": "Monkeyland",
+     "dur": "5 часов",
+     "sal": "Трансфер из отелей Пунта-Каны и Баваро",
+     "x": "Заповедник беличьих обезьян посреди джунглей: кормите их с руки, а также посетите плантацию какао и кофе."
+    },
+    "pub-crawl": {
+     "t": "Барная вечеринка в Пунта-Кане",
+     "dur": "5,5 часа",
+     "sal": "Баваро, с трансфером между барами",
+     "x": "Ночной тур по самым оживлённым барам и клубам Баваро с приветственными шотами и входом в заведение на последней остановке."
+    },
+    "santo-domingo-dia": {
+     "t": "Санто-Доминго за один день из Пунта-Каны",
+     "dur": "9–11,5 часа",
+     "sal": "Трансфер из отелей Пунта-Каны и Баваро",
+     "x": "Первый город Америки: Колониальная зона, кафедральный собор Примада, Алькасар-де-Колон и пещера Лос-Трес-Охос, с обедом."
+    },
+    "montana-redonda": {
+     "t": "Монтанья-Редонда и пляж Эсмеральда",
+     "dur": "4,5 часа",
+     "sal": "Трансфер из отелей Пунта-Каны и Баваро, маршрут в Мичес",
+     "x": "Качели с видом на лагуну Редонда, залив Мичес и самое нетронутое побережье востока."
+    },
+    "isla-catalina": {
+     "t": "Остров Каталина со снорклингом",
+     "dur": "8–9 часов",
+     "sal": "Ла-Романа или трансфер из отелей востока",
+     "x": "Катамаран до острова Каталина, снорклинг у «Стены» и в «Аквариуме», пляж с белым песком и обед."
+    },
+    "snorkel-bayahibe": {
+     "t": "Снорклинг в Байяибе",
+     "dur": "2 часа",
+     "sal": "Пляж Байяибе",
+     "x": "Катер к рифам национального парка Котубанама, снаряжение для снорклинга и гид включены."
+    },
+    "buggy-canaverales": {
+     "t": "Багги или квадроцикл по плантациям сахарного тростника",
+     "dur": "3 часа",
+     "sal": "Байяибе и Доминикус",
+     "x": "Маршрут по тростниковым полям Ла-Романы с остановкой в сельской деревне и дегустацией местных продуктов."
+    },
+    "altos-de-chavon": {
+     "t": "Альтос-де-Чавон",
+     "dur": "3–4 часа",
+     "sal": "Отели Байяибе, Ла-Романы и Пунта-Каны",
+     "x": "Копия средиземноморской деревни XVI века над рекой Чавон с амфитеатром, церковью Святого Станислава и смотровой площадкой."
+    },
+    "free-tour-zona-colonial": {
+     "t": "Бесплатная экскурсия по Колониальной зоне",
+     "dur": "1–1,5 часа",
+     "sal": "Парк Колумба, Колониальная зона",
+     "x": "Пешая прогулка с испаноязычным гидом по мощёным улицам старейшего колониального города Америки. В конце платите, сколько считаете нужным."
+    },
+    "zona-colonial-guiada": {
+     "t": "Экскурсия по Колониальной зоне с гидом",
+     "dur": "2 часа",
+     "sal": "Колониальная зона",
+     "x": "Кафедральный собор Примада, улица Лас-Дамас, крепость Осама и Алькасар-де-Колон с официальным гидом."
+    },
+    "tres-ojos": {
+     "t": "Парк Лос-Трес-Охос",
+     "dur": "2 часа",
+     "sal": "Восточный Санто-Доминго",
+     "x": "Известняковые пещеры с подземными озёрами кристально чистой воды в 15 минутах от Колониальной зоны."
+    },
+    "tres-ojos-boca-chica": {
+     "t": "Трес-Охос, Ла-Калета и пляж Бока-Чика",
+     "dur": "7 часов",
+     "sal": "Трансфер в Санто-Доминго",
+     "x": "Утро в пещерах Лос-Трес-Охос, остановка в Ла-Калете и пляжный день в Бока-Чике — любимом пляже жителей столицы."
+    },
+    "food-tour-santo-domingo": {
+     "t": "Гастрономический тур по Санто-Доминго",
+     "dur": "3 часа",
+     "sal": "Колониальная зона",
+     "x": "Мангу, чичаррон, абичуэлас кон дульсе и доминиканский кофе на остановках по Колониальной зоне."
+    },
+    "taller-chocolate": {
+     "t": "Шоколадный мастер-класс Kah Kow",
+     "dur": "от 20 минут до 2 часов",
+     "sal": "Kah Kow Experience, Колониальная зона",
+     "x": "От боба до плитки: узнайте, как перерабатывают доминиканское какао, и сделайте свой шоколад."
+    },
+    "cayo-levantado": {
+     "t": "Кайо-Левантадо",
+     "dur": "7 часов",
+     "sal": "Причал Саманы",
+     "x": "Катер на остров Бакарди в заливе Самана: белый песок, бирюзовая вода и свободный пляжный день."
+    },
+    "ballenas-cayo-levantado": {
+     "t": "Горбатые киты и Кайо-Левантадо",
+     "dur": "3,5–7 часов",
+     "sal": "Причал Саманы",
+     "x": "Наблюдение за горбатыми китами в заливе Самана в сезон (с середины января до конца марта) и вторая половина дня на Кайо-Левантадо."
+    },
+    "salto-el-limon": {
+     "t": "Водопад Эль-Лимон",
+     "dur": "3 часа",
+     "sal": "Эль-Лимон, между Саманой и Лас-Терренасом",
+     "x": "Поход через джунгли к 40-метровому водопаду с купальней."
+    },
+    "los-haitises": {
+     "t": "Лос-Аитисес и Кайо-Левантадо",
+     "dur": "7–8 часов",
+     "sal": "Причал Саманы",
+     "x": "Карстовые холмы, мангровые заросли и пещеры с наскальными рисунками таино в национальном парке Лос-Аитисес, плюс остановка на Кайо-Левантадо."
+    },
+    "playa-rincon": {
+     "t": "Пляж Ринкон",
+     "dur": "7 часов",
+     "sal": "Самана и Лас-Терренас",
+     "x": "Один из самых красивых пляжей Карибского моря: белый песок, кокосовые пальмы и устье реки Каньо-Фрио."
+    },
+    "cuatrimoto-samana": {
+     "t": "Квадроциклы на Самане",
+     "dur": "3,5–7 часов",
+     "sal": "Самана",
+     "x": "Маршрут на квадроцикле по горным дорогам, кокосовым рощам и скрытым пляжам полуострова."
+    },
+    "damajagua": {
+     "t": "27 водопадов Дамахагуа и багги",
+     "dur": "2–6,5 часа",
+     "sal": "Пуэрто-Плата, Сосуа и Кабарете",
+     "x": "Прыгайте и скатывайтесь по природным каскадам реки Дамахагуа в шлеме и жилете, а также прокатитесь на багги."
+    },
+    "cayo-arena": {
+     "t": "Кайо-Арена",
+     "dur": "8 часов",
+     "sal": "Трансфер из Пуэрто-Платы, Сосуа и Кабарете",
+     "x": "Песчаный островок посреди моря со снорклингом на коралловых рифах и прогулкой по мангровым зарослям Пунта-Русии."
+    },
+    "cacao-chocolate-mountain": {
+     "t": "Какао-тур Chocolate Mountain",
+     "dur": "4–4,5 часа",
+     "sal": "Пуэрто-Плата и Кабарете",
+     "x": "Посещение горной плантации какао с дегустацией и изготовлением шоколада ручной работы."
+    },
+    "laguna-azul-playa-grande": {
+     "t": "Лагуна-Асуль и Плайя-Гранде",
+     "dur": "9 часов",
+     "sal": "Пуэрто-Плата, Сосуа и Кабарете",
+     "x": "Купание в пресной Голубой лагуне и вторая половина дня на Плайя-Гранде, одном из самых красивых пляжей северного побережья."
+    },
+    "cabalgata-puerto-plata": {
+     "t": "Конная прогулка по пляжу в Пуэрто-Плате",
+     "dur": "4 часа",
+     "sal": "Пуэрто-Плата",
+     "x": "Прогулка верхом по полям и пляжу на побережье Пуэрто-Платы."
+    },
+    "surf-cabarete": {
+     "t": "Урок сёрфинга в Кабарете",
+     "dur": "3,5 часа",
+     "sal": "Плайя-Энкуэнтро, Кабарете",
+     "x": "Урок для начинающих с доской на Плайя-Энкуэнтро — самом известном сёрф-пляже страны."
+    },
+    "cola-de-pato": {
+     "t": "Каньонинг в Кола-де-Пато",
+     "dur": "6,5–10,5 часа",
+     "sal": "Кабарете и Сосуа",
+     "x": "Спуски на верёвке, прыжки и природные горки в каньоне реки Кола-де-Пато."
+    },
+    "rafting-yaque": {
+     "t": "Рафтинг на реке Яке-дель-Норте",
+     "dur": "3 часа",
+     "sal": "Харабакоа",
+     "x": "Пороги III и IV категории на самой длинной реке страны, с гидом, шлемом и жилетом."
+    },
+    "parapente-jarabacoa": {
+     "t": "Параплан в Харабакоа",
+     "dur": "15–30 минут полёта",
+     "sal": "Харабакоа",
+     "x": "Тандемный полёт с пилотом над долиной Харабакоа и Центральной Кордильерой."
+    },
+    "finca-cafe-monte-alto": {
+     "t": "Кофейная ферма Монте-Альто",
+     "dur": "от 1 ч 45 мин до 2 часов",
+     "sal": "Харабакоа",
+     "x": "От зерна до чашки на горной кофейной ферме, с дегустацией."
+    }
+   }
+  }
+ }
 };
