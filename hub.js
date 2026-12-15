@@ -14,10 +14,12 @@
   var sesion=get(sessionStorage,'cpr-hub-s');if(!sesion){sesion=uid();put(sessionStorage,'cpr-hub-s',sesion)}
   // Atribución de la sesión: código QR de la red y campaña (utm_*), guardados para toda la visita.
   var A={};try{A=JSON.parse(get(sessionStorage,'cpr-hub-a')||'{}')}catch(e){}
-  ['ref','utm_source','utm_medium','utm_campaign'].forEach(function(k){var v=q.get(k);if(v)A[k]=String(v).slice(0,60)});
-  if(A.ref)A.ref=A.ref.toUpperCase();
-  // Si el visitante llegó antes con un código QR válido, sus visitas siguen atribuidas a ese socio.
-  if(!A.ref){try{var R=JSON.parse(localStorage.getItem('cpr-ref')||'null');if(R&&R.ref_code&&(!R.expires_at||R.expires_at>Date.now()))A.ref=R.ref_code}catch(e){}}
+  var refURL=String(q.get('ref')||'').trim().toUpperCase().slice(0,40);
+  ['utm_source','utm_medium','utm_campaign'].forEach(function(k){var v=q.get(k);if(v)A[k]=String(v).slice(0,60)});
+  // Misma regla que las ventas (reservas.js): gana el primer código QR válido durante 30 días.
+  // Así las visitas del hub y la comisión quedan a nombre del mismo socio.
+  var R=null;try{R=JSON.parse(localStorage.getItem('cpr-ref')||'null');if(R&&R.expires_at&&R.expires_at<=Date.now())R=null}catch(e){R=null}
+  if(R&&R.ref_code)A.ref=R.ref_code;else if(refURL&&!A.ref)A.ref=refURL;
   if(!A.origen){var r='';try{r=document.referrer?new URL(document.referrer).hostname:''}catch(e){}if(r&&r!==location.hostname)A.origen=r}
   put(sessionStorage,'cpr-hub-a',JSON.stringify(A));
   var idioma=(document.documentElement.lang||navigator.language||'es').slice(0,2);
@@ -33,7 +35,9 @@
   var CPR=window.CPR||{},EX=CPR.excursiones||[];
   var exc=function(id){for(var i=0;i<EX.length;i++)if(EX[i].id===id)return EX[i];return null};
   send('visita');
-  if(A.ref&&!get(sessionStorage,'cpr-hub-qr')){send('qr');put(sessionStorage,'cpr-hub-qr','1')}
+  // Escaneo = llegada con ?ref= en el enlace; un solo evento por sesión y código (recargar no duplica,
+  // y un visitante que vuelve otro día sin escanear no cuenta como escaneo nuevo).
+  if(refURL&&get(sessionStorage,'cpr-hub-qr')!==refURL){send('qr',{ref:refURL});put(sessionStorage,'cpr-hub-qr',refURL)}
   var last=pagina();
   addEventListener('hashchange',function(){var p=pagina();if(p!==last){last=p;send('visita')}});
   setInterval(function(){if(document.visibilityState==='visible')send('activo')},180000);
@@ -47,6 +51,11 @@
   document.addEventListener('submit',function(e){
     var f=e.target;if(!f.dataset||!f.dataset.book||f.dataset.sending||!f.checkValidity())return;var x=exc(f.dataset.book),v={};
     try{new FormData(f).forEach(function(val,k){v[k]=String(val).slice(0,200)})}catch(err){}
+    if(v.website)return; // robot (campo trampa)
+    // Reintento de la misma solicitud (mismo cliente, excursión, fecha y personas): no se cuenta dos veces.
+    var clave=[f.dataset.book,v.fecha,v.personas,(v.email||'').toLowerCase()].join('|');
+    var hechas=[];try{hechas=JSON.parse(get(sessionStorage,'cpr-hub-sol')||'[]')}catch(err){}
+    if(hechas.indexOf(clave)>=0)return;hechas.push(clave);put(sessionStorage,'cpr-hub-sol',JSON.stringify(hechas.slice(-20)));
     send('solicitud',{datos:JSON.stringify({experiencia:x?x.t:f.dataset.book,destino:x?x.d:'',fecha:v.fecha||'',personas:v.personas||'',hotel:v.hotel||'',precio:x?x.p:'',nombre:v.name||'',email:v.email||'',whatsapp:v.telefono||''})});
   },true);
 })();
