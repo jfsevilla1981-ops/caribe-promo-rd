@@ -350,16 +350,18 @@ document.addEventListener('submit',ev=>{
   const f=ev.target;
   if(f.id==='finder'){ev.preventDefault();F={...F,q:'',dest:f.fdst.value?[f.fdst.value]:[],cat:f.fcat.value?[f.fcat.value]:[],max:+f.fmax.value};if(location.hash==='#excursiones')route();else location.hash='excursiones';return}
   if(f.dataset.book){ev.preventDefault();if(f.dataset.sending)return;const e=E.find(x=>x.id===f.dataset.book);const v=Object.fromEntries(new FormData(f));
+    const o=f.querySelector('.out'),b=f.querySelector('button[type=submit]'),bt=b.textContent;f.dataset.sending='1';b.disabled=true;b.textContent='Enviando…';
+    // Espera a que termine la validación del código QR, para que el código del socio vaya en el mensaje aunque el cliente reserve enseguida.
+    (window.CPRReservas?CPRReservas.listo.catch(()=>null):Promise.resolve()).then(()=>{
     const socio=window.CPRReservas?CPRReservas.socio():'';
     const msg=`Hola Caribe Promo RD, quiero reservar:\n${e.t} (${dn(e.d)})\nFecha: ${v.fecha}\nPersonas: ${v.personas}\nHotel: ${v.hotel||'-'}\nTotal estimado: ${money(e.p*v.personas)}`;
     const detalle=`Excursión: ${e.t} (${dn(e.d)})\nFecha: ${v.fecha}\nPersonas: ${v.personas}\nHotel o recogida: ${v.hotel||'-'}\nWhatsApp del cliente: ${v.telefono||'-'}\nPrecio: ${money(e.p)} por persona · Total estimado: ${money(e.p*v.personas)}`+(socio?`\nCódigo del socio: ${socio}`:'');
-    const o=f.querySelector('.out'),b=f.querySelector('button[type=submit]'),bt=b.textContent;f.dataset.sending='1';b.disabled=true;b.textContent='Enviando…';
     if(f.dataset.lastMessage!==detalle){f.dataset.reference=window.CPRReservas?CPRReservas.uuid():'';f.dataset.lastMessage=detalle}
     const fin=r=>{f.dataset.sending='';b.disabled=false;b.textContent=bt;const ref=r&&r.ok&&r.reference?' #'+String(r.reference).slice(0,8):'';
       if(waOpen(msg+(ref?`\nSolicitud${ref}`:'')+(socio?`\nCódigo del socio: ${socio}`:'')))return;
       o.textContent=r&&r.ok?`¡Recibimos tu solicitud${ref}! Te escribiremos a ${v.email} para confirmar disponibilidad y el pago.`:'No pudimos enviar la solicitud. Revisa tu conexión e inténtalo de nuevo.';o.classList.add('on')};
     if(!window.CPRReservas){fin(null);return}
-    CPRReservas.enviar({id:f.dataset.reference,name:v.name,email:v.email,website:v.website,message:detalle,channel:WA_NUM?'whatsapp':'form'}).then(fin,()=>fin(null))}
+    CPRReservas.enviar({id:f.dataset.reference,name:v.name,email:v.email,website:v.website,message:detalle,channel:WA_NUM?'whatsapp':'form'}).then(fin,()=>fin(null))})}
 });
 document.addEventListener('input',ev=>{
   const t=ev.target;
@@ -386,6 +388,8 @@ document.getElementById('wa').addEventListener('click',()=>{if(waOpen('Hola Cari
 saveFav();
 window.addEventListener('hashchange',route);
 route();
+// Si el código QR se validó después de mostrar la ficha, añade el aviso del socio sin redibujar el formulario.
+window.CPRReservas&&CPRReservas.listo.then(()=>{const c=CPRReservas.socio();if(!c)return;document.querySelectorAll('form.book').forEach(f=>{if(f.querySelector('.socio'))return;const p=document.createElement('p');p.className='socio';p.innerHTML='Recomendado por el socio <b></b> de Recomienda RD';p.querySelector('b').textContent=c;f.querySelector('.total')?.before(p)})}).catch(()=>{});
 }
 </script>
 <script src="hub.js"></script>
