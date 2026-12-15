@@ -7,5 +7,6 @@ Sitio 100 % estático (HTML, JS y fotos) publicado con GitHub Pages en caribepro
 - **Contenido:** `data.js` (`window.CPR`). Lo escribe el panel; no hace falta tocarlo a mano.
 - **Fotos:** `img/*.webp`. El panel convierte las fotos subidas a WebP de 1600 px como máximo.
 - **Vista previa:** `index.html?borrador=1` muestra el borrador guardado en el navegador del panel.
-- `404.html` es una copia de `index.html` (el panel actualiza ambos).
+- **Idiomas:** español en `/` y traducciones en `/en/`, `/fr/`, `/pl/` y `/ru/`. Todas las páginas cargan los mismos `style.css`, `app.js`, `data.js`, `i18n.js`, `reservas.js` y `hub.js`. Las traducciones del contenido están en `data.js` (`traducciones.<idioma>`) y se editan en el panel, sección *Traducciones*; lo que no está traducido se muestra en español. Los textos fijos de la interfaz (botones, filtros, formulario) están en `i18n.js`. Al cambiar de idioma se conservan `?ref=` de los socios QR y la sección abierta; el idioma elegido se recuerda en el navegador.
+- `index.html`, `404.html` y `<idioma>/index.html` se generan con `node herramientas/generar-idiomas.mjs` (solo hace falta si cambia la estructura del HTML; el panel actualiza el título y la descripción de cada idioma al publicar).
 - Créditos de fotos: página `#creditos` y `FUENTES.md`.

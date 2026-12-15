@@ -113,6 +113,9 @@ nav.side .foot a{color:#d8eef0}
  #view{padding:14px}.top{padding:10px 14px}
  .item{grid-template-columns:64px minmax(0,1fr)}.item img{width:64px;height:48px}.item .price{grid-column:2;text-align:left}
 }
+.tr-o{font-size:13px;color:var(--mute);background:var(--soft);border-radius:8px;padding:6px 9px;font-weight:400;white-space:pre-wrap}
+.tag.miss{background:#fdecc8;color:#7a4b00}.tag.ok{background:#dcf5e9;color:#146c3a}
+.ltabs{display:flex;gap:6px;flex-wrap:wrap}.ltabs .btn.on{background:var(--sea);color:#fff;border-color:var(--sea)}
 </style>
 </head>
 <body>
@@ -147,6 +150,7 @@ nav.side .foot a{color:#d8eef0}
     <button data-view="fotos">Fotos <small id="n-img"></small></button>
     <button data-view="textos">Textos y contacto</button>
     <button data-view="faq">Preguntas frecuentes</button>
+    <button data-view="traducciones">Traducciones <small id="n-tr"></small></button>
     <div class="foot">
       <a href="../" target="_blank" rel="noopener">Ver sitio publicado ↗</a>
       <a href="https://github.com/jfsevilla1981-ops/caribe-promo-rd/commits/main" target="_blank" rel="noopener">Historial de cambios ↗</a>
@@ -185,6 +189,9 @@ let C=null,ORIG='',DATA_SHA='',IMGS=[];
 const LOCAL_IMG={};           // fotos recién subidas (aún no visibles en el sitio publicado)
 const NEW=new Set();          // claves creadas en esta sesión (su clave se genera del nombre)
 let view='excursiones',sel=null,q='',qd='';
+let trL='en',trS='textos'; // idioma y apartado abiertos en Traducciones
+const TR_LANGS=[['en','Inglés'],['fr','Francés'],['pl','Polaco'],['ru','Ruso']];
+const LANG_PAGES={es:['index.html','404.html'],en:['en/index.html'],fr:['fr/index.html'],pl:['pl/index.html'],ru:['ru/index.html']};
 
 /* ---------- GitHub ---------- */
 async function gh(path,opt={}){
@@ -216,13 +223,13 @@ const serialize=o=>'// Contenido de Caribe Promo RD. Se edita desde caribepromor
 
 /* ---------- estado ---------- */
 function getP(path){return path.split('.').reduce((o,k)=>o==null?o:o[k],C)}
-function setP(path,v){const ks=path.split('.');const last=ks.pop();const o=ks.reduce((o,k)=>o[k],C);if(v===undefined)delete o[last];else o[last]=v}
+function setP(path,v){const ks=path.split('.');const last=ks.pop();const o=ks.reduce((o,k,i)=>o[k]!=null?o[k]:(o[k]=/^\d+$/.test(ks[i+1]??last)?[]:{}),C);if(v===undefined||(v===''&&path.startsWith('traducciones.')))delete o[last];else o[last]=v}
 function changed(){
   try{localStorage.setItem('cpr-borrador',JSON.stringify(C));localStorage.setItem('cpr-borrador-base',DATA_SHA)}catch(e){}
   status();
 }
 function diffSections(){
-  if(!ORIG)return [];const o=JSON.parse(ORIG);const names={sitio:'textos',destinos:'destinos',categorias:'categorías',excursiones:'excursiones',creditos:'créditos de fotos'};
+  if(!ORIG)return [];const o=JSON.parse(ORIG);const names={sitio:'textos',destinos:'destinos',categorias:'categorías',excursiones:'excursiones',creditos:'créditos de fotos',traducciones:'traducciones'};
   return Object.keys(names).filter(k=>JSON.stringify(o[k])!==JSON.stringify(C[k])).map(k=>names[k]);
 }
 function status(){
@@ -230,7 +237,7 @@ function status(){
   $('dot').classList.toggle('dirty',d.length>0);
   $('stxt').textContent=d.length?'Cambios sin publicar en: '+d.join(', '):'Todo publicado';
   $('bpub').disabled=!d.length;$('bdiscard').disabled=!d.length;
-  $('n-exc').textContent=C.excursiones.length;$('n-des').textContent=C.destinos.length;$('n-cat').textContent=C.categorias.length;$('n-img').textContent=IMGS.length;
+  $('n-exc').textContent=C.excursiones.length;$('n-des').textContent=C.destinos.length;$('n-cat').textContent=C.categorias.length;$('n-img').textContent=IMGS.length;$('n-tr').textContent=trMissingTotal()||'';$('n-tr').title=trMissingTotal()?'Textos sin traducir':'';
 }
 function toast(t,bad){const el=$('toast');el.textContent=t;el.className='on'+(bad?' bad':'');clearTimeout(el._t);el._t=setTimeout(()=>el.className='',bad?7000:3500)}
 function busy(t){$('busytxt').textContent=t||'';$('busy').classList.toggle('on',!!t)}
@@ -292,6 +299,7 @@ document.addEventListener('change',ev=>{const t=ev.target;if(t.tagName==='SELECT
 function uniqueKey(list,base,self){const kf=list==='excursiones'?'id':'k';let k=base,i=2;while(C[list].some(x=>x!==self&&x[kf]===k))k=base+'-'+i++;return k}
 function renameKey(list,it,nk){
   const kf=list==='excursiones'?'id':'k',old=it[kf];if(old===nk)return;it[kf]=nk;
+  Object.values(C.traducciones||{}).forEach(T=>{const m=T&&T[list];if(m&&m[old]){m[nk]=m[old];delete m[old]}});
   if(list==='excursiones'){const ids=C.sitio.secciones.famosas.ids;const i=ids.indexOf(old);if(i>=0)ids[i]=nk}
   if(list==='destinos')C.excursiones.forEach(e=>{if(e.d===old)e.d=nk});
   if(list==='categorias')C.excursiones.forEach(e=>{const i=e.c.indexOf(old);if(i>=0)e.c[i]=nk});
@@ -302,7 +310,7 @@ function render(){
   document.querySelectorAll('nav.side [data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===view));
   $('side').classList.remove('open');
   const v=$('view');
-  v.innerHTML=({excursiones:sel!=null?excEdit:excList,destinos:sel!=null?desEdit:desList,categorias:sel!=null?catEdit:catList,fotos:photos,textos:texts,faq:faqView})[view]();
+  v.innerHTML=({excursiones:sel!=null?excEdit:excList,destinos:sel!=null?desEdit:desList,categorias:sel!=null?catEdit:catList,fotos:photos,textos:texts,faq:faqView,traducciones:trView})[view]();
 }
 
 function excList(){
@@ -331,6 +339,8 @@ function excEdit(){
    ${fArea('Qué incluye (una cosa por línea; si lo dejas vacío se muestra el texto general)',P+'.incluye',{t:'lines',rows:4,ph:'Transporte ida y vuelta\nAlmuerzo buffet\nBebidas'})}
    <label class="ck"><input type="checkbox" data-p="${P}.oculta" ${e.oculta?'checked':''} data-re> Ocultar del sitio (se guarda pero no se muestra)</label>
   </div>
+  <div class="card"><header><div><h2>Traducciones</h2><p class="note">Si cambias el texto en español, revisa también la traducción. Lo que no esté traducido se muestra en español.</p></div></header>
+   <div class="ltabs">${TR_LANGS.map(([k,n])=>{const m=trExcMissing(k,e);return `<button class="btn sec sm" data-act="trgo" data-k="${k}">${n}${m.length?'<span class="tag miss">Falta '+m.length+'</span>':'<span class="tag ok">✓</span>'}</button>`}).join('')}</div></div>
   <div class="card"><header><div><h2>Fotos</h2><p class="note">La primera es la principal (la de la tarjeta). Usa las flechas para cambiar el orden.</p></div></header>
    <div class="photos">${e.img.map((k,j)=>`<div class="ph">${j===0?'<span class="main">Principal</span>':''}<img src="${esc(imgSrc(k))}" alt=""><div class="acts"><button class="ico" title="Mover antes" data-act="imgmove" data-j="${j}" data-d="-1">←</button><button class="ico" title="Mover después" data-act="imgmove" data-j="${j}" data-d="1">→</button><button class="ico" title="Quitar" data-act="imgdel" data-j="${j}">✕</button></div></div>`).join('')}<button class="addph" data-act="imgadd">+ Añadir foto</button></div></div>`;
 }
@@ -396,6 +406,55 @@ function faqView(){
   ${L.map((x,i)=>`<div class="row"><div style="display:grid;gap:8px">${fText('Pregunta',`sitio.faq.${i}.q`)}${fArea('Respuesta',`sitio.faq.${i}.a`,{rows:3})}</div><div class="acts"><button class="ico" data-act="lmove" data-l="sitio.faq" data-i="${i}" data-d="-1">↑</button><button class="ico" data-act="lmove" data-l="sitio.faq" data-i="${i}" data-d="1">↓</button><button class="ico" data-act="ldel" data-l="sitio.faq" data-i="${i}">✕</button></div></div>`).join('')}</div>`;
 }
 
+/* ---------- traducciones ---------- */
+// Cada idioma guarda solo los textos traducidos en C.traducciones[idioma]; lo vacío se muestra en español.
+const TR_EXC=[['t','Nombre'],['dur','Duración'],['sal','Punto de salida / recogida'],['x','Descripción',1],['incluye','Qué incluye (una cosa por línea)',1,'lines']];
+function trLists(path,fn){if(!/^sitio\.(faq|confianza)$/.test(path))return;Object.values(C.traducciones||{}).forEach(T=>{const a=T&&T.sitio&&T.sitio[path.slice(6)];if(Array.isArray(a))fn(a)})}
+const has=v=>v!=null&&v!==''&&!(Array.isArray(v)&&!v.length);
+function trExcMissing(l,e){const T=((C.traducciones||{})[l]||{}).excursiones||{},t=T[e.id]||{};return TR_EXC.filter(([f])=>has(e[f])&&!has(t[f])).map(([,n])=>n)}
+function trSiteFields(){
+  const S=C.sitio,f=[['seo.titulo','Google: título'],['seo.descripcion','Google: descripción',1],['hero.titulo','Portada: título grande'],['hero.texto','Portada: texto ({excursiones} y {destinos} se cambian solos)',1],['hero.alt','Portada: descripción de la foto']];
+  S.confianza.forEach((x,i)=>{f.push([`confianza.${i}.t`,`Ventaja ${i+1}: título`]);f.push([`confianza.${i}.x`,`Ventaja ${i+1}: texto`])});
+  [['categorias','Categorías'],['flash','Ofertas flash'],['famosas','Las más famosas'],['destinos','Destinos'],['menos50','Menos de US$50 ({n} = cantidad)'],['faq','Preguntas frecuentes']].forEach(([k,n])=>{f.push([`secciones.${k}.t`,n+': título']);if(S.secciones[k].x!=null)f.push([`secciones.${k}.x`,n+': texto'])});
+  [['confirmacion','Ficha: confirmación'],['fotos','Ficha: nota bajo las fotos'],['incluye','Ficha: “Qué incluye” general',1],['opiniones','Ficha: texto de opiniones',1],['nota','Ficha: nota bajo el botón de reserva',1]].forEach(([k,n,a])=>f.push(['ficha.'+k,n,a]));
+  f.push(['pie.texto','Pie: frase',1],['pie.nota','Pie: nota de contacto',1],['creditosIntro','Créditos de fotos: introducción',1]);
+  return f;
+}
+function trCount(l){
+  const T=(C.traducciones||{})[l]||{},g=(o,p)=>p.split('.').reduce((o,k)=>o==null?o:o[k],o);let m=0;
+  trSiteFields().forEach(([p])=>{if(has(g(C.sitio,p))&&!has(g(T.sitio,p)))m++});
+  C.sitio.faq.forEach((x,i)=>['q','a'].forEach(k=>{if(has(x[k])&&!has(g(T.sitio,`faq.${i}.${k}`)))m++}));
+  C.destinos.forEach(d=>['n','s'].forEach(k=>{if(has(d[k])&&!has(g(T,`destinos.${d.k}.${k}`)))m++}));
+  C.categorias.forEach(c=>{if(has(c.n)&&!has(g(T,`categorias.${c.k}.n`)))m++});
+  C.excursiones.forEach(e=>m+=trExcMissing(l,e).length);
+  return m;
+}
+function trMissingTotal(){return C?TR_LANGS.reduce((n,[k])=>n+trCount(k),0):0}
+// Campo de traducción: muestra el texto en español encima y guarda en traducciones.<idioma>.<ruta>
+function fTr(label,path,orig,area,type){
+  const v=getP(path),val=type==='lines'?(v||[]).join('\n'):(v??''),o=type==='lines'?(orig||[]).join('\n'):(orig??'');
+  if(!has(orig))return '';
+  return `<label class="fld wide">${esc(label)}${has(v)?'':'<span class="tag miss" style="margin:0">Sin traducir</span>'}<span class="tr-o">${esc(o)}</span>${area?`<textarea data-p="${path}" ${type?`data-t="${type}"`:''} rows="${Math.min(6,Math.max(2,Math.ceil(String(o).length/90)))}">${esc(val)}</textarea>`:`<input data-p="${path}" value="${esc(val)}">`}</label>`;
+}
+function trView(){
+  const l=trL,P='traducciones.'+l,ln=(TR_LANGS.find(x=>x[0]===l)||[])[1];
+  const g=(o,p)=>p.split('.').reduce((o,k)=>o==null?o:o[k],o);
+  const secs=[['textos','Textos del sitio'],['faq','Preguntas frecuentes'],['zonas','Destinos y categorías'],['excursiones','Excursiones']];
+  let body='';
+  if(trS==='textos')body=`<div class="card"><h2>Textos del sitio</h2><div class="grid2">${trSiteFields().map(([p,n,a])=>fTr(n,`${P}.sitio.${p}`,g(C.sitio,p),a)).join('')}</div><p class="note">El título y la descripción para Google se ponen en la página ${l==='es'?'':'/'+l+'/'} al publicar.</p></div>`;
+  else if(trS==='faq')body=`<div class="card"><h2>Preguntas frecuentes</h2>${C.sitio.faq.map((x,i)=>`<div class="row"><div style="display:grid;gap:8px">${fTr('Pregunta '+(i+1),`${P}.sitio.faq.${i}.q`,x.q)}${fTr('Respuesta',`${P}.sitio.faq.${i}.a`,x.a,1)}</div></div>`).join('')}</div>`;
+  else if(trS==='zonas')body=`<div class="card"><h2>Destinos</h2>${C.destinos.map(d=>`<div class="row"><div class="grid2">${fTr('Nombre',`${P}.destinos.${d.k}.n`,d.n)}${fTr('Frase corta',`${P}.destinos.${d.k}.s`,d.s)}</div></div>`).join('')}</div>
+    <div class="card"><h2>Categorías</h2><div class="grid2">${C.categorias.map(c=>fTr('Categoría',`${P}.categorias.${c.k}.n`,c.n)).join('')}</div></div>`;
+  else if(sel!=null&&C.excursiones.find(e=>e.id===sel)){const e=C.excursiones.find(x=>x.id===sel);
+    body=`<div class="toolbar"><button class="btn sec" data-act="trsec" data-k="excursiones">← Volver a excursiones</button><span style="margin-left:auto"></span><a class="btn sec" href="${SITE}${l}/${e.oculta?'?borrador=1':''}#exc-${esc(e.id)}" target="_blank" rel="noopener">Ver en ${esc(ln)} ↗</a></div>
+    <div class="card"><h2>${esc(e.t)}</h2><div class="grid2">${TR_EXC.map(([f,n,a,ty])=>fTr(n,`${P}.excursiones.${e.id}.${f}`,e[f],a,ty)).join('')}</div></div>`}
+  else{sel=null;body=`<div class="card"><h2>Excursiones</h2><div class="list">${C.excursiones.map(e=>{const m=trExcMissing(l,e);const T=g(C,`${P}.excursiones.${e.id}.t`);
+    return `<button class="item" data-act="tropen" data-id="${esc(e.id)}"><img src="${esc(imgSrc(e.img[0]))}" alt="" loading="lazy"><span><b>${esc(T||e.t)}${m.length?`<span class="tag miss">Falta: ${esc(m.join(', ').toLowerCase())}</span>`:'<span class="tag ok">Traducida</span>'}</b><span class="meta">${esc(e.t)}</span></span></button>`}).join('')}</div></div>`}
+  return `<div class="card"><h1>Traducciones</h1><p class="note">El sitio se publica en español (caribepromord.com) y en inglés, francés, polaco y ruso (caribepromord.com/en/, /fr/, /pl/, /ru/). Aquí se edita la versión de cada idioma; el texto gris es el original en español. Lo que dejes vacío se muestra en español.</p>
+   <div class="ltabs">${TR_LANGS.map(([k,n])=>{const m=trCount(k);return `<button class="btn sec sm ${k===l?'on':''}" data-act="trlang" data-k="${k}">${n}${m?`<span class="tag miss">${m}</span>`:''}</button>`}).join('')}</div>
+   <div class="ltabs" style="margin-top:10px">${secs.map(([k,n])=>`<button class="btn sec sm ${k===trS?'on':''}" data-act="trsec" data-k="${k}">${n}</button>`).join('')}</div></div>${body}`;
+}
+
 /* ---------- modales ---------- */
 let modalCb=null;
 function modal(html,cls){$('modal').innerHTML=`<div class="mbox ${cls||''}">${html}</div>`;$('modal').classList.add('on')}
@@ -439,8 +498,9 @@ document.addEventListener('drop',async ev=>{const d=ev.target.closest&&ev.target
 
 /* ---------- publicar ---------- */
 const attr=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-function patchHead(h){
-  const s=C.sitio,t=attr(s.seo.titulo),d=attr(s.seo.descripcion),img='https://caribepromord.com/img/'+s.hero.img+'.webp';
+function patchHead(h,lang){
+  const s=C.sitio,ts=lang&&lang!=='es'&&C.traducciones&&C.traducciones[lang]&&C.traducciones[lang].sitio&&C.traducciones[lang].sitio.seo||{};
+  const t=attr(ts.titulo||s.seo.titulo),d=attr(ts.descripcion||s.seo.descripcion),img='https://caribepromord.com/img/'+s.hero.img+'.webp';
   return h.replace(/<title>[^<]*<\/title>/,`<title>${t}</title>`)
    .replace(/(<meta name="description" content=")[^"]*"/,`$1${d}"`)
    .replace(/(<meta property="og:title" content=")[^"]*"/,`$1${t}"`)
@@ -462,7 +522,7 @@ async function publish(){
     const cur=await readFile('data.js');
     if(cur.sha!==DATA_SHA){busy();const ok=await ask('El contenido cambió en otro lugar','Alguien (u otra pestaña) publicó cambios después de que abriste el panel. Si publicas ahora, tu versión los reemplaza.','Publicar mi versión',true);if(!ok)return;busy('Publicando…')}
     const files=[{path:'data.js',content:serialize(C)}];
-    for(const p of ['index.html','404.html']){const f=await readFile(p);const n=patchHead(f.text);if(n!==f.text)files.push({path:p,content:n})}
+    for(const [lang,ps] of Object.entries(LANG_PAGES))for(const p of ps){let f;try{f=await readFile(p)}catch(e){continue}const n=patchHead(f.text,lang);if(n!==f.text)files.push({path:p,content:n})}
     await commit(files,'Panel: actualizar '+sec.join(', '));
     const f=await readFile('data.js');DATA_SHA=f.sha;ORIG=JSON.stringify(C);NEW.clear();
     localStorage.removeItem('cpr-borrador');status();render();
@@ -503,8 +563,12 @@ const A={
     if(!await ask('¿Eliminar?',`Se eliminará “${esc(d.n)}”${n?` y se quitará de ${n} excursiones`:''}.`,'Eliminar',true))return;
     if(kind==='categorias')C.excursiones.forEach(e=>e.c=e.c.filter(x=>x!==d.k));
     C[kind].splice(sel,1);sel=null;changed();render()},
-  lmove(t){const L=getP(t.dataset.l),i=+t.dataset.i,k=i+(+t.dataset.d);if(k<0||k>=L.length)return;[L[i],L[k]]=[L[k],L[i]];changed();render()},
-  ldel(t){getP(t.dataset.l).splice(+t.dataset.i,1);changed();render()},
+  lmove(t){const L=getP(t.dataset.l),i=+t.dataset.i,k=i+(+t.dataset.d);if(k<0||k>=L.length)return;[L[i],L[k]]=[L[k],L[i]];
+    trLists(t.dataset.l,a=>{while(a.length<=Math.max(i,k))a.push(null);[a[i],a[k]]=[a[k],a[i]]});changed();render()},
+  ldel(t){getP(t.dataset.l).splice(+t.dataset.i,1);trLists(t.dataset.l,a=>a.splice(+t.dataset.i,1));changed();render()},
+  trlang(t){trL=t.dataset.k;render()},trsec(t){trS=t.dataset.k;sel=null;render()},
+  tropen(t){trS='excursiones';sel=t.dataset.id;render();scrollTo(0,0)},
+  trgo(t){view='traducciones';trL=t.dataset.k;trS='excursiones';sel=C.excursiones[sel].id;render();scrollTo(0,0)},
   ladd(t){const l=t.dataset.l;getP(l).push(l==='sitio.faq'?{q:'',a:''}:{t:'',x:''});changed();render()},
   credit(t){const k=t.dataset.k;C.creditos=C.creditos||[];const c=C.creditos.find(x=>x.k===k)||{k,t:'',au:'',lic:'',url:''};
     modal(`<header><h2>Crédito de la foto ${esc(k)}</h2><button class="ico" data-act="mclose">✕</button></header><p class="note">Solo hace falta para fotos de otras personas (por ejemplo, de Wikimedia). Deja el autor vacío si la foto es tuya.</p>
