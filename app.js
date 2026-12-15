@@ -5,7 +5,7 @@
 // del contenido en CPR.traducciones[idioma] (si falta alguna, se muestra el texto en español).
 const LANG=document.documentElement.lang||'es';
 const designParam=new URLSearchParams(location.search).get('design');
-document.documentElement.dataset.design=['1','2','3','4'].includes(designParam)?designParam:'1';
+document.documentElement.dataset.design=['1','2','3','4','5','6'].includes(designParam)?designParam:'5';
 const IS_PREVIEW=new URLSearchParams(location.search).get('borrador')==='1';
 const LANGS=window.CPR_IDIOMAS||[{k:'es',n:'Español',path:'/'}];
 const UI0=(window.CPR_UI||{}).es||{},UI=(window.CPR_UI||{})[LANG]||UI0;
@@ -70,8 +70,8 @@ function faq(){
 
 function msLeft(){const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);return m-n}
 function home(){
-  const layout=String(new URLSearchParams(location.search).get('design')||'1');
-  const v=['1','2','3','4'].includes(layout)?layout:'1';
+  const layout=String(new URLSearchParams(location.search).get('design')||'5');
+  const v=['1','2','3','4','5','6'].includes(layout)?layout:'5';
   document.documentElement.dataset.design=v;
   const phrases={
     es:['Descubre la República Dominicana','con Caribe Promo RD','Planifica tus excursiones en Punta Cana','Vive el Caribe con los mejores precios','Excursiones, naturaleza, playas y aventura a los mejores precios.','Ver ofertas','Explora nuestras excursiones','Reservar ahora','Tours destacados','Nuestros destinos favoritos','Categorías','Vive el Caribe a tu manera','Ofertas especiales','Experiencias únicas al mejor precio','Más aventura.','Menos gasto.','Buggies / ATV','Snorkeling','Cabalgatas','Catamaranes','Cascadas','Cultura','Ver detalles'],
@@ -96,6 +96,25 @@ function home(){
   if(v==='2') primary=`<section class="ref-hero ref-editorial">${photo('rincon1',S.hero.alt)}${intro(t(0)+'<br><small>'+t(1)+'</small>',t(4),t(6),'#excursiones')}</section><section class="ref-editorial-band"><div class="ref-section ref-circle-row">${navs(true)}<strong>${t(11)}</strong></div></section><section class="ref-section"><h2>${t(8)}</h2>${tiles()}</section>`;
   if(v==='3') primary=`<section class="ref-hero ref-search">${photo('saona0',S.hero.alt)}${intro(t(2),t(13),'','')}${finder()}</section><section class="ref-section"><h2 class="ref-center">${t(9)}</h2>${dests()}</section><section class="ref-section"><h2>${t(8)}</h2>${tiles()}</section>`;
   if(v==='4') primary=`<div class="ref-promo-strip"><b>★ &nbsp; ${t(12)}</b><span>${u('under50')}</span><a href="#ofertas">${t(5)} →</a></div><section class="ref-deals-layout"><aside class="ref-sidebar"><h2>${t(10)}</h2>${activities.map(x=>`<a href="#exc-${esc(x.e.id)}">${ico(x.icon)}${esc(x.label)}</a>`).join('')}<a href="#excursiones">${u('all')} →</a></aside><div><section class="ref-hero ref-deals">${photo('snorkel0','Snorkeling')}${intro(t(3), '',t(7),'#excursiones')}</section><div class="ref-section"><div class="head"><h2>${t(8)}</h2><a href="#excursiones">${u('see_all')}</a></div>${tiles()}</div></div></section>`;
+  const messages={
+   es:['Tu próxima aventura empieza aquí','Descubre el Caribe a tu ritmo, sin gastar de más.','Explora por experiencia','Excursiones para todos los bolsillos','Compara precios y encuentra tu próximo plan.','Elige tu presupuesto'],
+   en:['Your next adventure starts here','Discover the Caribbean at your pace, for less.','Explore by experience','Tours for every budget','Compare prices and find your next adventure.','Choose your budget'],
+   fr:['Votre prochaine aventure commence ici','Découvrez les Caraïbes à votre rythme, à petit prix.','Explorer par expérience','Des excursions pour tous les budgets','Comparez les prix et trouvez votre prochaine aventure.','Choisissez votre budget'],
+   pl:['Twoja kolejna przygoda zaczyna się tutaj','Odkrywaj Karaiby we własnym tempie i taniej.','Wybierz doświadczenie','Wycieczki na każdą kieszeń','Porównaj ceny i wybierz swoją przygodę.','Wybierz budżet'],
+   ru:['Ваше следующее приключение начинается здесь','Откройте Карибы без лишних затрат.','Выберите впечатление','Экскурсии на любой бюджет','Сравните цены и выберите приключение.','Выберите бюджет']
+  };
+  const z=messages[LANG]||messages.es;
+  if(v==='5'){
+   const selected=['isla-saona','snorkel-bayahibe','salto-el-limon','cabalgata-punta-cana','free-tour-zona-colonial'].map(id=>E.find(e=>e.id===id)).filter(Boolean);
+   const mosaic=selected.map((e,i)=>'<a class="studio-tile '+(i===0?'studio-main':'')+'" href="#exc-'+esc(e.id)+'">'+ph(e.img[0],e.t)+'<div><span>'+esc(dn(e.d))+'</span><h3>'+esc(e.t)+'</h3><b>'+u('from')+' '+money(e.p)+' ↗</b></div></a>').join('');
+   primary='<section class="studio-intro"><span>CARIBE PROMO RD · '+u('all_dr')+'</span><h1>'+esc(z[0])+'</h1><p>'+esc(z[1])+'</p><a class="btn" href="#excursiones">'+t(6)+' →</a></section><div class="studio-mosaic">'+mosaic+'</div><section class="studio-bottom"><div><h2>'+esc(z[2])+'</h2>'+navs()+'</div><a href="#ofertas"><span>'+t(15)+'</span><strong>'+u('under50')+' →</strong></a></section>';
+  }
+  if(v==='6'){
+   const rows=E.filter(e=>e.p>0&&e.p<50).sort((a,b)=>a.p-b.p).slice(0,6).map(e=>'<article class="price-row"><a class="price-photo" href="#exc-'+esc(e.id)+'">'+ph(e.img[0],e.t)+'</a><div class="price-copy"><span>'+esc(dn(e.d))+'</span><h3><a href="#exc-'+esc(e.id)+'">'+esc(e.t)+'</a></h3><small>'+esc(e.dur)+'</small></div><div class="price-action"><small>'+u('from')+'</small><strong>'+money(e.p)+'</strong><a href="#exc-'+esc(e.id)+'">'+t(22)+' →</a></div></article>').join('');
+   const budgets=[30,50,75,200].map(n=>'<a class="budget-jump" data-budget="'+n+'" href="#excursiones"><span>'+(n===200?u('nolimit'):u('maxprice'))+'</span><strong>'+(n===200?u('all'):'US$'+n)+'</strong><span>↗</span></a>').join('');
+   primary='<section class="value-hero"><div class="value-copy"><span>'+t(14)+' '+t(15)+'</span><h1>'+esc(z[3])+'</h1><p>'+esc(z[4])+'</p><a class="btn" href="#ofertas">'+t(5)+' →</a></div><div class="value-image">'+ph('saona0','Isla Saona')+'</div></section><section class="budget-section"><h2>'+esc(z[5])+'</h2><div class="budget-grid">'+budgets+'</div></section><section class="price-section"><div class="head"><h2>'+u('under50')+'</h2><a href="#ofertas">'+u('see_all')+'</a></div><div class="price-rows">'+rows+'</div></section>';
+  }
+
   return `<div class="ref-page">${primary}</div>${trust()}<section class="band" id="destinos"><div class="wrap"><div class="head"><h2>${esc(S.secciones.destinos.t)}</h2><a href="#excursiones">${u('see_all')}</a></div><div class="dests">${D.map(d=>`<a class="dest" href="#destino-${d.k}">${ph(d.img,d.n)}<div><h3>${esc(d.n)}</h3></div></a>`).join('')}</div></div></section><section><div class="wrap"><div class="head"><h2>${u('under50')}</h2><a href="#ofertas">${u('see_all')}</a></div><div class="grid">${E.filter(e=>e.p<50).slice(0,8).map(card).join('')}</div></div></section><section class="warm" id="ayuda"><div class="wrap"><h2>${u('faq')}</h2>${faq()}</div></section>`;
 }
 
@@ -232,6 +251,7 @@ document.addEventListener('change',ev=>{
   else if(t.id==='sort'){F.sort=t.value;results()}
 });
 document.addEventListener('click',ev=>{
+  const budget=ev.target.closest('[data-budget]');if(budget){ev.preventDefault();F={q:'',dest:[],cat:[],max:Number(budget.dataset.budget),dur:'',sort:'precio'};if(location.hash==='#excursiones')route();else location.hash='excursiones';return}
   const t=ev.target.closest('[data-fav],[data-home],[data-rail],[data-clear],[data-ftoggle]');if(!t)return;
   if(t.dataset.fav){ev.preventDefault();const i=fav.indexOf(t.dataset.fav);if(i<0)fav.push(t.dataset.fav);else fav.splice(i,1);saveFav();
     const on=fav.includes(t.dataset.fav);document.querySelectorAll(`[data-fav="${t.dataset.fav}"]`).forEach(b=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);if(!b.classList.contains('heart'))b.textContent=on?u('saved'):u('save')})}
