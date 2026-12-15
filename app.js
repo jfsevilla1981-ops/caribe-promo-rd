@@ -163,7 +163,7 @@ function route(){
 
 /* ---------- idiomas ---------- */
 // Al cambiar de idioma se conservan los parámetros (?ref=CODIGO&ref_source=qr de los socios, utm_*) y la sección abierta.
-const langHref=l=>l.path+location.search.replace(/([?&])borrador=1(&|$)/,'$1').replace(/[?&]$/,'')+location.hash;
+const langHref=l=>l.path+location.search+location.hash;
 function langLinks(){document.querySelectorAll('[data-lang]').forEach(a=>{const l=LANGS.find(x=>x.k===a.dataset.lang);if(l)a.href=langHref(l)})}
 function langMenu(){
   const cur=LANGS.find(l=>l.k===LANG)||LANGS[0];
