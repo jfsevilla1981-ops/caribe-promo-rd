@@ -6,6 +6,7 @@ window.CPR = {
   "whatsapp": "",
   "email": "sales@caribepromord.com",
   "email_info": "info@caribepromord.com",
+  "instagram": "caribepromord",
   "seo": {
    "titulo": "Caribe Promo RD | Excursiones baratas en República Dominicana",
    "descripcion": "Excursiones baratas en República Dominicana: Isla Saona, Cayo Levantado, Damajagua, Zona Colonial y más, al mejor precio."
