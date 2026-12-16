@@ -218,7 +218,7 @@ document.querySelectorAll('[data-t-aria]').forEach(el=>el.setAttribute('aria-lab
 langMenu();
 
 document.getElementById('fdesc').textContent=S.pie.texto;document.getElementById('fnote').textContent=S.pie.nota;
-document.getElementById('fcont').innerHTML='WhatsApp: '+(WA_NUM?`<a href="https://wa.me/${WA_NUM}">+${WA_NUM}</a>`:u('tbc_num'))+'<br>'+u('email')+': '+([S.email,S.email_info].filter(Boolean).map(m=>`<a href="mailto:${esc(m)}">${esc(m)}</a>`).join(' · ')||u('tbc'));
+document.getElementById('fcont').innerHTML='WhatsApp: '+(WA_NUM?`<a href="https://wa.me/${WA_NUM}">+${WA_NUM}</a>`:u('tbc_num'))+'<br>'+u('email')+': '+([S.email,S.email_info].filter(Boolean).map(m=>`<a href="mailto:${esc(m)}">${esc(m)}</a>`).join(' · ')||u('tbc'))+(S.instagram?`<br>Instagram: <a href="https://www.instagram.com/${esc(String(S.instagram).replace(/^@/,''))}/" target="_blank" rel="noopener">@${esc(String(S.instagram).replace(/^@/,''))}</a>`:'');
 document.getElementById('fdest').innerHTML=D.filter(d=>E.some(e=>e.d===d.k)).map(d=>`<a href="#destino-${d.k}">${esc(d.n)}</a>`).join('<br>');
 document.getElementById('hsearch').addEventListener('submit',ev=>{ev.preventDefault();F={...F,q:document.getElementById('hq').value,dest:[],cat:[]};if(location.hash==='#excursiones')route();else location.hash='excursiones'});
 document.addEventListener('submit',ev=>{
