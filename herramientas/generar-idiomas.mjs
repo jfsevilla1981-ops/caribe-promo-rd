@@ -54,6 +54,7 @@ ${is404?'<meta name="robots" content="noindex">\n':''}
   <nav class="hlinks" data-t-aria="nav" aria-label="${u('nav')}">
     <a href="#excursiones" class="hide-s" data-t="excursions">${u('excursions')}</a>
     <a href="#ofertas" class="hide-xs" data-t="offers">${u('offers')}</a>
+    <a href="/blog/" class="hide-xs">${L.k==='ru'?'Блог':'Blog'}</a>
     <a href="#favoritas" class="favl"><span data-t="favorites">${u('favorites')}</span><span class="fav-count" id="favc"></span></a>
   </nav>
 </div></header>
@@ -65,7 +66,7 @@ ${is404?'<meta name="robots" content="noindex">\n':''}
 <footer><div class="wrap">
   <div><a class="logo" href="#" data-home><img class="brand-logo" src="/img/caribe-promo-footer.webp" alt="Caribe Promo RD" width="280" height="167" decoding="async"></a><p id="fdesc"></p></div>
   <div><b data-t="f_dest">${u('f_dest')}</b><p id="fdest"></p></div>
-  <div><b data-t="f_help">${u('f_help')}</b><p><a href="#ayuda" data-t="faq">${u('faq')}</a><br><a href="#ofertas" data-t="offers">${u('offers')}</a><br><a href="#excursiones" data-t="all">${u('all')}</a><br><a href="#creditos" data-t="credits">${u('credits')}</a></p></div>
+  <div><b data-t="f_help">${u('f_help')}</b><p><a href="#ayuda" data-t="faq">${u('faq')}</a><br><a href="#ofertas" data-t="offers">${u('offers')}</a><br><a href="#excursiones" data-t="all">${u('all')}</a><br><a href="/blog/">${L.k==='ru'?'Блог':'Blog'}</a><br><a href="#creditos" data-t="credits">${u('credits')}</a></p></div>
   <div><b data-t="contact">${u('contact')}</b><p id="fcont"></p><p class="note" style="color:#a9c3c8" id="fnote"></p><p id="flang">${LANGS.map(x=>`<a hreflang="${x.k}" lang="${x.k}" href="${x.path}">${html(x.n)}</a>`).join(' · ')}</p></div>
 </div></footer>
 

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" preserveAspectRatio="xMidYMid slice">
+<defs>
+<radialGradient id="jungle" cx=".5" cy=".5" r=".75"><stop offset="0" stop-color="#2f6b3c"/><stop offset="1" stop-color="#123522"/></radialGradient>
+<radialGradient id="stone" cx=".5" cy=".45" r=".6"><stop offset=".55" stop-color="#cfc2a4"/><stop offset="1" stop-color="#8d7d5f"/></radialGradient>
+<radialGradient id="water" cx=".46" cy=".4" r=".62"><stop offset="0" stop-color="#7ff4f2"/><stop offset=".35" stop-color="#19c7d6"/><stop offset=".75" stop-color="#0a7fae"/><stop offset="1" stop-color="#06456f"/></radialGradient>
+<linearGradient id="ray" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<clipPath id="cw"><path d="M603 168c150 0 260 75 280 180 20 105-45 200-165 233-115 32-255 16-330-52s-98-158-57-245S453 168 603 168z"/></clipPath><filter id="r"><feGaussianBlur stdDeviation="6"/></filter><filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="1200" height="750" fill="url(#jungle)"/>
+<g fill="#3f8a4a" opacity=".85">
+<path d="M-40 120c120-60 220-10 260 60-110-20-190 10-260 60z"/><path d="M1240 90c-140-40-230 20-260 90 100-30 190-10 260 40z"/>
+<path d="M-30 640c140-70 250-20 300 50-120-20-210 10-300 70z"/><path d="M1230 660c-150-50-250 10-290 80 110-25 200-5 290 45z"/>
+<path d="M160 -20c40 110 120 160 210 170-90 40-190 10-250-60z"/><path d="M1020 -30c-30 120-110 170-200 180 90 40 190 5 250-70z"/>
+</g>
+<path d="M600 95c190-5 330 90 365 230 35 140-50 270-205 320-150 50-330 30-430-60S195 370 250 250 410 100 600 95z" fill="url(#stone)"/>
+<path d="M600 150c160-2 280 80 305 195 25 115-45 220-175 258-125 37-275 20-360-55s-110-170-65-265S440 152 600 150z" fill="#6f6046" opacity=".55"/>
+<path d="M603 168c150 0 260 75 280 180 20 105-45 200-165 233-115 32-255 16-330-52s-98-158-57-245S453 168 603 168z" fill="url(#water)"/>
+<g opacity=".6" filter="url(#soft)"><ellipse cx="560" cy="300" rx="190" ry="80" fill="#c9fbff"/></g>
+<g clip-path="url(#cw)"><g fill="url(#ray)" opacity=".6" filter="url(#r)"><path d="M470 168l60 0-90 420-40 0z"/><path d="M600 168l40 0-30 430-40 0z"/><path d="M720 175l50 10 60 380-40 10z"/></g>
+<g fill="none" stroke="#e9fbff" stroke-width="4" stroke-linecap="round" opacity=".55"><path d="M430 420c60-18 120-18 180 0"/><path d="M560 470c70-16 140-14 200 4"/><path d="M480 520c50-12 100-12 150 0"/></g></g>
+<g stroke="#4f8f3e" stroke-width="6" stroke-linecap="round" fill="none" opacity=".9"><path d="M520 98c-6 60 6 100-2 150"/><path d="M690 104c6 50-6 90 3 140"/><path d="M790 140c-4 40 6 70-2 110"/></g>
+<g fill="#5aa84a"><circle cx="520" cy="250" r="9"/><circle cx="693" cy="246" r="9"/><circle cx="788" cy="252" r="8"/></g>
+</svg>
