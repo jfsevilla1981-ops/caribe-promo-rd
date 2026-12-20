@@ -11,10 +11,10 @@ document.documentElement.lang=lang;
 
 var T={
  es:{blog:"Blog",all:"Todas",search:"Buscar en el blog",read:"Leer artículo",min:"min de lectura",by:"Por",none:"No hay entradas con esa búsqueda.",feat:"Destacado",
-     back:"Volver al blog",share:"Compartir",copy:"Copiar enlace",copied:"Enlace copiado",related:"Sigue leyendo",author:"Juansito",authorBio:"Viajero y narrador de Top Excursions. Cada semana cuenta en primera persona una excursión de República Dominicana, con consejos prácticos para disfrutarla.",
+     back:"Volver al blog",share:"Compartir",copy:"Copiar enlace",copied:"Enlace copiado",related:"Sigue leyendo",author:"Juansito",authorBio:"Viajero y narrador de Caribe Promo RD. Cada semana cuenta en primera persona una excursión de República Dominicana, con consejos prácticos para disfrutarla.",
      notfound:"No encontramos esta entrada.",cats:{islas:"Islas y playas",aventura:"Aventura",naturaleza:"Naturaleza",cultura:"Cultura e historia",noticias:"Noticias",consejos:"Consejos de viaje"}},
  en:{blog:"Blog",all:"All",search:"Search the blog",read:"Read article",min:"min read",by:"By",none:"No posts match your search.",feat:"Featured",
-     back:"Back to the blog",share:"Share",copy:"Copy link",copied:"Link copied",related:"Keep reading",author:"Juansito",authorBio:"Traveler and storyteller at Top Excursions. Every week he shares a first-hand Dominican Republic excursion, with practical tips to enjoy it.",
+     back:"Back to the blog",share:"Share",copy:"Copy link",copied:"Link copied",related:"Keep reading",author:"Juansito",authorBio:"Traveler and storyteller at Caribe Promo RD. Every week he shares a first-hand Dominican Republic excursion, with practical tips to enjoy it.",
      notfound:"We couldn't find this post.",cats:{islas:"Islands & beaches",aventura:"Adventure",naturaleza:"Nature",cultura:"Culture & history",noticias:"News",consejos:"Travel tips"}}
 };
 var L=T[lang]||T.es; if(C.text&&C.text[lang]){for(var k in C.text[lang])L[k]=C.text[lang][k]}
