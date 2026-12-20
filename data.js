@@ -781,6 +781,13 @@ window.CPR = {
  ],
  "creditos": [
   {
+   "k": "hoyo-azul",
+   "t": "Dominican Republic Hoyo Azul.jpg",
+   "lic": "CC BY 2.0",
+   "au": "adam w",
+   "url": "https://commons.wikimedia.org/wiki/File:Dominican_Republic_Hoyo_Azul.jpg"
+  },
+  {
    "k": "alcazar0",
    "t": "Santo Domingo - Alcazar de Colon 02.JPG",
    "lic": "CC BY-SA 4.0",

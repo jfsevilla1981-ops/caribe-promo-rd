@@ -74,7 +74,7 @@ Many tours combine the village with La Romana town, a cigar factory, the Casa de
 ## Is it worth it?
 Yes. It is a day of strolling, history, art and views: a village that looks European, made by Dominican hands, with views that could only be here. See you on the next trip!`}},
 
-{ slug:"hoyo-azul-scape-park-cap-cana", fecha:"2026-12-11", cat:"aventura", img:"img/hoyo-azul.svg", min:6,
+{ slug:"hoyo-azul-scape-park-cap-cana", fecha:"2026-12-11", cat:"aventura", img:"img/hoyo-azul.webp", min:6,
   es:{ t:"Hoyo Azul / Scape Park: un cenote turquesa al pie del Farallón de Cap Cana",
        r:"Selva, cuevas, tirolinas y un baño de agua dulce en un cenote que parece retocado con filtro, a minutos del aeropuerto.",
        x:`¡Hola, viajeros! Hoy les quiero presentar uno de esos lugares que parecen retocados con filtro, pero que son así de verdad: el Hoyo Azul, un cenote de agua turquesa al pie de un acantilado de piedra caliza, dentro de Scape Park, en Cap Cana.
