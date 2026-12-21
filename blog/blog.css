@@ -107,3 +107,4 @@
  .b-hero-img{padding:0}.b-hero-img img,.b-hero-img .b-ph{border-radius:0;aspect-ratio:16/10}
 }
 @media(prefers-reduced-motion:reduce){#blog-app *{transition:none!important}}
+@media(max-width:760px){.b-share{align-items:center}}

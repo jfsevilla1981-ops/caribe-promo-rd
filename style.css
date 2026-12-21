@@ -322,3 +322,12 @@ footer{background:#082e60;color:#e7f1fc}
 footer .logo{display:inline-flex;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0;max-width:100%;align-items:center}
 footer .brand-logo{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;width:220px;max-width:100%;height:auto;object-fit:contain;display:block;-webkit-mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent),linear-gradient(to bottom,transparent,#000 4%,#000 96%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent),linear-gradient(to bottom,transparent,#000 4%,#000 96%,transparent);mask-composite:intersect}
 footer #fdesc{margin-top:12px;line-height:1.6}
+
+/* Ajuste móvil 2026-12-21: aviso de idioma en una línea, menú alineado y fichas sin huecos */
+@media(max-width:820px){
+.langbar{flex-wrap:nowrap;gap:10px}.langbar span{flex:1;min-width:0;line-height:1.3}.langbar .btn,.langbar button{flex:none}
+header .hlinks .hide-s,header .hlinks .hide-xs{display:flex}
+header .hlinks a{line-height:1.3}
+.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media(max-width:350px){header .hlinks{gap:2px}header .hlinks a{flex:1 1 auto;font-size:11.5px;padding-inline:2px}.langbar .btn{padding:0 10px;font-size:13px}}
