@@ -35,6 +35,8 @@ const D=CPR.destinos,C=CPR.categorias,E=CPR.excursiones.filter(e=>!e.oculta&&D.s
 // Versión en español de cada excursión: la duración se usa para los filtros y la reserva llega al equipo en español.
 const ES=Object.fromEntries(CPR0.excursiones.map(e=>[e.id,e]));const esD=k=>(CPR0.destinos.find(d=>d.k===k)||{}).n||'';
 const app=document.getElementById('app');
+// Conserva el enlace estático y rastreable de la portada al render interactivo.
+const rdEndorsement=document.getElementById('cpr-rd-endorsement')?.outerHTML||'';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dn=k=>(D.find(d=>d.k===k)||{}).n||'';
 const usd=p=>'US$'+(Number.isInteger(p)?p:p.toFixed(2));
@@ -117,7 +119,7 @@ function home(){
    primary='<section class="value-hero"><div class="value-copy"><span>'+t(14)+' '+t(15)+'</span><h1>'+esc(z[3])+'</h1><p>'+esc(z[4])+'</p><a class="btn" href="#ofertas">'+t(5)+' →</a></div><div class="value-image">'+ph('saona0','Isla Saona')+'</div></section><section class="budget-section"><h2>'+esc(z[5])+'</h2><div class="budget-grid">'+budgets+'</div></section><section class="price-section"><div class="head"><h2>'+u('under50')+'</h2><a href="#ofertas">'+u('see_all')+'</a></div><div class="price-rows">'+rows+'</div></section>';
   }
 
-  return `<div class="ref-page">${primary}</div>${trust()}<section class="band" id="destinos"><div class="wrap"><div class="head"><h2>${esc(S.secciones.destinos.t)}</h2><a href="#excursiones">${u('see_all')}</a></div><div class="dests">${D.map(d=>`<a class="dest" href="#destino-${d.k}">${ph(d.img,d.n)}<div><h3>${esc(d.n)}</h3></div></a>`).join('')}</div></div></section><section><div class="wrap"><div class="head"><h2>${u('under50')}</h2><a href="#ofertas">${u('see_all')}</a></div><div class="grid">${E.filter(e=>e.p<50).slice(0,8).map(card).join('')}</div></div></section><section class="warm" id="ayuda"><div class="wrap"><h2>${u('faq')}</h2>${faq()}</div></section>`;
+  return `<div class="ref-page">${primary}</div>${trust()}${rdEndorsement}<section class="band" id="destinos"><div class="wrap"><div class="head"><h2>${esc(S.secciones.destinos.t)}</h2><a href="#excursiones">${u('see_all')}</a></div><div class="dests">${D.map(d=>`<a class="dest" href="#destino-${d.k}">${ph(d.img,d.n)}<div><h3>${esc(d.n)}</h3></div></a>`).join('')}</div></div></section><section><div class="wrap"><div class="head"><h2>${u('under50')}</h2><a href="#ofertas">${u('see_all')}</a></div><div class="grid">${E.filter(e=>e.p<50).slice(0,8).map(card).join('')}</div></div></section><section class="warm" id="ayuda"><div class="wrap"><h2>${u('faq')}</h2>${faq()}</div></section>`;
 }
 
 function filtered(){

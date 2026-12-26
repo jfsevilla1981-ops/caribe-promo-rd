@@ -51,6 +51,23 @@ const B={
   cats:{islas:'Ilhas e praias',aventura:'Aventura',naturaleza:'Natureza',cultura:'Cultura e história',noticias:'Notícias',consejos:'Dicas de viagem'}}
 };
 const AUTHOR='Juansito';
+const RD_URL='https://www.recomiendard.com/';
+const RD_PARENT={'@type':'Organization','@id':RD_URL+'#org',name:'Recomienda RD',url:RD_URL};
+const RD_INSTAGRAM=['https://www.instagram.com/caribepromord/'];
+const RD_TEXT={
+ es:['Recomendado por Recomienda RD:','la red que califica y recomienda las mejores actividades de República Dominicana'],
+ en:['Recommended by Recomienda RD:','the network that rates and recommends the best activities in the Dominican Republic'],
+ fr:['Recommandé par Recomienda RD :','le réseau qui évalue et recommande les meilleures activités en République dominicaine'],
+ pl:['Polecane przez Recomienda RD:','sieć, która ocenia i poleca najlepsze atrakcje na Dominikanie'],
+ ru:['Рекомендовано Recomienda RD:','сеть, которая оценивает и рекомендует лучшие развлечения в Доминиканской Республике'],
+ pt:['Recomendado pela Recomienda RD:','a rede que avalia e recomenda as melhores atividades da República Dominicana']
+};
+function endorsement(k,footer=false){
+ const [title,copy]=RD_TEXT[k]||RD_TEXT.es;
+ const link=`<a class="cpr-rd-link" href="${RD_URL}"><img src="/img/recomienda-rd-azul-caribe.webp" alt="" width="960" height="852" loading="lazy" decoding="async"><span class="cpr-rd-copy"><strong>${html(title)}</strong> <span>${html(copy)}</span></span></a>`;
+ return footer?`<div class="cpr-rd-footer">${link}</div>`:`<section id="cpr-rd-endorsement" class="cpr-rd-endorsement"><div class="wrap">${link}</div></section>`;
+}
+
 
 /* datos: {CPR, LANGS, UI, POSTS, TR}  (window.CPR, CPR_IDIOMAS, CPR_UI, BLOG_POSTS, BLOG_TR)
    Devuelve {ruta: contenido}. soloDatos:true = solo lo que depende de data.js (portadas, 404 y llms.txt). */
@@ -96,7 +113,7 @@ ${E.filter(e=>e.d===d.k).map(e=>`<article><h3>${html(e.t)}</h3><p>${html(e.x)}</
 function homeLd(L,C,url){
   const S=C.sitio,E=visible(C),ps=E.map(e=>e.p);
   return {'@context':'https://schema.org','@graph':[
-    {'@type':'TravelAgency','@id':BASE+'/#agencia',name:S.nombre,url,description:S.seo.descripcion,image:`${BASE}/img/${S.hero.img}.webp`,logo:BASE+'/img/caribe-promo-logo.webp',email:S.email,areaServed:AREA[L.k],priceRange:`US$${Math.min(...ps)} - US$${Math.max(...ps)}`,...(S.instagram?{sameAs:['https://www.instagram.com/'+String(S.instagram).replace(/^@/,'')+'/']}:{})},
+    {'@type':['TravelAgency','Organization'],'@id':BASE+'/#agencia',name:'Caribe Promo RD',url:BASE+'/',description:S.seo.descripcion,image:`${BASE}/img/${S.hero.img}.webp`,logo:BASE+'/img/caribe-promo-logo.webp',email:S.email,areaServed:AREA[L.k],priceRange:`US$${Math.min(...ps)} - US$${Math.max(...ps)}`,sameAs:RD_INSTAGRAM,parentOrganization:RD_PARENT},
     {'@type':'WebSite',name:S.nombre,url,inLanguage:L.k,publisher:{'@id':BASE+'/#agencia'}},
     {'@type':'ItemList',name:UI[L.k].all,numberOfItems:E.length,itemListElement:E.map((e,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'TouristTrip',name:e.t,description:e.x,url:url+'#exc-'+e.id,image:`${BASE}/img/${e.img[0]}.webp`,offers:{'@type':'Offer',price:e.p,priceCurrency:'USD'}}}))},
     {'@type':'FAQPage',inLanguage:L.k,mainEntity:S.faq.map(x=>({'@type':'Question',name:x.q,acceptedAnswer:{'@type':'Answer',text:x.a}}))}
@@ -129,7 +146,7 @@ ${is404?'<meta name="robots" content="noindex">\n':''}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css?v=${V}">
+<link rel="stylesheet" href="/style.css?v=${V}">${is404?'':'\n<link rel="stylesheet" href="/recomienda-endorsement.css?v=20261226">'}
 </head>
 <body>
 <header><div class="wrap">
@@ -145,7 +162,7 @@ ${is404?'<meta name="robots" content="noindex">\n':''}
   </nav>
 </div></header>
 
-<main id="app">${is404?'':snapshot(L,CX)}</main>
+<main id="app">${is404?'':snapshot(L,CX)+endorsement(L.k)}</main>
 
 <button class="wafloat" id="wa" data-t-aria="wa_aria" aria-label="${u('wa_aria')}"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5 1-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.4 6.4 0 0 0 1.3 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 4 .8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.2-.3-.3-.6-.4z"/></svg></button>
 
@@ -154,12 +171,12 @@ ${is404?'<meta name="robots" content="noindex">\n':''}
   <div><b data-t="f_dest">${u('f_dest')}</b><p id="fdest"></p></div>
   <div><b data-t="f_help">${u('f_help')}</b><p><a href="#ayuda" data-t="faq">${u('faq')}</a><br><a href="#ofertas" data-t="offers">${u('offers')}</a><br><a href="#excursiones" data-t="all">${u('all')}</a><br><a href="${blogPath(L)}">${B[L.k].blog}</a><br><a href="#creditos" data-t="credits">${u('credits')}</a></p></div>
   <div><b data-t="contact">${u('contact')}</b><p id="fcont"></p><p class="note" style="color:#a9c3c8" id="fnote"></p><p id="flang">${LANGS.map(x=>`<a hreflang="${x.k}" lang="${x.k}" href="${x.path}">${html(x.n)}</a>`).join(' · ')}</p></div>
-</div></footer>
+${is404?'':endorsement(L.k,true)+'\n'}</div></footer>
 
 <script src="/data.js"></script>
 <script src="/i18n.js?v=${V}"></script>
 <script src="/reservas.js"></script>
-<script src="/app.js?v=${V}"></script>
+<script src="/app.js?v=${V}${is404?'':'-rd'}"></script>
 <script src="/hub.js"></script>
 </body>
 </html>
@@ -209,6 +226,7 @@ ${head}
 <meta name="theme-color" content="#003875">
 <link rel="stylesheet" href="/blog/blog.css">
 <link rel="stylesheet" href="/blog/blog-site.css?v=${V}">
+<link rel="stylesheet" href="/recomienda-endorsement.css?v=20261226">
 <link rel="alternate" type="application/rss+xml" hreflang="${fk}" title="Caribe Promo RD (RSS)" href="/blog/rss${f}.xml">
 <link rel="alternate" type="application/atom+xml" hreflang="${fk}" title="Caribe Promo RD (Atom)" href="/blog/atom${f}.xml">
 <link rel="alternate" type="application/feed+json" hreflang="${fk}" title="Caribe Promo RD (JSON Feed)" href="/blog/feed${f}.json">
@@ -227,13 +245,14 @@ ${main}
 <div><b>Caribe Promo RD</b><p>${html(localize(CPR,L.k).sitio.pie.texto)}</p></div>
 <div><b>${html(T.explore)}</b><p><a href="${L.path}#excursiones">${html(U.all)}</a><br><a href="${L.path}#ofertas">${html(U.offers)}</a><br><a href="${blogPath(L)}">${html(T.blog)}</a></p></div>
 <div><b>${html(U.f_help)}</b><p><a href="${L.path}#ayuda">${html(U.faq)}</a><br><a href="${L.path}#creditos">${html(U.credits)}</a></p></div>
+${endorsement(L.k,true)}
 </div></footer>
 <script src="/blog/blog-ui.js?v=${V}"></script>
 </body>
 </html>
 `;
 }
-const PUB={'@type':'Organization',name:'Caribe Promo RD',url:BASE+'/',logo:{'@type':'ImageObject',url:BASE+'/img/caribe-promo-logo.webp'}};
+const PUB={'@type':'Organization',name:'Caribe Promo RD',url:BASE+'/',logo:{'@type':'ImageObject',url:BASE+'/img/caribe-promo-logo.webp'},sameAs:RD_INSTAGRAM,parentOrganization:RD_PARENT};
 const langsOf=p=>LANGS.filter(l=>tx(p,l.k));
 const listLangs=LANGS.filter(l=>posts.some(p=>tx(p,l.k)));
 function blogIndex(L){
