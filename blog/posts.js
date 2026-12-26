@@ -6,9 +6,10 @@
    - fecha: AAAA-MM-DD   - cat: islas | aventura | naturaleza | cultura | noticias | consejos
    - img: foto en la carpeta img/ (o una dirección https://)
    - destacado: true para que salga grande arriba del blog
-   - es / en: título (t), resumen (r) y texto (x)
+   - es / en: título (t), resumen (r) y texto (x). Francés, polaco, ruso y portugués van en traducciones.js
    En el texto: "## " = subtítulo, "- " = viñeta, **negrita**, *cursiva*,
    una línea en blanco separa párrafos.
+   Después de editar: node herramientas/generar-idiomas.mjs (crea la página de cada artículo en cada idioma).
    ===================================================================== */
 window.BLOG_POSTS = [
 

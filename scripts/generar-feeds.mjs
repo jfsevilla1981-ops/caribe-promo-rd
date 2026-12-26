@@ -4,8 +4,7 @@
    Crea en la carpeta del blog, por cada idioma:
      es: rss.xml, atom.xml, feed.json
      en: rss-en.xml, atom-en.xml, feed-en.json
-   y añade a blog/index.html y blog/articulo.html las etiquetas <link rel="alternate"> para que
-   lectores y directorios encuentren los feeds solos. Volver a ejecutarlo es seguro. */
+   Las etiquetas <link rel="alternate"> de las páginas las pone herramientas/paginas.mjs. */
 import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
@@ -56,8 +55,8 @@ const imgType = u => /\.png$/i.test(u) ? "image/png" : /\.jpe?g$/i.test(u) ? "im
 const names = l => l === LANGS[0]
   ? { rss: "rss.xml", atom: "atom.xml", json: "feed.json" }
   : { rss: `rss-${l}.xml`, atom: `atom-${l}.xml`, json: `feed-${l}.json` };
-const linkFor = (p, l) => BLOG + "articulo.html?p=" + encodeURIComponent(p.slug) + (l !== LANGS[0] ? "&lang=" + l : "");
-const homeFor = l => BLOG + (l !== LANGS[0] ? "?lang=" + l : "");
+const linkFor = (p, l) => homeFor(l) + p.slug + "/";
+const homeFor = l => ORIGIN + (l !== LANGS[0] ? "/" + l : "") + "/blog/";
 const DESC = { es: `Blog de ${siteName}: excursiones, destinos y consejos de viaje en República Dominicana.`,
                en: `${siteName} blog: excursions, destinations and travel tips in the Dominican Republic.` };
 
@@ -145,21 +144,4 @@ ${entries.map(e => `<entry>
   written.push({ lang, n, count: items.length });
 }
 
-/* ---- etiquetas de autodescubrimiento en index.html y articulo.html ---- */
-const START = "<!-- feeds:inicio -->", END = "<!-- feeds:fin -->";
-const tags = written.flatMap(({ lang, n }) => [
-  `<link rel="alternate" type="application/rss+xml" title="${esc(siteName)} (RSS${lang !== LANGS[0] ? " " + lang : ""})" href="/blog/${n.rss}">`,
-  `<link rel="alternate" type="application/atom+xml" title="${esc(siteName)} (Atom${lang !== LANGS[0] ? " " + lang : ""})" href="/blog/${n.atom}">`,
-  `<link rel="alternate" type="application/feed+json" title="${esc(siteName)} (JSON Feed${lang !== LANGS[0] ? " " + lang : ""})" href="/blog/${n.json}">`,
-]).join("\n");
-for (const f of ["index.html", "articulo.html"]) {
-  const fp = path.join(blogDir, f);
-  if (!fs.existsSync(fp)) continue;
-  let h = fs.readFileSync(fp, "utf8");
-  const block = `${START}\n${tags}\n${END}`;
-  h = h.includes(START)
-    ? h.replace(new RegExp(START + "[\\s\\S]*?" + END), block)
-    : h.replace("</head>", block + "\n</head>");
-  fs.writeFileSync(fp, h);
-}
 for (const w of written) console.log(`${w.lang}: ${w.count} entradas → ${w.n.rss}, ${w.n.atom}, ${w.n.json}`);

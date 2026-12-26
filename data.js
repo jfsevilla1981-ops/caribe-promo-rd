@@ -2533,6 +2533,367 @@ window.CPR = {
      "x": "От зерна до чашки на горной кофейной ферме, с дегустацией."
     }
    }
+  },
+  "pt": {
+   "sitio": {
+    "seo": {
+     "titulo": "Caribe Promo RD | Passeios baratos na República Dominicana",
+     "descripcion": "Passeios baratos na República Dominicana: Ilha Saona, Cayo Levantado, Damajagua, Zona Colonial e muito mais, pelo melhor preço."
+    },
+    "hero": {
+     "titulo": "Mais aventura. Menos gasto.",
+     "texto": "{excursiones} passeios famosos em {destinos} destinos, a partir de US$10. Compare, escolha e reserve pelo WhatsApp.",
+     "alt": "Praia da Ilha Saona"
+    },
+    "confianza": [
+     {
+      "t": "Preços comparados",
+      "x": "A opção mais barata de cada passeio famoso"
+     },
+     {
+      "t": "Promoções todos os dias",
+      "x": "Descontos e superpreços a partir de US$10"
+     },
+     {
+      "t": "Reserva pelo WhatsApp",
+      "x": "Confirmamos a data e o traslado antes de você pagar"
+     },
+     {
+      "t": "Resposta rápida",
+      "x": "Um consultor dominicano atende você"
+     }
+    ],
+    "secciones": {
+     "categorias": {
+      "t": "O que você quer fazer?"
+     },
+     "flash": {
+      "t": "Ofertas relâmpago de hoje",
+      "x": "Novas promoções todos os dias. Mudam em"
+     },
+     "famosas": {
+      "t": "Os mais famosos do país",
+      "x": "Os passeios que todo mundo quer fazer, na versão mais econômica."
+     },
+     "destinos": {
+      "t": "Destinos",
+      "x": "Explore por região."
+     },
+     "menos50": {
+      "t": "Por menos de US$50",
+      "x": "{n} programas para aproveitar sem gastar demais."
+     },
+     "faq": {
+      "t": "Perguntas frequentes"
+     }
+    },
+    "faq": [
+     {
+      "q": "O preço publicado já é a minha reserva?",
+      "a": "Não. É o preço de referência mais baixo que encontramos. Quando você envia a solicitação, confirmamos pelo WhatsApp o preço final conforme a data, o número de pessoas e o hotel, e só então você paga."
+     },
+     {
+      "q": "O traslado do hotel está incluído?",
+      "a": "Depende do passeio e da região. Cada ficha mostra o local de saída; se o seu hotel ficar longe, avisamos sobre o valor adicional antes da reserva."
+     },
+     {
+      "q": "Como eu pago?",
+      "a": "Enviamos as opções de pagamento ao confirmar a disponibilidade."
+     },
+     {
+      "q": "Por que são tão baratos?",
+      "a": "Comparamos os operadores de cada destino e publicamos a opção mais econômica de cada passeio famoso."
+     }
+    ],
+    "ficha": {
+     "confirmacion": "Pelo WhatsApp antes de pagar",
+     "incluye": "Os detalhes são confirmados com o operador: transporte, comida, bebidas e equipamento variam conforme a opção.",
+     "opiniones": "Ainda não há avaliações de clientes da Caribe Promo RD para este passeio.",
+     "fotos": "Fotos de referência do destino.",
+     "nota": "Você não paga nada agora. Confirmaremos a disponibilidade e o preço final."
+    },
+    "pie": {
+     "texto": "Os passeios mais famosos da República Dominicana pelo menor preço.",
+     "nota": "Cada solicitação é confirmada pelo WhatsApp antes do pagamento."
+    },
+    "creditosIntro": "Fotos do Wikimedia Commons com licença livre. Clique para ver o original e a licença."
+   },
+   "destinos": {
+    "punta-cana": {
+     "n": "Punta Cana e Bávaro",
+     "s": "Ilhas, buggies, festa e praias de areia branca."
+    },
+    "bayahibe": {
+     "n": "Bayahíbe e La Romana",
+     "s": "Porta de entrada para Saona e Catalina, snorkel e Altos de Chavón."
+    },
+    "santo-domingo": {
+     "n": "Santo Domingo",
+     "s": "A Zona Colonial, cavernas e o sabor da capital."
+    },
+    "samana": {
+     "n": "Samaná e Las Terrenas",
+     "s": "Baleias, ilhotas, cachoeiras e Los Haitises."
+    },
+    "puerto-plata": {
+     "n": "Puerto Plata e Costa Norte",
+     "s": "Damajagua, Cayo Arena, cacau e surfe em Cabarete."
+    },
+    "jarabacoa": {
+     "n": "Jarabacoa",
+     "s": "Montanha, rios, rafting e café dominicano."
+    }
+   },
+   "categorias": {
+    "islas": {
+     "n": "Ilhas e mar"
+    },
+    "aventura": {
+     "n": "Aventura"
+    },
+    "naturaleza": {
+     "n": "Natureza e cachoeiras"
+    },
+    "cultura": {
+     "n": "Cidade e cultura"
+    },
+    "fiesta": {
+     "n": "Festa e vida noturna"
+    },
+    "menos50": {
+     "n": "Menos de US$50"
+    }
+   },
+   "excursiones": {
+    "isla-saona": {
+     "t": "Ilha Saona de catamarã e lancha",
+     "dur": "9 a 12 horas",
+     "sal": "Hotéis de Punta Cana e Bávaro, ou píer de Bayahíbe",
+     "x": "O passeio mais famoso do país: catamarã com música, lancha rápida, a piscina natural com estrelas-do-mar e a praia de Saona dentro do Parque Nacional Cotubanamá."
+    },
+    "buggy-punta-cana": {
+     "t": "Buggy pelos campos de Punta Cana",
+     "dur": "3 horas",
+     "sal": "Traslado dos hotéis de Punta Cana e Bávaro",
+     "x": "Dirija seu buggy por caminhos de terra e lama, visite uma casa típica com degustação de café, cacau e mamajuana e tome um banho em um cenote ou na praia de Macao."
+    },
+    "party-boat": {
+     "t": "Party boat em Punta Cana",
+     "dur": "4 horas",
+     "sal": "Praia de Bávaro",
+     "x": "Barco com música, open bar e parada para snorkel no recife, com banho na piscina natural em frente a Bávaro."
+    },
+    "cabalgata-punta-cana": {
+     "t": "Cavalgada na praia em Punta Cana",
+     "dur": "3 horas",
+     "sal": "Rancho na região de Macao e Uvero Alto",
+     "x": "Passeio a cavalo por trilhas tropicais até a beira do mar, para iniciantes e cavaleiros experientes."
+    },
+    "cueva-buggy": {
+     "t": "Caverna dos Flintstones e buggy",
+     "dur": "5 horas",
+     "sal": "Traslado dos hotéis de Punta Cana e Bávaro",
+     "x": "Percurso de buggy até uma caverna de água doce onde é possível nadar, com paradas na praia de Macao e em uma casa típica dominicana."
+    },
+    "scuba-doo": {
+     "t": "Scuba Doo: mergulhe sem experiência",
+     "dur": "3 horas e meia",
+     "sal": "Praia de Bávaro",
+     "x": "Scooter subaquática com capacete de bolha para ver o recife sem saber mergulhar, com instrutor e fotos opcionais."
+    },
+    "ojos-indigenas": {
+     "t": "Ojos Indígenas: lagoas e animais",
+     "dur": "3 horas",
+     "sal": "Reserva Ecológica Ojos Indígenas, Puntacana Village",
+     "x": "Trilha pela reserva ecológica com banho em lagoas de água doce azul-turquesa e observação da fauna local."
+    },
+    "parasailing": {
+     "t": "Parasailing em Punta Cana",
+     "dur": "1 hora e meia",
+     "sal": "Praia de Bávaro",
+     "x": "Voe sobre o mar do Caribe com vista aérea de toda a costa de Bávaro, sozinho, em dupla ou em trio."
+    },
+    "monkeyland": {
+     "t": "Monkeyland",
+     "dur": "5 horas",
+     "sal": "Traslado dos hotéis de Punta Cana e Bávaro",
+     "x": "Santuário de macacos-de-cheiro em plena selva: eles comem na sua mão, com visita a uma plantação de cacau e café."
+    },
+    "pub-crawl": {
+     "t": "Pub crawl em Punta Cana",
+     "dur": "5 horas e meia",
+     "sal": "Bávaro, com transporte entre os bares",
+     "x": "Roteiro noturno pelos bares e baladas mais animados de Bávaro, com shots de boas-vindas e entrada na última parada."
+    },
+    "santo-domingo-dia": {
+     "t": "Santo Domingo em um dia saindo de Punta Cana",
+     "dur": "9 a 11 horas e meia",
+     "sal": "Traslado dos hotéis de Punta Cana e Bávaro",
+     "x": "A primeira cidade das Américas: Zona Colonial, Catedral Primada, Alcázar de Colón e a caverna de Los Tres Ojos, com almoço."
+    },
+    "montana-redonda": {
+     "t": "Montaña Redonda e praia Esmeralda",
+     "dur": "4 horas e meia",
+     "sal": "Traslado dos hotéis de Punta Cana e Bávaro, rota para Miches",
+     "x": "Os balanços com vista para a lagoa Redonda, a baía de Miches e a costa mais intocada do leste."
+    },
+    "isla-catalina": {
+     "t": "Ilha Catalina com snorkel",
+     "dur": "8 a 9 horas",
+     "sal": "La Romana ou traslado dos hotéis da região leste",
+     "x": "Catamarã até a Ilha Catalina, snorkel no Muro e no Aquário, praia de areia branca e almoço."
+    },
+    "snorkel-bayahibe": {
+     "t": "Snorkel em Bayahíbe",
+     "dur": "2 horas",
+     "sal": "Praia de Bayahíbe",
+     "x": "Lancha até os recifes do Parque Nacional Cotubanamá, com equipamento de snorkel e guia incluídos."
+    },
+    "buggy-canaverales": {
+     "t": "Buggy ou quadriciclo pelos canaviais",
+     "dur": "3 horas",
+     "sal": "Bayahíbe e Dominicus",
+     "x": "Percurso pelos canaviais de La Romana com parada em um povoado rural e degustação de produtos locais."
+    },
+    "altos-de-chavon": {
+     "t": "Altos de Chavón",
+     "dur": "3 a 4 horas",
+     "sal": "Hotéis de Bayahíbe, La Romana e Punta Cana",
+     "x": "Réplica de um vilarejo mediterrâneo do século XVI sobre o rio Chavón, com anfiteatro, igreja de Santo Estanislau e mirante."
+    },
+    "free-tour-zona-colonial": {
+     "t": "Free tour pela Zona Colonial",
+     "dur": "1 a 1 hora e meia",
+     "sal": "Parque Colón, Zona Colonial",
+     "x": "Caminhada com guia em espanhol pelas ruas de pedra da cidade colonial mais antiga das Américas. No final, você paga quanto achar justo."
+    },
+    "zona-colonial-guiada": {
+     "t": "Visita guiada pela Zona Colonial",
+     "dur": "2 horas",
+     "sal": "Zona Colonial",
+     "x": "Catedral Primada, rua Las Damas, Fortaleza Ozama e Alcázar de Colón com guia oficial."
+    },
+    "tres-ojos": {
+     "t": "Parque Los Tres Ojos",
+     "dur": "2 horas",
+     "sal": "Santo Domingo Este",
+     "x": "Cavernas de calcário com lagos subterrâneos de água cristalina, a 15 minutos da Zona Colonial."
+    },
+    "tres-ojos-boca-chica": {
+     "t": "Tres Ojos, La Caleta e praia de Boca Chica",
+     "dur": "7 horas",
+     "sal": "Traslado em Santo Domingo",
+     "x": "Manhã nas cavernas de Los Tres Ojos, parada em La Caleta e tarde de praia em Boca Chica, a favorita dos moradores da capital."
+    },
+    "food-tour-santo-domingo": {
+     "t": "Tour gastronômico por Santo Domingo",
+     "dur": "3 horas",
+     "sal": "Zona Colonial",
+     "x": "Mangú, chicharrón, habichuelas con dulce e café dominicano em paradas pela Zona Colonial."
+    },
+    "taller-chocolate": {
+     "t": "Oficina de chocolate Kah Kow",
+     "dur": "20 minutos a 2 horas",
+     "sal": "Kah Kow Experience, Zona Colonial",
+     "x": "Do cacau à barra: conheça o processo do cacau dominicano e faça seu próprio chocolate."
+    },
+    "cayo-levantado": {
+     "t": "Cayo Levantado",
+     "dur": "7 horas",
+     "sal": "Píer de Samaná",
+     "x": "Lancha até a ilha Bacardi, na baía de Samaná: areia branca, água turquesa e dia livre de praia."
+    },
+    "ballenas-cayo-levantado": {
+     "t": "Baleias-jubarte e Cayo Levantado",
+     "dur": "3 horas e meia a 7 horas",
+     "sal": "Píer de Samaná",
+     "x": "Observação de baleias-jubarte na baía de Samaná durante a temporada (de meados de janeiro ao fim de março) e tarde em Cayo Levantado."
+    },
+    "salto-el-limon": {
+     "t": "Cachoeira El Limón",
+     "dur": "3 horas",
+     "sal": "El Limón, entre Samaná e Las Terrenas",
+     "x": "Caminhada pela selva até uma cachoeira de 40 metros com poço para banho."
+    },
+    "los-haitises": {
+     "t": "Los Haitises e Cayo Levantado",
+     "dur": "7 a 8 horas",
+     "sal": "Píer de Samaná",
+     "x": "Morros de calcário, manguezais e cavernas com pictografias taínas no Parque Nacional Los Haitises, mais parada em Cayo Levantado."
+    },
+    "playa-rincon": {
+     "t": "Playa Rincón",
+     "dur": "7 horas",
+     "sal": "Samaná e Las Terrenas",
+     "x": "Uma das praias mais bonitas do Caribe: areia branca, coqueiros e a foz do rio Caño Frío."
+    },
+    "cuatrimoto-samana": {
+     "t": "Quadriciclo por Samaná",
+     "dur": "3 horas e meia a 7 horas",
+     "sal": "Samaná",
+     "x": "Percurso de quadriciclo por estradas de montanha, coqueirais e praias escondidas da península."
+    },
+    "damajagua": {
+     "t": "27 Cachoeiras de Damajagua e buggy",
+     "dur": "2 a 6 horas e meia",
+     "sal": "Puerto Plata, Sosúa e Cabarete",
+     "x": "Salte e deslize pelas cachoeiras naturais do rio Damajagua com capacete e colete, e acrescente um percurso de buggy."
+    },
+    "cayo-arena": {
+     "t": "Cayo Arena",
+     "dur": "8 horas",
+     "sal": "Traslado em Puerto Plata, Sosúa e Cabarete",
+     "x": "Ilhota de areia no meio do mar com snorkel em recifes de coral e passeio pelos manguezais de Punta Rucia."
+    },
+    "cacao-chocolate-mountain": {
+     "t": "Tour do cacau Chocolate Mountain",
+     "dur": "4 a 4 horas e meia",
+     "sal": "Puerto Plata e Cabarete",
+     "x": "Visita a uma fazenda de cacau na montanha com degustação e produção de chocolate artesanal."
+    },
+    "laguna-azul-playa-grande": {
+     "t": "Laguna Azul e Playa Grande",
+     "dur": "9 horas",
+     "sal": "Puerto Plata, Sosúa e Cabarete",
+     "x": "Banho na Laguna Azul de água doce e tarde em Playa Grande, uma das praias mais bonitas da costa norte."
+    },
+    "cabalgata-puerto-plata": {
+     "t": "Cavalgada na praia em Puerto Plata",
+     "dur": "4 horas",
+     "sal": "Puerto Plata",
+     "x": "Passeio a cavalo entre campos e praia na costa de Puerto Plata."
+    },
+    "surf-cabarete": {
+     "t": "Aula de surfe em Cabarete",
+     "dur": "3 horas e meia",
+     "sal": "Playa Encuentro, Cabarete",
+     "x": "Aula para iniciantes com prancha incluída em Playa Encuentro, a praia de surfe mais famosa do país."
+    },
+    "cola-de-pato": {
+     "t": "Canionismo em Cola de Pato",
+     "dur": "6 horas e meia a 10 horas e meia",
+     "sal": "Cabarete e Sosúa",
+     "x": "Rapel, saltos e tobogãs naturais no cânion do rio Cola de Pato."
+    },
+    "rafting-yaque": {
+     "t": "Rafting no rio Yaque del Norte",
+     "dur": "3 horas",
+     "sal": "Jarabacoa",
+     "x": "Corredeiras de classe III e IV no rio mais longo do país, com guia, capacete e colete."
+    },
+    "parapente-jarabacoa": {
+     "t": "Parapente em Jarabacoa",
+     "dur": "15 a 30 minutos de voo",
+     "sal": "Jarabacoa",
+     "x": "Voo duplo com piloto sobre o vale de Jarabacoa e a Cordilheira Central."
+    },
+    "finca-cafe-monte-alto": {
+     "t": "Fazenda de café Monte Alto",
+     "dur": "1 hora e 45 minutos a 2 horas",
+     "sal": "Jarabacoa",
+     "x": "Do grão à xícara em uma fazenda de café na montanha, com degustação."
+    }
+   }
   }
  }
 };

@@ -331,3 +331,6 @@ header .hlinks a{line-height:1.3}
 .facts{grid-template-columns:repeat(2,minmax(0,1fr))}.facts div:last-child:nth-child(odd){grid-column:1/-1}
 }
 @media(max-width:350px){header .hlinks{gap:2px}header .hlinks a{flex:1 1 auto;font-size:11.5px;padding-inline:2px}.langbar .btn{padding:0 10px;font-size:13px}}
+/* Contenido de la portada para buscadores y lectores sin JavaScript; app.js lo sustituye por la versión interactiva. */
+.js .pre{display:none}
+.pre{padding-top:24px;padding-bottom:40px}

@@ -1,0 +1,29 @@
+/* Colores de Caribe Promo RD, cabecera y pie del blog (se carga después de blog.css). */
+body{margin:0;background:#fff;font-family:Inter,system-ui,sans-serif;color:#092746}
+#blog-app{--b-bg:#fff;--b-surface:#fff;--b-soft:#f4f7fa;--b-ink:#092746;--b-mute:#526477;--b-line:#e3e7ea;--b-accent:#f21c24;--b-accent-ink:#fff;--b-link:#c90013;
+ --b-display:"Plus Jakarta Sans",Inter,sans-serif;--b-body:Inter,system-ui,sans-serif;--b-dw:800;--b-radius:14px;--b-shadow:0 6px 18px rgba(11,42,51,.07);--b-shadow-hi:0 14px 34px rgba(11,42,51,.14);
+ --b-hero-bg:linear-gradient(180deg,rgba(6,28,36,.25),rgba(6,28,36,.78)),url(/img/saona2.webp) center/cover;--b-hero-ink:#fff;--b-eye:#ffcc00;
+ --b-cat-bg:#fff1f1;--b-cat-ink:#c90013;--b-badge:#ffcc00;--b-badge-ink:#082e60;--b-btn:#1c9d52;--b-btn-ink:#fff;--b-btn-radius:10px;
+ --b-cta-bg:#082e60;--b-cta-ink:#fff;--b-ph:linear-gradient(135deg,#006c91,#082e60);--b-drop:#f21c24}
+#blog-app .b-hero h1{text-shadow:0 2px 16px rgba(4,30,40,.45)}
+.preview{background:#ffcc00;color:#082e60;text-align:center;font-weight:800;font-size:13px;padding:5px 12px}
+.cp-top{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid #e3e7ea}
+.cp-top .in{max-width:1240px;margin:0 auto;padding:8px 20px;display:flex;align-items:center;gap:14px;min-height:68px}
+.cp-logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:#092746;margin-right:auto}
+.cp-logo img{width:150px;height:auto;display:block}.cp-logo b{font:800 24px "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em;white-space:nowrap}.cp-logo b span{color:#f21c24}
+.cp-logo i{font:700 13px Inter;color:#006c91;margin-left:5px;font-style:normal;vertical-align:2px}
+.cp-nav{display:flex;gap:4px}.cp-nav a{padding:10px 12px;border-radius:10px;font-weight:700;text-decoration:none;color:#092746;white-space:nowrap}
+.cp-nav a:hover{background:#f4f7fa}.cp-nav a[aria-current=page]{background:#fff1f1;color:#c90013}
+.cp-foot{background:#082e60;color:#d8eef0;padding:44px 0 30px}
+.cp-foot .in{max-width:1240px;margin:0 auto;padding:0 20px;display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.cp-foot a{color:#d8eef0;text-decoration:none}.cp-foot a:hover{text-decoration:underline}.cp-foot b{color:#fff}
+@media(max-width:560px){.cp-nav .hide{display:none}.cp-logo b{font-size:20px}}
+.b-card[hidden],.b-feat[hidden]{display:none}
+.cp-lang{position:relative;flex:none}
+.cp-lang summary{list-style:none;cursor:pointer;padding:10px;border-radius:10px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:5px}
+.cp-lang summary::-webkit-details-marker{display:none}.cp-lang summary svg{width:19px;height:19px}
+.cp-lang summary:hover,.cp-lang[open] summary{background:#f4f7fa}
+.cp-lang>div{position:absolute;right:0;top:calc(100% + 6px);z-index:40;background:#fff;border:1px solid #e3e7ea;border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.16);padding:6px;display:grid;min-width:160px}
+.cp-lang>div a{padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:600;color:#092746}
+.cp-lang>div a:hover{background:#f4f7fa}.cp-lang>div a[aria-current]{color:#c90013;font-weight:800}
+@media(max-width:560px){.cp-top .in{gap:6px;padding:8px 14px}.cp-logo img{width:128px}.cp-nav a{padding:10px 8px}}

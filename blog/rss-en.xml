@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/">
 <channel>
 <title>Caribe Promo RD · Blog</title>
-<link>https://caribepromord.com/blog/?lang=en</link>
+<link>https://caribepromord.com/en/blog/</link>
 <atom:link href="https://caribepromord.com/blog/rss-en.xml" rel="self" type="application/rss+xml"/>
 <description>Caribe Promo RD blog: excursions, destinations and travel tips in the Dominican Republic.</description>
 <language>en</language>
@@ -10,7 +10,7 @@
 <generator>generar-feeds.mjs</generator>
 <item>
 <title>Altos de Chavón &amp; La Romana: A Stone Village Above the Chavón River</title>
-<link>https://caribepromord.com/blog/articulo.html?p=altos-de-chavon-la-romana&amp;lang=en</link>
+<link>https://caribepromord.com/en/blog/altos-de-chavon-la-romana/</link>
 <guid isPermaLink="false">https://caribepromord.com/blog/altos-de-chavon-la-romana#en</guid>
 <pubDate>Fri, 18 Dec 2026 16:00:00 GMT</pubDate>
 <dc:creator>Juansito</dc:creator>
@@ -21,7 +21,7 @@
 </item>
 <item>
 <title>Hoyo Azul &amp; Scape Park: A Turquoise Cenote at the Foot of Cap Cana&apos;s Cliff</title>
-<link>https://caribepromord.com/blog/articulo.html?p=hoyo-azul-scape-park-cap-cana&amp;lang=en</link>
+<link>https://caribepromord.com/en/blog/hoyo-azul-scape-park-cap-cana/</link>
 <guid isPermaLink="false">https://caribepromord.com/blog/hoyo-azul-scape-park-cap-cana#en</guid>
 <pubDate>Fri, 11 Dec 2026 16:00:00 GMT</pubDate>
 <dc:creator>Juansito</dc:creator>
@@ -32,7 +32,7 @@
 </item>
 <item>
 <title>Colonial Santo Domingo: A Day Among Five Centuries of History</title>
-<link>https://caribepromord.com/blog/articulo.html?p=santo-domingo-colonial&amp;lang=en</link>
+<link>https://caribepromord.com/en/blog/santo-domingo-colonial/</link>
 <guid isPermaLink="false">https://caribepromord.com/blog/santo-domingo-colonial#en</guid>
 <pubDate>Tue, 08 Dec 2026 16:00:00 GMT</pubDate>
 <dc:creator>Juansito</dc:creator>
@@ -43,7 +43,7 @@
 </item>
 <item>
 <title>Los Haitises National Park: Mangroves, Caves and Birds of Samaná Bay</title>
-<link>https://caribepromord.com/blog/articulo.html?p=parque-nacional-los-haitises&amp;lang=en</link>
+<link>https://caribepromord.com/en/blog/parque-nacional-los-haitises/</link>
 <guid isPermaLink="false">https://caribepromord.com/blog/parque-nacional-los-haitises#en</guid>
 <pubDate>Fri, 04 Dec 2026 16:00:00 GMT</pubDate>
 <dc:creator>Juansito</dc:creator>
@@ -54,7 +54,7 @@
 </item>
 <item>
 <title>Macao Beach Buggies: Mud, Caves and Wild Surf in Punta Cana</title>
-<link>https://caribepromord.com/blog/articulo.html?p=buggies-playa-macao&amp;lang=en</link>
+<link>https://caribepromord.com/en/blog/buggies-playa-macao/</link>
 <guid isPermaLink="false">https://caribepromord.com/blog/buggies-playa-macao#en</guid>
 <pubDate>Tue, 01 Dec 2026 16:00:00 GMT</pubDate>
 <dc:creator>Juansito</dc:creator>
@@ -65,7 +65,7 @@
 </item>
 <item>
 <title>Catalina Island: Snorkeling, White Sand and the Calm Side of the Caribbean</title>
-<link>https://caribepromord.com/blog/articulo.html?p=isla-catalina-snorkel&amp;lang=en</link>
+<link>https://caribepromord.com/en/blog/isla-catalina-snorkel/</link>
 <guid isPermaLink="false">https://caribepromord.com/blog/isla-catalina-snorkel#en</guid>
 <pubDate>Fri, 27 Nov 2026 16:00:00 GMT</pubDate>
 <dc:creator>Juansito</dc:creator>
@@ -76,7 +76,7 @@
 </item>
 <item>
 <title>Saona Island: Meet the Jewel of the Dominican Caribbean</title>
-<link>https://caribepromord.com/blog/articulo.html?p=isla-saona-guia&amp;lang=en</link>
+<link>https://caribepromord.com/en/blog/isla-saona-guia/</link>
 <guid isPermaLink="false">https://caribepromord.com/blog/isla-saona-guia#en</guid>
 <pubDate>Wed, 25 Nov 2026 16:00:00 GMT</pubDate>
 <dc:creator>Juansito</dc:creator>

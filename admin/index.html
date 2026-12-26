@@ -190,8 +190,8 @@ const LOCAL_IMG={};           // fotos recién subidas (aún no visibles en el s
 const NEW=new Set();          // claves creadas en esta sesión (su clave se genera del nombre)
 let view='excursiones',sel=null,q='',qd='';
 let trL='en',trS='textos'; // idioma y apartado abiertos en Traducciones
-const TR_LANGS=[['en','Inglés'],['fr','Francés'],['pl','Polaco'],['ru','Ruso']];
-const LANG_PAGES={es:['index.html','404.html'],en:['en/index.html'],fr:['fr/index.html'],pl:['pl/index.html'],ru:['ru/index.html']};
+const TR_LANGS=[['en','Inglés'],['fr','Francés'],['pl','Polaco'],['ru','Ruso'],['pt','Portugués']];
+const LANG_PAGES={es:['index.html','404.html'],en:['en/index.html'],fr:['fr/index.html'],pl:['pl/index.html'],ru:['ru/index.html'],pt:['pt/index.html']};
 
 /* ---------- GitHub ---------- */
 async function gh(path,opt={}){
@@ -450,7 +450,7 @@ function trView(){
     <div class="card"><h2>${esc(e.t)}</h2><div class="grid2">${TR_EXC.map(([f,n,a,ty])=>fTr(n,`${P}.excursiones.${e.id}.${f}`,e[f],a,ty)).join('')}</div></div>`}
   else{sel=null;body=`<div class="card"><h2>Excursiones</h2><div class="list">${C.excursiones.map(e=>{const m=trExcMissing(l,e);const T=g(C,`${P}.excursiones.${e.id}.t`);
     return `<button class="item" data-act="tropen" data-id="${esc(e.id)}"><img src="${esc(imgSrc(e.img[0]))}" alt="" loading="lazy"><span><b>${esc(T||e.t)}${m.length?`<span class="tag miss">Falta: ${esc(m.join(', ').toLowerCase())}</span>`:'<span class="tag ok">Traducida</span>'}</b><span class="meta">${esc(e.t)}</span></span></button>`}).join('')}</div></div>`}
-  return `<div class="card"><h1>Traducciones</h1><p class="note">El sitio se publica en español (caribepromord.com) y en inglés, francés, polaco y ruso (caribepromord.com/en/, /fr/, /pl/, /ru/). Aquí se edita la versión de cada idioma; el texto gris es el original en español. Lo que dejes vacío se muestra en español.</p>
+  return `<div class="card"><h1>Traducciones</h1><p class="note">El sitio se publica en español (caribepromord.com) y en inglés, francés, polaco, ruso y portugués (caribepromord.com/en/, /fr/, /pl/, /ru/, /pt/). Aquí se edita la versión de cada idioma; el texto gris es el original en español. Lo que dejes vacío se muestra en español.</p>
    <div class="ltabs">${TR_LANGS.map(([k,n])=>{const m=trCount(k);return `<button class="btn sec sm ${k===l?'on':''}" data-act="trlang" data-k="${k}">${n}${m?`<span class="tag miss">${m}</span>`:''}</button>`}).join('')}</div>
    <div class="ltabs" style="margin-top:10px">${secs.map(([k,n])=>`<button class="btn sec sm ${k===trS?'on':''}" data-act="trsec" data-k="${k}">${n}</button>`).join('')}</div></div>${body}`;
 }
@@ -514,6 +514,12 @@ function problems(){
   C.destinos.forEach(d=>{if(!d.n)p.push('Hay un destino sin nombre.')});C.categorias.forEach(c=>{if(!c.n)p.push('Hay una categoría sin nombre.')});
   return [...new Set(p)];
 }
+// Portadas de cada idioma y llms.txt con el contenido y los precios actuales (los leen Google y los asistentes de IA).
+async function staticPages(){
+  const {generar}=await import('/herramientas/paginas.mjs');const w={};
+  for(const p of ['i18n.js','blog/posts.js','blog/traducciones.js'])new Function('window',(await readFile(p)).text)(w);
+  return generar({CPR:C,LANGS:w.CPR_IDIOMAS,UI:w.CPR_UI,POSTS:w.BLOG_POSTS,TR:w.BLOG_TR},{soloDatos:true});
+}
 async function publish(){
   const pr=problems();if(pr.length){modal(`<h2>Revisa esto antes de publicar</h2><ul>${pr.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="toolbar" style="justify-content:flex-end"><button class="btn" data-act="mclose">Entendido</button></div>`,'small');return}
   const sec=diffSections();
@@ -522,7 +528,9 @@ async function publish(){
     const cur=await readFile('data.js');
     if(cur.sha!==DATA_SHA){busy();const ok=await ask('El contenido cambió en otro lugar','Alguien (u otra pestaña) publicó cambios después de que abriste el panel. Si publicas ahora, tu versión los reemplaza.','Publicar mi versión',true);if(!ok)return;busy('Publicando…')}
     const files=[{path:'data.js',content:serialize(C)}];
-    for(const [lang,ps] of Object.entries(LANG_PAGES))for(const p of ps){let f;try{f=await readFile(p)}catch(e){continue}const n=patchHead(f.text,lang);if(n!==f.text)files.push({path:p,content:n})}
+    let gen=null;try{gen=await staticPages()}catch(e){console.warn('No se pudieron regenerar las páginas completas; se actualizan solo título y descripción.',e)}
+    if(gen)for(const [path,content] of Object.entries(gen))files.push({path,content});
+    else for(const [lang,ps] of Object.entries(LANG_PAGES))for(const p of ps){let f;try{f=await readFile(p)}catch(e){continue}const n=patchHead(f.text,lang);if(n!==f.text)files.push({path:p,content:n})}
     await commit(files,'Panel: actualizar '+sec.join(', '));
     const f=await readFile('data.js');DATA_SHA=f.sha;ORIG=JSON.stringify(C);NEW.clear();
     localStorage.removeItem('cpr-borrador');status();render();

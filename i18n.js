@@ -7,7 +7,8 @@ window.CPR_IDIOMAS = [
   {k:'en', n:'English', path:'/en/'},
   {k:'fr', n:'Français', path:'/fr/'},
   {k:'pl', n:'Polski', path:'/pl/'},
-  {k:'ru', n:'Русский', path:'/ru/'}
+  {k:'ru', n:'Русский', path:'/ru/'},
+  {k:'pt', n:'Português', path:'/pt/'}
 ];
 window.CPR_UI = {
  es: {
@@ -139,5 +140,31 @@ window.CPR_UI = {
   err:'Не удалось отправить заявку. Проверьте подключение и попробуйте ещё раз.',
   wa_hello:'Здравствуйте, Caribe Promo RD! Хочу узнать об экскурсиях.', wa_soon:'Наш WhatsApp скоро будет доступен.',
   avail:'Эта страница доступна на русском языке.', view:'Открыть на русском', close:'Закрыть'
+ },
+ pt: {
+  home:'Caribe Promo RD, início', search_ph:'Busque Saona, baleias, buggy…', search_lbl:'Buscar passeio', search:'Buscar', nav:'Principal',
+  excursions:'Passeios', offers:'Ofertas', favorites:'Favoritos', wa_aria:'Fale conosco pelo WhatsApp', language:'Idioma',
+  f_dest:'Destinos', f_help:'Ajuda', faq:'Perguntas frequentes', all:'Todos os passeios', credits:'Créditos das fotos', contact:'Contato',
+  email:'E-mail', tbc_num:'número em breve', tbc:'em breve',
+  preview:'Prévia do rascunho: estas alterações ainda não foram publicadas',
+  actual_offers:"Passeios com desconto", preview_blocked:"Prévia: nenhuma solicitação ou mensagem é enviada.",
+  free:'Grátis', super:'Superpreço', save_fav:'Salvar nos favoritos', under50:'Menos de US$50', tip:'gorjeta voluntária', from:'A partir de', pp:'por pessoa',
+  prev:'Anterior', next:'Próximo',
+  destination:'Destino', all_dr:'Toda a República Dominicana', plan:'Tipo de passeio', any:'Qualquer um', budget:'Orçamento', nolimit:'Sem limite', upto:'Até US${n}',
+  see_all:'Ver tudo →', see_all2:'Ver todos →', dest_count:'{n} passeios · a partir de {p}',
+  none:'Nenhum passeio corresponde a estes filtros.', clear:'Limpar filtros', count:'{n} passeios',
+  start:'Início', filters:'Filtros', name_place:'Nome ou lugar', maxprice:'Preço máximo:', nolimit_l:'sem limite', duration:'Duração',
+  d_short:'Até 4 horas', d_mid:'4 a 8 horas', d_day:'Dia inteiro', sort:'Ordenar', s_low:'Preço: do menor ao maior', s_high:'Preço: do maior ao menor', s_az:'Nome A-Z',
+  saved:'♥ Salvo', save:'♡ Salvar', departure:'Saída', confirmation:'Confirmação', description:'Descrição', includes:'O que está incluído', meeting:'Local de saída', reviews:'Avaliações',
+  date:'Data', people:'Pessoas', hotel:'Hotel ou local de embarque', hotel_ph:'Ex.: hotel em Bávaro', fullname:'Nome completo', email_l:'E-mail', wa_opt:'WhatsApp (opcional)',
+  partner:'Recomendado pelo parceiro {s} da Recomienda RD', total:'Total estimado', book_wa:'Reservar pelo WhatsApp', book_form:'Enviar solicitação de reserva', related:'Você também pode gostar',
+  your_favs:'Seus favoritos', fav_empty:'Toque no coração de um passeio para salvá-lo aqui.',
+  in_dest:'Passeios em {d}', offers_title:'Ofertas e passeios por menos de US$50',
+  sending:'Enviando…', request:'Solicitação', partner_code:'Código do parceiro',
+  wa_msg:'Olá, Caribe Promo RD, quero reservar:\n{t} ({d})\nData: {f}\nPessoas: {n}\nHotel: {h}\nTotal estimado: {tot}',
+  ok:'Recebemos sua solicitação{ref}! Escreveremos para {email} para confirmar a disponibilidade e o pagamento.',
+  err:'Não foi possível enviar a solicitação. Verifique sua conexão e tente novamente.',
+  wa_hello:'Olá, Caribe Promo RD, quero informações sobre os passeios.', wa_soon:'Nosso WhatsApp estará disponível em breve.',
+  avail:'Esta página também está em português.', view:'Ver em português', close:'Fechar'
  }
 };
