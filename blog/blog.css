@@ -82,7 +82,6 @@
 .b-share .ok{background:var(--b-accent);color:var(--b-accent-ink)}
 .b-prose{font-size:18.5px;line-height:1.75}
 .b-prose p{margin:0 0 1.15em}
-.b-prose>p:first-child::first-letter{font-family:var(--b-display);font-weight:800;float:left;font-size:3.4em;line-height:.9;margin:.06em .1em 0 0;color:var(--b-drop,var(--b-accent))}
 .b-prose h2{font-size:clamp(25px,2.6vw,31px);margin:1.6em 0 .55em}
 .b-prose h3{font-size:22px;margin:1.4em 0 .5em}
 .b-prose ul{padding:0;margin:0 0 1.3em;list-style:none;display:grid;gap:12px}

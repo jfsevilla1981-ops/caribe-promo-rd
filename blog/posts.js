@@ -219,7 +219,7 @@ Insect repellent, water, shoes with grip and a dry bag for your phone. In the ca
 
 **Check dates at caribepromord.com** and we confirm the final price before you pay.`}},
 
-{ slug:"buggies-playa-macao", fecha:"2026-12-01", cat:"aventura", img:"img/macao.webp", act:"2026-12-26", min:2,
+{ slug:"buggies-playa-macao", fecha:"2026-12-01", cat:"aventura", img:"img/macao-oficial.webp", act:"2026-12-26", min:2,
   es:{ t:"Buggy en Punta Cana desde US$35: qué cambia entre una opción y otra",
        r:"La ruta corta, la que incluye la cueva y la de los cañaverales: en qué se diferencian y qué preguntar.",
        x:`¡Hola, viajeros! El buggy es una de las aventuras más económicas de la zona. Tenemos tres rutas, y entre la más barata y la más completa hay US$15 de diferencia.

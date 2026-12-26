@@ -91,3 +91,4 @@ Pendiente: confirmar con cada operador local precio neto, recogida e inclusiones
 - `zona0`: [Calle las Damas, Santo Domingo, Zona Colonial.jpg](https://commons.wikimedia.org/wiki/File:Calle_las_Damas%2C_Santo_Domingo%2C_Zona_Colonial.jpg), Desox7x, CC0
 - `zona1`: [DO-zona colonial santo domingo, night-time (2).JPG](https://commons.wikimedia.org/wiki/File:DO-zona_colonial_santo_domingo%2C_night-time_%282%29.JPG), Soman, CC BY-SA 3.0
 - `blog/img/hoyo-azul` (blog): [Dominican Republic Hoyo Azul.jpg](https://commons.wikimedia.org/wiki/File:Dominican_Republic_Hoyo_Azul.jpg), adam w, CC BY 2.0
+- `blog/img/macao-oficial.webp`: Playa Macao, buggies. Ministerio de Turismo de República Dominicana, [godominicanrepublic.com](https://www.godominicanrepublic.com/). Portada del artículo de Macao (la misma del blog de Recomienda RD).

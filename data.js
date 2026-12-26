@@ -161,7 +161,7 @@ window.CPR = {
   },
   {
    "k": "fiesta",
-   "img": "zona1",
+   "img": "bayahibe0",
    "n": "Fiesta y noche"
   },
   {
@@ -323,7 +323,7 @@ window.CPR = {
    "p": 35,
    "dur": "5 horas y media",
    "img": [
-    "zona1"
+    "bayahibe0"
    ],
    "sal": "Bávaro, con transporte entre bares",
    "x": "Recorrido nocturno por los bares y discotecas más animados de Bávaro, con chupitos de bienvenida y entrada a la última parada."
