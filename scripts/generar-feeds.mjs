@@ -34,19 +34,17 @@ const inline = s => esc(s)
   .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
   .replace(/\*(.+?)\*/g, "<em>$1</em>")
   .replace(/\[(.+?)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2">$1</a>');
-function md(src) { // mismo formato que blog.js
-  const out = []; let list = null;
-  String(src || "").split(/\n/).forEach(line => {
-    const l = line.trim();
-    if (/^- /.test(l)) { (list ||= []).push("<li>" + inline(l.slice(2)) + "</li>"); return; }
-    if (list) { out.push("<ul>" + list.join("") + "</ul>"); list = null; }
-    if (!l) return;
-    if (/^## /.test(l)) out.push("<h2>" + inline(l.slice(3)) + "</h2>");
-    else if (/^### /.test(l)) out.push("<h3>" + inline(l.slice(4)) + "</h3>");
-    else out.push("<p>" + inline(l) + "</p>");
-  });
-  if (list) out.push("<ul>" + list.join("") + "</ul>");
-  return out.join("");
+function md(src) { // mismo formato que paginas.mjs
+  const out=[];let list=null,tag='ul',rows=null;
+  const close=()=>{if(list){out.push(`<${tag}>${list.join('')}</${tag}>`);list=null}
+    if(rows){const tr=(r,c)=>'<tr>'+r.map(x=>`<${c}>${inline(x)}</${c}>`).join('')+'</tr>';
+      out.push(`<div><table><thead>${tr(rows[0],'th scope="col"').replace(/<\/th scope="col">/g,'</th>')}</thead><tbody>${rows.slice(1).map(r=>tr(r,'td')).join('')}</tbody></table></div>`);rows=null}};
+  for(const line of String(src||'').split('\n')){const l=line.trim(),li=/^(- |\d+\. )(.*)$/.exec(l);
+    if(li){const t=li[1]==='- '?'ul':'ol';if(rows||(list&&tag!==t))close();tag=t;(list||=[]).push('<li>'+inline(li[2])+'</li>');continue}
+    if(/^\|.*\|$/.test(l)){if(list)close();(rows||=[]).push(l.slice(1,-1).split('|').map(c=>c.trim()));continue}
+    close();if(!l)continue;
+    out.push(/^## /.test(l)?'<h2>'+inline(l.slice(3))+'</h2>':/^### /.test(l)?'<h3>'+inline(l.slice(4))+'</h3>':'<p>'+inline(l)+'</p>')}
+  close();return out.join('');
 }
 const abs = u => !u ? "" : /^https?:\/\//.test(u) ? u : u.startsWith("/") ? ORIGIN + u : BLOG + u.replace(/^\.\//, "");
 const iso = d => new Date(d + "T12:00:00-04:00").toISOString();

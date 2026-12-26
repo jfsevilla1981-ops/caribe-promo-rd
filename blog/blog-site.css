@@ -27,3 +27,15 @@ body{margin:0;background:#fff;font-family:Inter,system-ui,sans-serif;color:#0927
 .cp-lang>div a{padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:600;color:#092746}
 .cp-lang>div a:hover{background:#f4f7fa}.cp-lang>div a[aria-current]{color:#c90013;font-weight:800}
 @media(max-width:560px){.cp-top .in{gap:6px;padding:8px 14px}.cp-logo img{width:128px}.cp-nav a{padding:10px 8px}}
+
+/* tablas y listas numeradas de los artículos */
+.b-prose .b-tabla{overflow-x:auto;margin:0 0 1.5em;border:1px solid #d9e4ee;border-radius:14px;background:#fff}
+.b-prose table{width:100%;border-collapse:collapse;font-size:.95rem;line-height:1.45}
+.b-prose th,.b-prose td{hyphens:auto;-webkit-hyphens:auto;padding:12px 14px;text-align:left;vertical-align:top;border-bottom:1px solid #e6eef5}
+.b-prose tr:last-child td{border-bottom:0}
+.b-prose th{background:#eef6fc;color:#003875;font-weight:700}
+.b-prose td:nth-child(2){font-weight:700;color:#c8201d}
+.b-prose ol{padding-left:1.4em;margin:0 0 1.3em;display:grid;gap:10px}
+.b-prose ol li{padding-left:6px}.b-prose ol li:before{display:none}
+.b-prose ol li::marker{font-weight:700;color:#003875}
+@media (max-width:640px){.b-prose table{font-size:.88rem}.b-prose th,.b-prose td{padding:10px 9px}}

@@ -4,7 +4,7 @@
 // Cada página lleva su contenido completo en el HTML: Google y los asistentes de inteligencia artificial la leen
 // sin ejecutar JavaScript. En la portada, app.js sustituye ese contenido por la versión interactiva.
 export const BASE='https://caribepromord.com';
-const V='20261226';
+const V='20261226b';
 const attr=s=>String(s??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const html=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const OG={es:'es_DO',en:'en_US',fr:'fr_FR',pl:'pl_PL',ru:'ru_RU',pt:'pt_BR'};
@@ -189,9 +189,13 @@ const ICON={islas:'<path d="M3 18c2.5 0 2.5-1.5 5-1.5S10.5 18 13 18s2.5-1.5 5-1.
  cultura:'<path d="M3 21h18M5 21V10M19 21V10M9 21v-7h6v7"/><path d="M2 10l10-6 10 6z"/>',noticias:'<path d="M4 5h13v14H5a1 1 0 0 1-1-1z"/><path d="M17 9h3v9a1 1 0 0 1-2 0"/><path d="M7 9h7M7 13h7"/>',consejos:'<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/>'};
 const inline=s=>html(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>').replace(/\[(.+?)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
 function md(src){ // mismo formato que explica posts.js
-  const out=[];let list=null;const close=()=>{if(list){out.push('<ul>'+list.join('')+'</ul>');list=null}};
-  for(const line of String(src||'').split('\n')){const l=line.trim();
-    if(/^- /.test(l)){(list||=[]).push('<li>'+inline(l.slice(2))+'</li>');continue}
+  const out=[];let list=null,tag='ul',rows=null;
+  const close=()=>{if(list){out.push(`<${tag}>${list.join('')}</${tag}>`);list=null}
+    if(rows){const tr=(r,c)=>'<tr>'+r.map(x=>`<${c}>${inline(x)}</${c}>`).join('')+'</tr>';
+      out.push(`<div class="b-tabla"><table><thead>${tr(rows[0],'th scope="col"').replace(/<\/th scope="col">/g,'</th>')}</thead><tbody>${rows.slice(1).map(r=>tr(r,'td')).join('')}</tbody></table></div>`);rows=null}};
+  for(const line of String(src||'').split('\n')){const l=line.trim(),li=/^(- |\d+\. )(.*)$/.exec(l);
+    if(li){const t=li[1]==='- '?'ul':'ol';if(rows||(list&&tag!==t))close();tag=t;(list||=[]).push('<li>'+inline(li[2])+'</li>');continue}
+    if(/^\|.*\|$/.test(l)){if(list)close();(rows||=[]).push(l.slice(1,-1).split('|').map(c=>c.trim()));continue}
     close();if(!l)continue;
     out.push(/^## /.test(l)?'<h2>'+inline(l.slice(3))+'</h2>':/^### /.test(l)?'<h3>'+inline(l.slice(4))+'</h3>':'<p>'+inline(l)+'</p>')}
   close();return out.join('\n');
@@ -274,7 +278,7 @@ function blogPost(L,p){
   const catHref=`${blogPath(L)}?cat=${encodeURIComponent(p.cat)}`;
   return shell(L,{title:x.t+' | Caribe Promo RD',desc:x.r,path,alt:others.map(l=>[l.k,postPath(l,p)]),def:postPath(others[0],p),view:'post',img,
     head:`<meta property="article:published_time" content="${p.fecha}">\n`+ld({'@context':'https://schema.org','@graph':[
-      {'@type':'BlogPosting',headline:x.t,description:x.r,datePublished:p.fecha,inLanguage:L.k,url,mainEntityOfPage:url,image:abs(img),articleSection:cat,author:{'@type':'Person',name:AUTHOR},publisher:PUB},
+      {'@type':'BlogPosting',headline:x.t,description:x.r,datePublished:p.fecha,dateModified:p.act||p.fecha,inLanguage:L.k,url,mainEntityOfPage:url,image:abs(img),articleSection:cat,author:{'@type':'Person',name:AUTHOR},publisher:PUB},
       {'@type':'BreadcrumbList',itemListElement:[['Caribe Promo RD',L.path],[T.blog,blogPath(L)],[x.t,path]].map(([name,q],i)=>({'@type':'ListItem',position:i+1,name,item:BASE+q}))}]}),
     main:`<article class="b-post"><header class="b-post-h"><div class="b-wrap b-narrow"><nav class="b-crumb"><a href="${blogPath(L)}">${html(T.blog)}</a><span aria-hidden="true">/</span><a href="${catHref}">${html(cat)}</a></nav><h1>${html(x.t)}</h1><p class="b-lead">${html(x.r)}</p><div class="b-byline"><span class="b-av">J</span><span><strong>${html(T.by)} ${AUTHOR}</strong><span class="b-meta">${meta(p,L.k)}</span></span></div></div></header>
 <div class="b-wrap b-hero-img">${cover(p,x,'b-big',true)}</div>
@@ -291,7 +295,7 @@ function sitemap(){
   const u=(path,alts,def,mod)=>`<url><loc>${BASE}${path}</loc>${mod?`<lastmod>${mod}</lastmod>`:''}${alts.map(([k,p])=>`<xhtml:link rel="alternate" hreflang="${k}" href="${BASE}${p}"/>`).join('')}<xhtml:link rel="alternate" hreflang="x-default" href="${BASE}${def}"/></url>`;
   const rows=[...LANGS.map(L=>u(L.path,LANGS.map(l=>[l.k,l.path]),'/'))];
   listLangs.forEach(L=>rows.push(u(blogPath(L),listLangs.map(l=>[l.k,blogPath(l)]),'/blog/')));
-  posts.forEach(p=>{const ls=langsOf(p);ls.forEach(L=>rows.push(u(postPath(L,p),ls.map(l=>[l.k,postPath(l,p)]),postPath(ls[0],p),p.fecha)))});
+  posts.forEach(p=>{const ls=langsOf(p);ls.forEach(L=>rows.push(u(postPath(L,p),ls.map(l=>[l.k,postPath(l,p)]),postPath(ls[0],p),p.act||p.fecha)))});
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${rows.join('\n')}\n</urlset>\n`;
 }
 function llms(){
