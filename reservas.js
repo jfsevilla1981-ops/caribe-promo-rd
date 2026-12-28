@@ -7,6 +7,8 @@
    (proyecto "Puente Caribe Promo RD - Reservas QR"), que reenvía al backend como hace el worker de Luxury. */
 (function(){
   var PUENTE='https://script.google.com/macros/s/AKfycbzs1OnrAgwFsvdNkVnNWJZOExPslHHDcweBsxOufx3zCP3Zo4DuVKZeqmZKKpZxoB02/exec';
+  // Registro directo: el sistema reconoce la marca Caribe por el dominio. El puente queda de respaldo.
+  var SISTEMA='https://topexcursionspuntacana.com/api/inquiries';
   var KEY='cpr-ref';
   var q=new URLSearchParams(location.search);
   var preview=q.get('borrador')==='1';
@@ -15,6 +17,11 @@
   function llamar(datos){
     return fetch(PUENTE,{method:'POST',body:JSON.stringify(datos),redirect:'follow',cache:'no-store'})
       .then(function(r){if(!r.ok)throw Error('HTTP '+r.status);return r.json()});
+  }
+  function directo(d){
+    return fetch(SISTEMA,{method:'POST',headers:{'Content-Type':'application/json','X-Inquiry-Request':'1'},
+      body:JSON.stringify(Object.assign({source:location.origin+location.pathname},d))})
+      .then(function(r){return r.json().then(function(j){if(!r.ok||!j.ok)throw Error('HTTP '+r.status);return j})});
   }
   var actual=leer();
   var codigoURL=String(q.get('ref')||'').trim().toUpperCase().slice(0,40);
@@ -36,9 +43,13 @@
     /* datos: {name,email,message,website,id}. Devuelve {ok,reference,atribuida} */
     enviar:function(datos){
       return listo.then(function(ref){
-        return llamar({accion:'solicitud',id:datos.id||uuid(),name:datos.name,email:datos.email,website:datos.website||'',
-          message:datos.message,pagina:location.pathname+location.hash,language:document.documentElement.lang||'es',channel:datos.channel||'form',
-          referral_receipt:ref&&ref.receipt||undefined});
+        var d={id:datos.id||uuid(),name:datos.name,email:datos.email,website:datos.website||'',
+          message:datos.message,language:document.documentElement.lang||'es',channel:datos.channel||'form',
+          referral_receipt:ref&&ref.receipt||undefined};
+        return directo(d).catch(function(){
+          // Misma referencia: si el primer envío llegó a guardarse, el respaldo no lo duplica.
+          return llamar(Object.assign({accion:'solicitud',pagina:location.pathname+location.hash},d));
+        });
       });
     },
     uuid:uuid
