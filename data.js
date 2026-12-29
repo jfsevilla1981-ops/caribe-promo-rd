@@ -1,5 +1,5 @@
 // Contenido de Caribe Promo RD. Se edita desde caribepromord.com/admin/ (panel de administración).
-// Precios en US$ por persona (0 = gratis). Fuentes de precios en FUENTES.md.
+// Precios en US$ por persona (0 = gratis).
 window.CPR = {
  "sitio": {
   "nombre": "Caribe Promo RD",
@@ -173,7 +173,7 @@ window.CPR = {
  "excursiones": [
   {
    "id": "isla-saona",
-   "t": "Isla Saona en catamarán y lancha",
+   "t": "Saona por menos: catamarán, lancha y playa",
    "d": "punta-cana",
    "c": [
     "islas"
@@ -189,7 +189,7 @@ window.CPR = {
   },
   {
    "id": "buggy-punta-cana",
-   "t": "Buggy por los campos de Punta Cana",
+   "t": "Buggy, barro y campo en Punta Cana",
    "d": "punta-cana",
    "c": [
     "aventura"
@@ -204,7 +204,7 @@ window.CPR = {
   },
   {
    "id": "party-boat",
-   "t": "Party boat en Punta Cana",
+   "t": "Fiesta en barco a un solo precio en Punta Cana",
    "d": "punta-cana",
    "c": [
     "islas",
@@ -220,7 +220,7 @@ window.CPR = {
   },
   {
    "id": "cabalgata-punta-cana",
-   "t": "Cabalgata por la playa en Punta Cana",
+   "t": "A caballo hasta el mar en Punta Cana",
    "d": "punta-cana",
    "c": [
     "aventura"
@@ -235,7 +235,7 @@ window.CPR = {
   },
   {
    "id": "cueva-buggy",
-   "t": "Cueva de los Picapiedra y buggy",
+   "t": "En buggy a la Cueva de los Picapiedra",
    "d": "punta-cana",
    "c": [
     "aventura",
@@ -283,7 +283,7 @@ window.CPR = {
   },
   {
    "id": "parasailing",
-   "t": "Parasailing en Punta Cana",
+   "t": "Vuela sobre Bávaro en parasailing",
    "d": "punta-cana",
    "c": [
     "aventura",
@@ -314,7 +314,7 @@ window.CPR = {
   },
   {
    "id": "pub-crawl",
-   "t": "Pub crawl por Punta Cana",
+   "t": "Una noche, varios bares: Punta Cana de fiesta",
    "d": "punta-cana",
    "c": [
     "fiesta",
@@ -330,7 +330,7 @@ window.CPR = {
   },
   {
    "id": "santo-domingo-dia",
-   "t": "Santo Domingo en un día desde Punta Cana",
+   "t": "Santo Domingo en un día, con almuerzo",
    "d": "punta-cana",
    "c": [
     "cultura"
@@ -346,7 +346,7 @@ window.CPR = {
   },
   {
    "id": "montana-redonda",
-   "t": "Montaña Redonda y playa Esmeralda",
+   "t": "Los columpios de Montaña Redonda y playa Esmeralda",
    "d": "punta-cana",
    "c": [
     "naturaleza"
@@ -361,7 +361,7 @@ window.CPR = {
   },
   {
    "id": "isla-catalina",
-   "t": "Isla Catalina con snorkel",
+   "t": "Catalina: buen snorkel a buen precio",
    "d": "bayahibe",
    "c": [
     "islas"
@@ -377,7 +377,7 @@ window.CPR = {
   },
   {
    "id": "snorkel-bayahibe",
-   "t": "Snorkel en Bayahíbe",
+   "t": "Arrecifes de Bayahíbe con equipo incluido",
    "d": "bayahibe",
    "c": [
     "islas",
@@ -393,7 +393,7 @@ window.CPR = {
   },
   {
    "id": "buggy-canaverales",
-   "t": "Buggy o cuatrimoto por los cañaverales",
+   "t": "Entre la caña: buggy o cuatrimoto en La Romana",
    "d": "bayahibe",
    "c": [
     "aventura",
@@ -424,7 +424,7 @@ window.CPR = {
   },
   {
    "id": "free-tour-zona-colonial",
-   "t": "Free tour por la Zona Colonial",
+   "t": "Zona Colonial a pie: pagas lo que quieras",
    "d": "santo-domingo",
    "c": [
     "cultura",
@@ -440,7 +440,7 @@ window.CPR = {
   },
   {
    "id": "zona-colonial-guiada",
-   "t": "Visita guiada por la Zona Colonial",
+   "t": "La Zona Colonial con guía oficial por poco",
    "d": "santo-domingo",
    "c": [
     "cultura",
@@ -473,7 +473,7 @@ window.CPR = {
   },
   {
    "id": "tres-ojos-boca-chica",
-   "t": "Tres Ojos, La Caleta y playa de Boca Chica",
+   "t": "Cuevas y playa el mismo día: Los Tres Ojos y Boca Chica",
    "d": "santo-domingo",
    "c": [
     "islas",
@@ -490,7 +490,7 @@ window.CPR = {
   },
   {
    "id": "food-tour-santo-domingo",
-   "t": "Ruta gastronómica por Santo Domingo",
+   "t": "Santo Domingo a bocados",
    "d": "santo-domingo",
    "c": [
     "cultura",
@@ -538,7 +538,7 @@ window.CPR = {
   },
   {
    "id": "ballenas-cayo-levantado",
-   "t": "Ballenas jorobadas y Cayo Levantado",
+   "t": "Ballenas de Samaná y playa en la misma salida",
    "d": "samana",
    "c": [
     "naturaleza",
@@ -572,7 +572,7 @@ window.CPR = {
   },
   {
    "id": "los-haitises",
-   "t": "Los Haitises y Cayo Levantado",
+   "t": "Dos en uno: Los Haitises y Cayo Levantado",
    "d": "samana",
    "c": [
     "naturaleza",
@@ -604,7 +604,7 @@ window.CPR = {
   },
   {
    "id": "cuatrimoto-samana",
-   "t": "Cuatrimoto por Samaná",
+   "t": "Samaná en cuatrimoto, de la montaña a la playa",
    "d": "samana",
    "c": [
     "aventura"
@@ -619,7 +619,7 @@ window.CPR = {
   },
   {
    "id": "damajagua",
-   "t": "27 Charcos de Damajagua y buggy",
+   "t": "Damajagua: charcos, toboganes y buggy",
    "d": "puerto-plata",
    "c": [
     "naturaleza",
@@ -683,7 +683,7 @@ window.CPR = {
   },
   {
    "id": "cabalgata-puerto-plata",
-   "t": "Cabalgata por la playa en Puerto Plata",
+   "t": "Campo y mar a caballo en Puerto Plata",
    "d": "puerto-plata",
    "c": [
     "aventura",
@@ -699,7 +699,7 @@ window.CPR = {
   },
   {
    "id": "surf-cabarete",
-   "t": "Clase de surf en Cabarete",
+   "t": "Tu primera ola en Cabarete",
    "d": "puerto-plata",
    "c": [
     "aventura",
@@ -716,7 +716,7 @@ window.CPR = {
   },
   {
    "id": "cola-de-pato",
-   "t": "Cañonismo en Cola de Pato",
+   "t": "Cola de Pato: rápel, saltos y cañón",
    "d": "puerto-plata",
    "c": [
     "aventura",
@@ -733,7 +733,7 @@ window.CPR = {
   },
   {
    "id": "rafting-yaque",
-   "t": "Rafting en el río Yaque del Norte",
+   "t": "Rápidos en Jarabacoa: rafting sin gastar de más",
    "d": "jarabacoa",
    "c": [
     "aventura"
@@ -749,7 +749,7 @@ window.CPR = {
   },
   {
    "id": "parapente-jarabacoa",
-   "t": "Parapente en Jarabacoa",
+   "t": "Jarabacoa desde el aire, con piloto",
    "d": "jarabacoa",
    "c": [
     "aventura"
@@ -1222,31 +1222,31 @@ window.CPR = {
    },
    "excursiones": {
     "isla-saona": {
-     "t": "Saona Island by catamaran and speedboat",
+     "t": "Saona for less: catamaran, speedboat and beach",
      "dur": "9 to 12 hours",
      "sal": "Hotels in Punta Cana and Bávaro, or Bayahíbe pier",
      "x": "The country's most famous island without overpaying: catamaran with music, speedboat, natural pool with starfish and a beach in Cotubanamá National Park."
     },
     "buggy-punta-cana": {
-     "t": "Buggy ride through the Punta Cana countryside",
+     "t": "Buggy, mud and countryside in Punta Cana",
      "dur": "3 hours",
      "sal": "Pickup from hotels in Punta Cana and Bávaro",
      "x": "Lots of mud for little money: drive country tracks, taste coffee, cocoa and mamajuana in a typical home and cool off in a cenote or at Macao."
     },
     "party-boat": {
-     "t": "Party boat in Punta Cana",
+     "t": "One-price boat party in Punta Cana",
      "dur": "4 hours",
      "sal": "Bávaro beach",
      "x": "A whole party for one payment: music, open bar, reef snorkeling and a dip in Bávaro's natural pool."
     },
     "cabalgata-punta-cana": {
-     "t": "Beach horseback ride in Punta Cana",
+     "t": "Saddle up to the sea in Punta Cana",
      "dur": "3 hours",
      "sal": "Ranch in the Macao and Uvero Alto area",
      "x": "Horseback trails down to the sea at a good price, no experience needed."
     },
     "cueva-buggy": {
-     "t": "Flintstones Cave and buggy",
+     "t": "By buggy to the Flintstones Cave",
      "dur": "5 hours",
      "sal": "Pickup from hotels in Punta Cana and Bávaro",
      "x": "Three plans for the price of one: a buggy, a swim in a freshwater cave, and stops at Macao and a typical home."
@@ -1264,7 +1264,7 @@ window.CPR = {
      "x": "Nature that gives you your money's worth: a reserve trail, local wildlife and a swim in turquoise freshwater lagoons."
     },
     "parasailing": {
-     "t": "Parasailing in Punta Cana",
+     "t": "Fly over Bávaro on a parasail",
      "dur": "1.5 hours",
      "sal": "Bávaro beach",
      "x": "Bávaro's best view without the helicopter bill: fly solo, as a pair or as three."
@@ -1276,37 +1276,37 @@ window.CPR = {
      "x": "Squirrel monkeys eating from your hand plus a cocoa and coffee plantation, all on one outing."
     },
     "pub-crawl": {
-     "t": "Punta Cana pub crawl",
+     "t": "One night, several bars: Punta Cana after dark",
      "dur": "5.5 hours",
      "sal": "Bávaro, with transport between bars",
      "x": "One night, several bars, a single spend: welcome shots and entry to the last club on the route."
     },
     "santo-domingo-dia": {
-     "t": "Santo Domingo day trip from Punta Cana",
+     "t": "Santo Domingo in a day, with lunch",
      "dur": "9 to 11.5 hours",
      "sal": "Pickup from hotels in Punta Cana and Bávaro",
      "x": "Five centuries in one day, lunch included: Colonial Zone, the first cathedral, Alcázar de Colón and Los Tres Ojos."
     },
     "montana-redonda": {
-     "t": "Montaña Redonda and Esmeralda beach",
+     "t": "Montaña Redonda’s swings plus Esmeralda beach",
      "dur": "4.5 hours",
      "sal": "Pickup from hotels in Punta Cana and Bávaro, route to Miches",
      "x": "The photo everyone wants at a fair price: swings above Redonda lagoon, Miches and the east coast."
     },
     "isla-catalina": {
-     "t": "Catalina Island with snorkeling",
+     "t": "Catalina: good snorkeling, good price",
      "dur": "8 to 9 hours",
      "sal": "La Romana or pickup from hotels in the east",
      "x": "Proper snorkeling without needless frills: catamaran, the Wall, the Aquarium, white beach and lunch."
     },
     "snorkel-bayahibe": {
-     "t": "Snorkeling in Bayahíbe",
+     "t": "Bayahíbe reefs, gear included",
      "dur": "2 hours",
      "sal": "Bayahíbe beach",
      "x": "Cotubanamá Park reefs by boat, guide and snorkel gear already included: nothing to rent."
     },
     "buggy-canaverales": {
-     "t": "Buggy or ATV through the sugar cane fields",
+     "t": "Into the cane: buggy or ATV in La Romana",
      "dur": "3 hours",
      "sal": "Bayahíbe and Dominicus",
      "x": "La Romana's countryside at countryside prices: cane fields, a rural village and local products to taste."
@@ -1318,13 +1318,13 @@ window.CPR = {
      "x": "A Mediterranean stone village without the flight to Europe: amphitheater, St. Stanislaus church and a Chavón River lookout."
     },
     "free-tour-zona-colonial": {
-     "t": "Free walking tour of the Colonial Zone",
+     "t": "The Colonial Zone on foot: pay what you like",
      "dur": "1 to 1.5 hours",
      "sal": "Parque Colón, Colonial Zone",
      "x": "The capital's cheapest plan: a walk with a Spanish-speaking guide and, at the end, you pay what you think is fair."
     },
     "zona-colonial-guiada": {
-     "t": "Guided tour of the Colonial Zone",
+     "t": "The Colonial Zone with an official guide, for little",
      "dur": "2 hours",
      "sal": "Colonial Zone",
      "x": "An official guide for little money: the first cathedral, Calle Las Damas, Ozama Fortress and Alcázar de Colón."
@@ -1336,13 +1336,13 @@ window.CPR = {
      "x": "Underground lakes 15 minutes from the Colonial Zone: big scenery, short ride, small spend."
     },
     "tres-ojos-boca-chica": {
-     "t": "Tres Ojos, La Caleta and Boca Chica beach",
+     "t": "Caves and beach in one day: Los Tres Ojos and Boca Chica",
      "dur": "7 hours",
      "sal": "Pickup in Santo Domingo",
      "x": "Caves in the morning and beach in the afternoon without paying for two tours: Los Tres Ojos, La Caleta and Boca Chica."
     },
     "food-tour-santo-domingo": {
-     "t": "Santo Domingo food tour",
+     "t": "Santo Domingo bite by bite",
      "dur": "3 hours",
      "sal": "Colonial Zone",
      "x": "Eat like a local without a pricey restaurant bill: mangú, chicharrón, sweet beans and coffee."
@@ -1360,7 +1360,7 @@ window.CPR = {
      "x": "A postcard beach on a small budget: a boat across Samaná Bay and the day free on the island."
     },
     "ballenas-cayo-levantado": {
-     "t": "Humpback whales and Cayo Levantado",
+     "t": "Samaná whales and beach in one outing",
      "dur": "3.5 to 7 hours",
      "sal": "Samaná pier",
      "x": "A seasonal two-in-one: humpback whales from mid-January to late March and a beach afternoon on Cayo Levantado."
@@ -1372,7 +1372,7 @@ window.CPR = {
      "x": "A 40-meter waterfall that costs you a hike and little else. Bring swimwear: there's a pool."
     },
     "los-haitises": {
-     "t": "Los Haitises and Cayo Levantado",
+     "t": "Two in one: Los Haitises plus Cayo Levantado",
      "dur": "7 to 8 hours",
      "sal": "Samaná pier",
      "x": "Two famous places, one excursion: mangroves and Taíno caves in Los Haitises, plus Cayo Levantado."
@@ -1384,13 +1384,13 @@ window.CPR = {
      "x": "White sand, coconut palms and the chilly water of Caño Frío. The view is priceless; the trip isn't expensive."
     },
     "cuatrimoto-samana": {
-     "t": "ATV ride in Samaná",
+     "t": "Samaná by ATV, from mountain to beach",
      "dur": "3.5 to 7 hours",
      "sal": "Samaná",
      "x": "Samaná's mountains, palm groves and hidden beaches by quad, with more fun than you'd expect for the cost."
     },
     "damajagua": {
-     "t": "27 Waterfalls of Damajagua and buggy",
+     "t": "Damajagua: pools, slides and a buggy ride",
      "dur": "2 to 6.5 hours",
      "sal": "Puerto Plata, Sosúa and Cabarete",
      "x": "River-made slides, helmet, vest and a buggy ride too: double the adventure without paying double."
@@ -1414,31 +1414,31 @@ window.CPR = {
      "x": "Fresh water first, then the sea: Laguna Azul and Playa Grande on one budget outing."
     },
     "cabalgata-puerto-plata": {
-     "t": "Beach horseback ride in Puerto Plata",
+     "t": "Countryside and sea on horseback in Puerto Plata",
      "dur": "4 hours",
      "sal": "Puerto Plata",
      "x": "Countryside and beach on horseback in Puerto Plata, among the most affordable rides on the coast."
     },
     "surf-cabarete": {
-     "t": "Surf lesson in Cabarete",
+     "t": "Your first wave in Cabarete",
      "dur": "3.5 hours",
      "sal": "Playa Encuentro, Cabarete",
      "x": "Your first wave with nothing to buy: a beginner lesson with board included at Playa Encuentro."
     },
     "cola-de-pato": {
-     "t": "Canyoning at Cola de Pato",
+     "t": "Cola de Pato: rappel, jumps and canyon",
      "dur": "6.5 to 10.5 hours",
      "sal": "Cabarete and Sosúa",
      "x": "Rappelling, jumps and rock slides: plenty of adrenaline at a price that surprises."
     },
     "rafting-yaque": {
-     "t": "Rafting on the Yaque del Norte river",
+     "t": "Jarabacoa rapids: rafting without overspending",
      "dur": "3 hours",
      "sal": "Jarabacoa",
      "x": "Class III and IV rapids on the country's longest river: a lot of adventure for the cost, with guide, helmet and vest."
     },
     "parapente-jarabacoa": {
-     "t": "Paragliding in Jarabacoa",
+     "t": "Jarabacoa from the air, with a pilot",
      "dur": "15 to 30-minute flight",
      "sal": "Jarabacoa",
      "x": "Fly with a pilot over the Jarabacoa valley and the Central Range for less than you'd think."
@@ -1583,31 +1583,31 @@ window.CPR = {
    },
    "excursiones": {
     "isla-saona": {
-     "t": "Île Saona en catamaran et vedette",
+     "t": "Saona à petit prix : catamaran, vedette et plage",
      "dur": "9 à 12 heures",
      "sal": "Hôtels de Punta Cana et Bávaro, ou quai de Bayahíbe",
      "x": "L’île la plus célèbre du pays sans payer trop cher : catamaran en musique, vedette rapide, piscine naturelle aux étoiles de mer et plage du parc national Cotubanamá."
     },
     "buggy-punta-cana": {
-     "t": "Buggy dans la campagne de Punta Cana",
+     "t": "Buggy, boue et campagne à Punta Cana",
      "dur": "3 heures",
      "sal": "Prise en charge dans les hôtels de Punta Cana et Bávaro",
      "x": "Beaucoup de boue pour un petit prix : pistes de campagne, café, cacao et mamajuana dans une maison typique, puis baignade dans un cénote ou à Macao."
     },
     "party-boat": {
-     "t": "Party boat à Punta Cana",
+     "t": "Fête en bateau à prix unique à Punta Cana",
      "dur": "4 heures",
      "sal": "Plage de Bávaro",
      "x": "Toute la fête en un seul paiement : musique, open bar, snorkeling sur le récif et plongeon dans la piscine naturelle de Bávaro."
     },
     "cabalgata-punta-cana": {
-     "t": "Balade à cheval sur la plage à Punta Cana",
+     "t": "À cheval jusqu’à la mer à Punta Cana",
      "dur": "3 heures",
      "sal": "Ranch dans la zone de Macao et Uvero Alto",
      "x": "À cheval par les sentiers jusqu’à la mer, à bon prix et sans expérience."
     },
     "cueva-buggy": {
-     "t": "Grotte des Pierrafeu et buggy",
+     "t": "En buggy jusqu’à la grotte des Pierrafeu",
      "dur": "5 heures",
      "sal": "Prise en charge dans les hôtels de Punta Cana et Bávaro",
      "x": "Trois plans pour le prix d’un : buggy, bain dans une grotte d’eau douce, arrêts à Macao et dans une maison typique."
@@ -1625,7 +1625,7 @@ window.CPR = {
      "x": "La nature qui en vaut le prix : sentier dans la réserve, faune locale et bain dans des lagunes turquoise."
     },
     "parasailing": {
-     "t": "Parachute ascensionnel à Punta Cana",
+     "t": "Survolez Bávaro en parachute ascensionnel",
      "dur": "1 heure et demie",
      "sal": "Plage de Bávaro",
      "x": "La plus belle vue de Bávaro sans payer l’hélicoptère : seul, à deux ou à trois."
@@ -1637,37 +1637,37 @@ window.CPR = {
      "x": "Des singes-écureuils qui mangent dans votre main et une plantation de cacao et de café, en une seule sortie."
     },
     "pub-crawl": {
-     "t": "Tournée des bars à Punta Cana",
+     "t": "Une nuit, plusieurs bars : Punta Cana en fête",
      "dur": "5 heures et demie",
      "sal": "Bávaro, avec transport entre les bars",
      "x": "Une nuit, plusieurs bars, une seule dépense : shots de bienvenue et entrée dans la dernière boîte."
     },
     "santo-domingo-dia": {
-     "t": "Saint-Domingue en une journée depuis Punta Cana",
+     "t": "Saint-Domingue en un jour, déjeuner compris",
      "dur": "9 à 11 heures et demie",
      "sal": "Prise en charge dans les hôtels de Punta Cana et Bávaro",
      "x": "Cinq siècles en un jour, déjeuner compris : zone coloniale, première cathédrale, Alcázar de Colón et Los Tres Ojos."
     },
     "montana-redonda": {
-     "t": "Montaña Redonda et plage Esmeralda",
+     "t": "Les balançoires de Montaña Redonda et la plage Esmeralda",
      "dur": "4 heures et demie",
      "sal": "Prise en charge dans les hôtels de Punta Cana et Bávaro, route vers Miches",
      "x": "La photo que tout le monde veut, à prix juste : balançoires au-dessus de la lagune Redonda, de Miches et de la côte est."
     },
     "isla-catalina": {
-     "t": "Île Catalina avec snorkeling",
+     "t": "Catalina : bon snorkeling, bon prix",
      "dur": "8 à 9 heures",
      "sal": "La Romana ou prise en charge dans les hôtels de l’est",
      "x": "Du vrai snorkeling sans superflu : catamaran, le Mur, l’Aquarium, plage blanche et déjeuner."
     },
     "snorkel-bayahibe": {
-     "t": "Snorkeling à Bayahíbe",
+     "t": "Les récifs de Bayahíbe, matériel compris",
      "dur": "2 heures",
      "sal": "Plage de Bayahíbe",
      "x": "Les récifs du parc Cotubanamá en bateau, guide et matériel déjà inclus : rien à louer."
     },
     "buggy-canaverales": {
-     "t": "Buggy ou quad dans les champs de canne à sucre",
+     "t": "Au milieu de la canne : buggy ou quad à La Romana",
      "dur": "3 heures",
      "sal": "Bayahíbe et Dominicus",
      "x": "La campagne de La Romana à prix de campagne : champs de canne, village rural et produits locaux à goûter."
@@ -1679,13 +1679,13 @@ window.CPR = {
      "x": "Un village méditerranéen en pierre sans vol pour l’Europe : amphithéâtre, église Saint-Stanislas et vue sur le Chavón."
     },
     "free-tour-zona-colonial": {
-     "t": "Visite gratuite de la Zone coloniale",
+     "t": "La Zone coloniale à pied : payez ce que vous voulez",
      "dur": "1 heure à 1 heure et demie",
      "sal": "Parque Colón, Zone coloniale",
      "x": "Le plan le moins cher de la capitale : une balade avec guide hispanophone et, à la fin, vous payez ce qui vous semble juste."
     },
     "zona-colonial-guiada": {
-     "t": "Visite guidée de la Zone coloniale",
+     "t": "La Zone coloniale avec guide officiel, pour peu",
      "dur": "2 heures",
      "sal": "Zone coloniale",
      "x": "Un guide officiel pour peu d’argent : première cathédrale, rue Las Damas, forteresse Ozama et Alcázar de Colón."
@@ -1697,13 +1697,13 @@ window.CPR = {
      "x": "Des lacs souterrains à 15 minutes de la zone coloniale : grand décor, petit trajet, petite dépense."
     },
     "tres-ojos-boca-chica": {
-     "t": "Tres Ojos, La Caleta et plage de Boca Chica",
+     "t": "Grottes et plage le même jour : Los Tres Ojos et Boca Chica",
      "dur": "7 heures",
      "sal": "Prise en charge à Saint-Domingue",
      "x": "Grottes le matin et plage l’après-midi sans payer deux tours : Los Tres Ojos, La Caleta et Boca Chica."
     },
     "food-tour-santo-domingo": {
-     "t": "Circuit gastronomique à Saint-Domingue",
+     "t": "Saint-Domingue bouchée après bouchée",
      "dur": "3 heures",
      "sal": "Zone coloniale",
      "x": "Mangez comme un habitant sans l’addition d’un restaurant cher : mangú, chicharrón, haricots sucrés et café."
@@ -1721,7 +1721,7 @@ window.CPR = {
      "x": "Une plage de carte postale avec un petit budget : bateau dans la baie de Samaná et journée libre sur l’île."
     },
     "ballenas-cayo-levantado": {
-     "t": "Baleines à bosse et Cayo Levantado",
+     "t": "Baleines de Samaná et plage dans la même sortie",
      "dur": "3 heures et demie à 7 heures",
      "sal": "Quai de Samaná",
      "x": "Le deux-en-un de saison : baleines à bosse de mi-janvier à fin mars, puis plage à Cayo Levantado."
@@ -1733,7 +1733,7 @@ window.CPR = {
      "x": "Une cascade de 40 mètres qui vous coûte une marche et guère plus. Prenez un maillot : il y a un bassin."
     },
     "los-haitises": {
-     "t": "Los Haitises et Cayo Levantado",
+     "t": "Deux en un : Los Haitises et Cayo Levantado",
      "dur": "7 à 8 heures",
      "sal": "Quai de Samaná",
      "x": "Deux lieux célèbres, une seule excursion : mangroves et grottes taïnos de Los Haitises, plus Cayo Levantado."
@@ -1745,13 +1745,13 @@ window.CPR = {
      "x": "Sable blanc, cocotiers et eau fraîche du Caño Frío. La vue n’a pas de prix ; la sortie, si, et il est petit."
     },
     "cuatrimoto-samana": {
-     "t": "Quad à Samaná",
+     "t": "Samaná en quad, de la montagne à la plage",
      "dur": "3 heures et demie à 7 heures",
      "sal": "Samaná",
      "x": "Montagnes, cocoteraies et plages cachées de Samaná en quad, avec bien du plaisir pour ce que ça coûte."
     },
     "damajagua": {
-     "t": "Les 27 cascades de Damajagua et buggy",
+     "t": "Damajagua : bassins, toboggans et buggy",
      "dur": "2 à 6 heures et demie",
      "sal": "Puerto Plata, Sosúa et Cabarete",
      "x": "Toboggans creusés par la rivière, casque, gilet et tour en buggy : double aventure sans payer double."
@@ -1775,31 +1775,31 @@ window.CPR = {
      "x": "Eau douce d’abord, mer ensuite : Laguna Azul et Playa Grande en une sortie économique."
     },
     "cabalgata-puerto-plata": {
-     "t": "Balade à cheval sur la plage à Puerto Plata",
+     "t": "Campagne et mer à cheval à Puerto Plata",
      "dur": "4 heures",
      "sal": "Puerto Plata",
      "x": "Campagne et plage à cheval à Puerto Plata, parmi les balades les plus abordables de la côte."
     },
     "surf-cabarete": {
-     "t": "Cours de surf à Cabarete",
+     "t": "Votre première vague à Cabarete",
      "dur": "3 heures et demie",
      "sal": "Playa Encuentro, Cabarete",
      "x": "Votre première vague sans rien acheter : cours débutant, planche incluse, à Playa Encuentro."
     },
     "cola-de-pato": {
-     "t": "Canyoning à Cola de Pato",
+     "t": "Cola de Pato : rappel, sauts et canyon",
      "dur": "6 heures et demie à 10 heures et demie",
      "sal": "Cabarete et Sosúa",
      "x": "Rappel, sauts et toboggans de roche : beaucoup d’adrénaline à un prix qui surprend."
     },
     "rafting-yaque": {
-     "t": "Rafting sur le fleuve Yaque del Norte",
+     "t": "Les rapides de Jarabacoa : du rafting sans trop dépenser",
      "dur": "3 heures",
      "sal": "Jarabacoa",
      "x": "Rapides de classe III et IV sur le plus long fleuve du pays : beaucoup d’aventure pour le prix, avec guide, casque et gilet."
     },
     "parapente-jarabacoa": {
-     "t": "Parapente à Jarabacoa",
+     "t": "Jarabacoa vue du ciel, avec pilote",
      "dur": "15 à 30 minutes de vol",
      "sal": "Jarabacoa",
      "x": "Volez avec un pilote au-dessus de la vallée de Jarabacoa et de la Cordillère centrale pour moins que vous ne pensez."
@@ -1944,31 +1944,31 @@ window.CPR = {
    },
    "excursiones": {
     "isla-saona": {
-     "t": "Wyspa Saona katamaranem i motorówką",
+     "t": "Saona za mniej: katamaran, motorówka i plaża",
      "dur": "9–12 godzin",
      "sal": "Hotele w Punta Cana i Bávaro lub przystań w Bayahíbe",
      "x": "Najsłynniejsza wyspa kraju bez przepłacania: katamaran z muzyką, szybka łódź, naturalny basen z rozgwiazdami i plaża w Parku Narodowym Cotubanamá."
     },
     "buggy-punta-cana": {
-     "t": "Buggy po bezdrożach Punta Cana",
+     "t": "Buggy, błoto i wieś w Punta Cana",
      "dur": "3 godziny",
      "sal": "Odbiór z hoteli w Punta Cana i Bávaro",
      "x": "Dużo błota za małe pieniądze: polne drogi, kawa, kakao i mamajuana w typowym domu oraz kąpiel w cenocie lub w Macao."
     },
     "party-boat": {
-     "t": "Party boat w Punta Cana",
+     "t": "Impreza na łodzi w jednej cenie w Punta Cana",
      "dur": "4 godziny",
      "sal": "Plaża Bávaro",
      "x": "Cała impreza w jednej cenie: muzyka, open bar, snorkeling na rafie i kąpiel w naturalnym basenie Bávaro."
     },
     "cabalgata-punta-cana": {
-     "t": "Przejażdżka konna po plaży w Punta Cana",
+     "t": "Konno aż do morza w Punta Cana",
      "dur": "3 godziny",
      "sal": "Ranczo w okolicy Macao i Uvero Alto",
      "x": "Konno ścieżkami aż do morza, w dobrej cenie i bez doświadczenia."
     },
     "cueva-buggy": {
-     "t": "Jaskinia Flintstonów i buggy",
+     "t": "Buggy do Jaskini Flintstonów",
      "dur": "5 godzin",
      "sal": "Odbiór z hoteli w Punta Cana i Bávaro",
      "x": "Trzy plany w cenie jednego: buggy, kąpiel w jaskini ze słodką wodą oraz postoje w Macao i typowym domu."
@@ -1986,7 +1986,7 @@ window.CPR = {
      "x": "Przyroda warta swojej ceny: ścieżka w rezerwacie, miejscowa fauna i kąpiel w turkusowych lagunach."
     },
     "parasailing": {
-     "t": "Parasailing w Punta Cana",
+     "t": "Leć nad Bávaro na parasailingu",
      "dur": "1,5 godziny",
      "sal": "Plaża Bávaro",
      "x": "Najlepszy widok na Bávaro bez rachunku za helikopter: solo, we dwoje lub we troje."
@@ -1998,37 +1998,37 @@ window.CPR = {
      "x": "Sajmiri jedzące z ręki i plantacja kakao oraz kawy podczas jednego wyjazdu."
     },
     "pub-crawl": {
-     "t": "Pub crawl w Punta Cana",
+     "t": "Jedna noc, kilka barów: Punta Cana po zmroku",
      "dur": "5,5 godziny",
      "sal": "Bávaro, z transportem między barami",
      "x": "Jedna noc, kilka barów, jeden wydatek: powitalne shoty i wstęp do ostatniego klubu na trasie."
     },
     "santo-domingo-dia": {
-     "t": "Santo Domingo w jeden dzień z Punta Cana",
+     "t": "Santo Domingo w jeden dzień, z obiadem",
      "dur": "9–11,5 godziny",
      "sal": "Odbiór z hoteli w Punta Cana i Bávaro",
      "x": "Pięć wieków w jeden dzień, z obiadem: strefa kolonialna, pierwsza katedra, Alcázar de Colón i Los Tres Ojos."
     },
     "montana-redonda": {
-     "t": "Montaña Redonda i plaża Esmeralda",
+     "t": "Huśtawki na Montaña Redonda i plaża Esmeralda",
      "dur": "4,5 godziny",
      "sal": "Odbiór z hoteli w Punta Cana i Bávaro, trasa do Miches",
      "x": "Zdjęcie, którego chce każdy, w uczciwej cenie: huśtawki nad laguną Redonda, Miches i wschodnim wybrzeżem."
     },
     "isla-catalina": {
-     "t": "Wyspa Catalina ze snorkelingiem",
+     "t": "Catalina: dobry snorkeling w dobrej cenie",
      "dur": "8–9 godzin",
      "sal": "La Romana lub odbiór z hoteli na wschodzie",
      "x": "Prawdziwy snorkeling bez zbędnych luksusów: katamaran, Mur, Akwarium, biała plaża i obiad."
     },
     "snorkel-bayahibe": {
-     "t": "Snorkeling w Bayahíbe",
+     "t": "Rafy Bayahíbe ze sprzętem w cenie",
      "dur": "2 godziny",
      "sal": "Plaża Bayahíbe",
      "x": "Rafy Parku Cotubanamá łodzią, z przewodnikiem i sprzętem w cenie: niczego nie wypożyczasz."
     },
     "buggy-canaverales": {
-     "t": "Buggy lub quad wśród plantacji trzciny cukrowej",
+     "t": "Wśród trzciny: buggy lub quad w La Romana",
      "dur": "3 godziny",
      "sal": "Bayahíbe i Dominicus",
      "x": "Wieś La Romana w wiejskiej cenie: pola trzciny, małe miasteczko i lokalne produkty do spróbowania."
@@ -2040,13 +2040,13 @@ window.CPR = {
      "x": "Śródziemnomorskie miasteczko z kamienia bez lotu do Europy: amfiteatr, kościół św. Stanisława i widok na rzekę Chavón."
     },
     "free-tour-zona-colonial": {
-     "t": "Darmowy spacer po Strefie Kolonialnej",
+     "t": "Strefa Kolonialna pieszo: płacisz, ile chcesz",
      "dur": "1–1,5 godziny",
      "sal": "Parque Colón, Strefa Kolonialna",
      "x": "Najtańszy plan w stolicy: spacer z hiszpańskojęzycznym przewodnikiem, a na końcu płacisz tyle, ile uznasz za słuszne."
     },
     "zona-colonial-guiada": {
-     "t": "Zwiedzanie Strefy Kolonialnej z przewodnikiem",
+     "t": "Strefa Kolonialna z oficjalnym przewodnikiem, niedrogo",
      "dur": "2 godziny",
      "sal": "Strefa Kolonialna",
      "x": "Oficjalny przewodnik za niewielkie pieniądze: pierwsza katedra, ulica Las Damas, twierdza Ozama i Alcázar de Colón."
@@ -2058,13 +2058,13 @@ window.CPR = {
      "x": "Podziemne jeziora 15 minut od strefy kolonialnej: wielki krajobraz, krótki dojazd, mały wydatek."
     },
     "tres-ojos-boca-chica": {
-     "t": "Tres Ojos, La Caleta i plaża Boca Chica",
+     "t": "Jaskinie i plaża jednego dnia: Los Tres Ojos i Boca Chica",
      "dur": "7 godzin",
      "sal": "Odbiór w Santo Domingo",
      "x": "Rano jaskinie, po południu plaża, bez płacenia za dwie wycieczki: Los Tres Ojos, La Caleta i Boca Chica."
     },
     "food-tour-santo-domingo": {
-     "t": "Szlak kulinarny po Santo Domingo",
+     "t": "Santo Domingo kęs po kęsie",
      "dur": "3 godziny",
      "sal": "Strefa Kolonialna",
      "x": "Jedz jak miejscowi bez rachunku z drogiej restauracji: mangú, chicharrón, słodka fasola i kawa."
@@ -2082,7 +2082,7 @@ window.CPR = {
      "x": "Plaża z pocztówki przy małym budżecie: łódź przez zatokę Samaná i wolny dzień na wyspie."
     },
     "ballenas-cayo-levantado": {
-     "t": "Humbaki i Cayo Levantado",
+     "t": "Wieloryby Samaná i plaża w jednej wycieczce",
      "dur": "3,5–7 godzin",
      "sal": "Przystań w Samaná",
      "x": "Sezonowe dwa w jednym: humbaki od połowy stycznia do końca marca i popołudnie na plaży Cayo Levantado."
@@ -2094,7 +2094,7 @@ window.CPR = {
      "x": "40-metrowy wodospad, który kosztuje spacer i niewiele więcej. Weź strój: jest gdzie się kąpać."
     },
     "los-haitises": {
-     "t": "Los Haitises i Cayo Levantado",
+     "t": "Dwa w jednym: Los Haitises i Cayo Levantado",
      "dur": "7–8 godzin",
      "sal": "Przystań w Samaná",
      "x": "Dwa słynne miejsca, jedna wycieczka: namorzyny i jaskinie Taínów w Los Haitises oraz Cayo Levantado."
@@ -2106,13 +2106,13 @@ window.CPR = {
      "x": "Biały piasek, palmy kokosowe i chłodna woda Caño Frío. Widok jest bezcenny, a wyjazd niedrogi."
     },
     "cuatrimoto-samana": {
-     "t": "Quady na półwyspie Samaná",
+     "t": "Samaná na quadzie, z gór na plażę",
      "dur": "3,5–7 godzin",
      "sal": "Samaná",
      "x": "Góry, gaje kokosowe i ukryte plaże Samany na quadzie, z mnóstwem frajdy jak na tę cenę."
     },
     "damajagua": {
-     "t": "27 wodospadów Damajagua i buggy",
+     "t": "Damajagua: baseny, zjeżdżalnie i buggy",
      "dur": "2–6,5 godziny",
      "sal": "Puerto Plata, Sosúa i Cabarete",
      "x": "Zjeżdżalnie wyrzeźbione przez rzekę, kask, kamizelka i jeszcze buggy: podwójna przygoda bez podwójnej ceny."
@@ -2136,31 +2136,31 @@ window.CPR = {
      "x": "Najpierw słodka woda, potem morze: Laguna Azul i Playa Grande podczas jednego taniego wyjazdu."
     },
     "cabalgata-puerto-plata": {
-     "t": "Przejażdżka konna po plaży w Puerto Plata",
+     "t": "Wieś i morze z siodła w Puerto Plata",
      "dur": "4 godziny",
      "sal": "Puerto Plata",
      "x": "Pola i plaża konno w Puerto Plata, jedna z najbardziej przystępnych przejażdżek na wybrzeżu."
     },
     "surf-cabarete": {
-     "t": "Lekcja surfingu w Cabarete",
+     "t": "Twoja pierwsza fala w Cabarete",
      "dur": "3,5 godziny",
      "sal": "Playa Encuentro, Cabarete",
      "x": "Pierwsza fala bez kupowania czegokolwiek: lekcja dla początkujących z deską w cenie na Playa Encuentro."
     },
     "cola-de-pato": {
-     "t": "Canyoning w Cola de Pato",
+     "t": "Cola de Pato: zjazdy na linie, skoki i kanion",
      "dur": "6,5–10,5 godziny",
      "sal": "Cabarete i Sosúa",
      "x": "Zjazdy na linie, skoki i skalne ślizgi: masa adrenaliny w cenie, która zaskakuje."
     },
     "rafting-yaque": {
-     "t": "Rafting na rzece Yaque del Norte",
+     "t": "Bystrza Jarabacoa: rafting bez przepłacania",
      "dur": "3 godziny",
      "sal": "Jarabacoa",
      "x": "Progi klasy III i IV na najdłuższej rzece kraju: mnóstwo przygody jak na tę cenę, z przewodnikiem, kaskiem i kamizelką."
     },
     "parapente-jarabacoa": {
-     "t": "Paralotniarstwo w Jarabacoa",
+     "t": "Jarabacoa z powietrza, z pilotem",
      "dur": "15–30 minut lotu",
      "sal": "Jarabacoa",
      "x": "Leć z pilotem nad doliną Jarabacoa i Kordylierą Środkową za mniej, niż myślisz."
@@ -2305,31 +2305,31 @@ window.CPR = {
    },
    "excursiones": {
     "isla-saona": {
-     "t": "Остров Саона на катамаране и катере",
+     "t": "Саона дешевле: катамаран, катер и пляж",
      "dur": "9–12 часов",
      "sal": "Отели Пунта-Каны и Баваро или причал Байяибе",
      "x": "Самый известный остров страны без переплаты: катамаран с музыкой, скоростной катер, природный бассейн с морскими звёздами и пляж в парке Котубанама."
     },
     "buggy-punta-cana": {
-     "t": "Багги по окрестностям Пунта-Каны",
+     "t": "Багги, грязь и деревня в Пунта-Кане",
      "dur": "3 часа",
      "sal": "Трансфер из отелей Пунта-Каны и Баваро",
      "x": "Много грязи за небольшие деньги: просёлочные дороги, кофе, какао и мамахуана в местном доме и купание в сеноте или на Макао."
     },
     "party-boat": {
-     "t": "Пати-бот в Пунта-Кане",
+     "t": "Вечеринка на катере по одной цене в Пунта-Кане",
      "dur": "4 часа",
      "sal": "Пляж Баваро",
      "x": "Вся вечеринка одним платежом: музыка, открытый бар, снорклинг у рифа и купание в природном бассейне Баваро."
     },
     "cabalgata-punta-cana": {
-     "t": "Конная прогулка по пляжу в Пунта-Кане",
+     "t": "Верхом к морю в Пунта-Кане",
      "dur": "3 часа",
      "sal": "Ранчо в районе Макао и Уверо-Альто",
      "x": "Верхом по тропам до самого моря, по хорошей цене и без опыта."
     },
     "cueva-buggy": {
-     "t": "Пещера Флинтстоунов и багги",
+     "t": "На багги к пещере Флинтстоунов",
      "dur": "5 часов",
      "sal": "Трансфер из отелей Пунта-Каны и Баваро",
      "x": "Три развлечения по цене одного: багги, купание в пресной пещере и остановки на Макао и в местном доме."
@@ -2347,7 +2347,7 @@ window.CPR = {
      "x": "Природа, которая стоит своих денег: тропа по заповеднику, местные животные и купание в бирюзовых лагунах."
     },
     "parasailing": {
-     "t": "Парасейлинг в Пунта-Кане",
+     "t": "Полёт над Баваро на парасейлинге",
      "dur": "1,5 часа",
      "sal": "Пляж Баваро",
      "x": "Лучший вид на Баваро без счёта за вертолёт: летите один, вдвоём или втроём."
@@ -2359,37 +2359,37 @@ window.CPR = {
      "x": "Беличьи обезьянки едят с руки, а рядом плантация какао и кофе, и всё за одну поездку."
     },
     "pub-crawl": {
-     "t": "Барная вечеринка в Пунта-Кане",
+     "t": "Одна ночь, несколько баров: Пунта-Кана гуляет",
      "dur": "5,5 часа",
      "sal": "Баваро, с трансфером между барами",
      "x": "Одна ночь, несколько баров, один расход: приветственные шоты и вход в последний клуб маршрута."
     },
     "santo-domingo-dia": {
-     "t": "Санто-Доминго за один день из Пунта-Каны",
+     "t": "Санто-Доминго за день, с обедом",
      "dur": "9–11,5 часа",
      "sal": "Трансфер из отелей Пунта-Каны и Баваро",
      "x": "Пять веков за один день, обед включён: Колониальная зона, первый собор, Алькасар-де-Колон и Лос-Трес-Охос."
     },
     "montana-redonda": {
-     "t": "Монтанья-Редонда и пляж Эсмеральда",
+     "t": "Качели Монтанья-Редонды и пляж Эсмеральда",
      "dur": "4,5 часа",
      "sal": "Трансфер из отелей Пунта-Каны и Баваро, маршрут в Мичес",
      "x": "Фото, которое хотят все, по честной цене: качели над лагуной Редонда, Мичесом и восточным берегом."
     },
     "isla-catalina": {
-     "t": "Остров Каталина со снорклингом",
+     "t": "Каталина: хороший снорклинг по хорошей цене",
      "dur": "8–9 часов",
      "sal": "Ла-Романа или трансфер из отелей востока",
      "x": "Настоящий снорклинг без лишней роскоши: катамаран, Стена, Аквариум, белый пляж и обед."
     },
     "snorkel-bayahibe": {
-     "t": "Снорклинг в Байяибе",
+     "t": "Рифы Байяибе, снаряжение включено",
      "dur": "2 часа",
      "sal": "Пляж Байяибе",
      "x": "Рифы парка Котубанама на катере, гид и снаряжение уже включены: ничего не нужно арендовать."
     },
     "buggy-canaverales": {
-     "t": "Багги или квадроцикл по плантациям сахарного тростника",
+     "t": "Среди тростника: багги или квадроцикл в Ла-Романе",
      "dur": "3 часа",
      "sal": "Байяибе и Доминикус",
      "x": "Деревня Ла-Романы по деревенской цене: тростниковые поля, посёлок и местные продукты на пробу."
@@ -2401,13 +2401,13 @@ window.CPR = {
      "x": "Средиземноморский городок из камня без перелёта в Европу: амфитеатр, церковь Святого Станислава и вид на реку Чавон."
     },
     "free-tour-zona-colonial": {
-     "t": "Бесплатная экскурсия по Колониальной зоне",
+     "t": "Колониальная зона пешком: платите сколько хотите",
      "dur": "1–1,5 часа",
      "sal": "Парк Колумба, Колониальная зона",
      "x": "Самый дешёвый план в столице: прогулка с испаноязычным гидом, а в конце вы платите, сколько считаете нужным."
     },
     "zona-colonial-guiada": {
-     "t": "Экскурсия по Колониальной зоне с гидом",
+     "t": "Колониальная зона с официальным гидом, недорого",
      "dur": "2 часа",
      "sal": "Колониальная зона",
      "x": "Официальный гид за небольшие деньги: первый собор, улица Лас-Дамас, крепость Осама и Алькасар-де-Колон."
@@ -2419,13 +2419,13 @@ window.CPR = {
      "x": "Подземные озёра в 15 минутах от Колониальной зоны: большие виды, короткая дорога, малые траты."
     },
     "tres-ojos-boca-chica": {
-     "t": "Трес-Охос, Ла-Калета и пляж Бока-Чика",
+     "t": "Пещеры и пляж за один день: Лос-Трес-Охос и Бока-Чика",
      "dur": "7 часов",
      "sal": "Трансфер в Санто-Доминго",
      "x": "Утром пещеры, днём пляж, и не нужно платить за два тура: Лос-Трес-Охос, Ла-Калета и Бока-Чика."
     },
     "food-tour-santo-domingo": {
-     "t": "Гастрономический тур по Санто-Доминго",
+     "t": "Санто-Доминго на вкус",
      "dur": "3 часа",
      "sal": "Колониальная зона",
      "x": "Ешьте как местные без счёта из дорогого ресторана: мангу, чичаррон, сладкая фасоль и кофе."
@@ -2443,7 +2443,7 @@ window.CPR = {
      "x": "Пляж с открытки при скромном бюджете: катер по заливу Самана и свободный день на острове."
     },
     "ballenas-cayo-levantado": {
-     "t": "Горбатые киты и Кайо-Левантадо",
+     "t": "Киты Саманы и пляж за одну поездку",
      "dur": "3,5–7 часов",
      "sal": "Причал Саманы",
      "x": "Сезонное два в одном: горбатые киты с середины января до конца марта и пляж на Кайо-Левантадо."
@@ -2455,7 +2455,7 @@ window.CPR = {
      "x": "40-метровый водопад стоит вам прогулки и совсем немного сверху. Возьмите купальник: есть где искупаться."
     },
     "los-haitises": {
-     "t": "Лос-Аитисес и Кайо-Левантадо",
+     "t": "Два в одном: Лос-Аитисес и Кайо-Левантадо",
      "dur": "7–8 часов",
      "sal": "Причал Саманы",
      "x": "Два знаменитых места, одна экскурсия: мангры и пещеры таино в Лос-Аитисес плюс Кайо-Левантадо."
@@ -2467,13 +2467,13 @@ window.CPR = {
      "x": "Белый песок, кокосовые пальмы и прохладная вода Каньо-Фрио. Вид бесценен, а поездка недорогая."
     },
     "cuatrimoto-samana": {
-     "t": "Квадроциклы на Самане",
+     "t": "Самана на квадроцикле, с гор к пляжу",
      "dur": "3,5–7 часов",
      "sal": "Самана",
      "x": "Горы, пальмовые рощи и скрытые пляжи Саманы на квадроцикле: удовольствия больше, чем трат."
     },
     "damajagua": {
-     "t": "27 водопадов Дамахагуа и багги",
+     "t": "Дамахагуа: водоёмы, горки и багги",
      "dur": "2–6,5 часа",
      "sal": "Пуэрто-Плата, Сосуа и Кабарете",
      "x": "Горки, созданные рекой, каска, жилет и ещё багги: двойное приключение без двойной цены."
@@ -2497,31 +2497,31 @@ window.CPR = {
      "x": "Сначала пресная вода, потом море: Лагуна-Асуль и Плайя-Гранде за одну бюджетную поездку."
     },
     "cabalgata-puerto-plata": {
-     "t": "Конная прогулка по пляжу в Пуэрто-Плате",
+     "t": "Деревня и море верхом в Пуэрто-Плате",
      "dur": "4 часа",
      "sal": "Пуэрто-Плата",
      "x": "Поля и пляж верхом в Пуэрто-Плате: одна из самых доступных прогулок на побережье."
     },
     "surf-cabarete": {
-     "t": "Урок сёрфинга в Кабарете",
+     "t": "Ваша первая волна в Кабарете",
      "dur": "3,5 часа",
      "sal": "Плайя-Энкуэнтро, Кабарете",
      "x": "Первая волна, и ничего не нужно покупать: урок для новичков с доской на Плайя-Энкуэнтро."
     },
     "cola-de-pato": {
-     "t": "Каньонинг в Кола-де-Пато",
+     "t": "Кола-де-Пато: спуск по верёвке, прыжки и каньон",
      "dur": "6,5–10,5 часа",
      "sal": "Кабарете и Сосуа",
      "x": "Спуск по верёвке, прыжки и каменные горки: много адреналина по удивительной цене."
     },
     "rafting-yaque": {
-     "t": "Рафтинг на реке Яке-дель-Норте",
+     "t": "Пороги Харабакоа: рафтинг без лишних трат",
      "dur": "3 часа",
      "sal": "Харабакоа",
      "x": "Пороги III и IV класса на самой длинной реке страны: много приключений за свои деньги, с гидом, каской и жилетом."
     },
     "parapente-jarabacoa": {
-     "t": "Параплан в Харабакоа",
+     "t": "Харабакоа с высоты, с пилотом",
      "dur": "15–30 минут полёта",
      "sal": "Харабакоа",
      "x": "Полёт с пилотом над долиной Харабакоа и Центральной Кордильерой дешевле, чем вы думаете."
@@ -2666,31 +2666,31 @@ window.CPR = {
    },
    "excursiones": {
     "isla-saona": {
-     "t": "Ilha Saona de catamarã e lancha",
+     "t": "Saona por menos: catamarã, lancha e praia",
      "dur": "9 a 12 horas",
      "sal": "Hotéis de Punta Cana e Bávaro, ou píer de Bayahíbe",
      "x": "A ilha mais famosa do país sem pagar a mais: catamarã com música, lancha rápida, piscina natural com estrelas-do-mar e praia no Parque Nacional Cotubanamá."
     },
     "buggy-punta-cana": {
-     "t": "Buggy pelos campos de Punta Cana",
+     "t": "Buggy, lama e campo em Punta Cana",
      "dur": "3 horas",
      "sal": "Traslado dos hotéis de Punta Cana e Bávaro",
      "x": "Muita lama por pouco dinheiro: estradas de terra, café, cacau e mamajuana em uma casa típica e banho em um cenote ou em Macao."
     },
     "party-boat": {
-     "t": "Party boat em Punta Cana",
+     "t": "Festa no barco com preço único em Punta Cana",
      "dur": "4 horas",
      "sal": "Praia de Bávaro",
      "x": "Festa completa em um só pagamento: música, open bar, snorkel no recife e mergulho na piscina natural de Bávaro."
     },
     "cabalgata-punta-cana": {
-     "t": "Cavalgada na praia em Punta Cana",
+     "t": "A cavalo até o mar em Punta Cana",
      "dur": "3 horas",
      "sal": "Rancho na região de Macao e Uvero Alto",
      "x": "A cavalo por trilhas até o mar, com bom preço e sem precisar de experiência."
     },
     "cueva-buggy": {
-     "t": "Caverna dos Flintstones e buggy",
+     "t": "De buggy até a Caverna dos Flintstones",
      "dur": "5 horas",
      "sal": "Traslado dos hotéis de Punta Cana e Bávaro",
      "x": "Três passeios pelo preço de um: buggy, banho em uma caverna de água doce e paradas em Macao e em uma casa típica."
@@ -2708,7 +2708,7 @@ window.CPR = {
      "x": "Natureza que vale cada centavo: trilha na reserva, fauna local e banho em lagoas turquesa."
     },
     "parasailing": {
-     "t": "Parasailing em Punta Cana",
+     "t": "Voe sobre Bávaro de parasailing",
      "dur": "1 hora e meia",
      "sal": "Praia de Bávaro",
      "x": "A melhor vista de Bávaro sem a conta do helicóptero: voe sozinho, em dupla ou em trio."
@@ -2720,37 +2720,37 @@ window.CPR = {
      "x": "Macacos-de-cheiro comendo na sua mão e visita a uma plantação de cacau e café, tudo no mesmo passeio."
     },
     "pub-crawl": {
-     "t": "Pub crawl em Punta Cana",
+     "t": "Uma noite, vários bares: Punta Cana em festa",
      "dur": "5 horas e meia",
      "sal": "Bávaro, com transporte entre os bares",
      "x": "Uma noite, vários bares e um gasto só: shots de boas-vindas e entrada na última balada do roteiro."
     },
     "santo-domingo-dia": {
-     "t": "Santo Domingo em um dia saindo de Punta Cana",
+     "t": "Santo Domingo em um dia, com almoço",
      "dur": "9 a 11 horas e meia",
      "sal": "Traslado dos hotéis de Punta Cana e Bávaro",
      "x": "Cinco séculos em um dia e com almoço: Zona Colonial, primeira catedral, Alcázar de Colón e Los Tres Ojos."
     },
     "montana-redonda": {
-     "t": "Montaña Redonda e praia Esmeralda",
+     "t": "Os balanços de Montaña Redonda e a praia Esmeralda",
      "dur": "4 horas e meia",
      "sal": "Traslado dos hotéis de Punta Cana e Bávaro, rota para Miches",
      "x": "A foto que todo mundo quer, por um preço justo: balanços sobre a lagoa Redonda, Miches e a costa leste."
     },
     "isla-catalina": {
-     "t": "Ilha Catalina com snorkel",
+     "t": "Catalina: bom snorkel, bom preço",
      "dur": "8 a 9 horas",
      "sal": "La Romana ou traslado dos hotéis da região leste",
      "x": "Snorkel de verdade sem luxos desnecessários: catamarã, o Muro, o Aquário, praia branca e almoço."
     },
     "snorkel-bayahibe": {
-     "t": "Snorkel em Bayahíbe",
+     "t": "Recifes de Bayahíbe com equipamento incluído",
      "dur": "2 horas",
      "sal": "Praia de Bayahíbe",
      "x": "Recifes do Parque Cotubanamá de lancha, com guia e equipamento já incluídos: nada para alugar."
     },
     "buggy-canaverales": {
-     "t": "Buggy ou quadriciclo pelos canaviais",
+     "t": "No meio da cana: buggy ou quadriciclo em La Romana",
      "dur": "3 horas",
      "sal": "Bayahíbe e Dominicus",
      "x": "O campo de La Romana a preço de campo: canaviais, um povoado rural e produtos locais para provar."
@@ -2762,13 +2762,13 @@ window.CPR = {
      "x": "Uma vila mediterrânea de pedra sem voar até a Europa: anfiteatro, igreja de São Estanislau e mirante do rio Chavón."
     },
     "free-tour-zona-colonial": {
-     "t": "Free tour pela Zona Colonial",
+     "t": "Zona Colonial a pé: pague quanto quiser",
      "dur": "1 a 1 hora e meia",
      "sal": "Parque Colón, Zona Colonial",
      "x": "O programa mais barato da capital: caminhada com guia em espanhol e, no fim, você paga o que achar justo."
     },
     "zona-colonial-guiada": {
-     "t": "Visita guiada pela Zona Colonial",
+     "t": "A Zona Colonial com guia oficial, por pouco",
      "dur": "2 horas",
      "sal": "Zona Colonial",
      "x": "Guia oficial por pouco dinheiro: primeira catedral, rua Las Damas, Fortaleza Ozama e Alcázar de Colón."
@@ -2780,13 +2780,13 @@ window.CPR = {
      "x": "Lagos subterrâneos a 15 minutos da Zona Colonial: muita paisagem, pouco trajeto e gasto pequeno."
     },
     "tres-ojos-boca-chica": {
-     "t": "Tres Ojos, La Caleta e praia de Boca Chica",
+     "t": "Cavernas e praia no mesmo dia: Los Tres Ojos e Boca Chica",
      "dur": "7 horas",
      "sal": "Traslado em Santo Domingo",
      "x": "Cavernas de manhã e praia à tarde sem pagar dois passeios: Los Tres Ojos, La Caleta e Boca Chica."
     },
     "food-tour-santo-domingo": {
-     "t": "Tour gastronômico por Santo Domingo",
+     "t": "Santo Domingo a cada mordida",
      "dur": "3 horas",
      "sal": "Zona Colonial",
      "x": "Coma como quem mora lá, sem conta de restaurante caro: mangú, chicharrón, feijão-doce e café."
@@ -2804,7 +2804,7 @@ window.CPR = {
      "x": "Praia de cartão-postal com orçamento pequeno: lancha pela baía de Samaná e dia livre na ilha."
     },
     "ballenas-cayo-levantado": {
-     "t": "Baleias-jubarte e Cayo Levantado",
+     "t": "Baleias de Samaná e praia no mesmo passeio",
      "dur": "3 horas e meia a 7 horas",
      "sal": "Píer de Samaná",
      "x": "Dois em um de temporada: baleias-jubarte de meados de janeiro ao fim de março e tarde de praia em Cayo Levantado."
@@ -2816,7 +2816,7 @@ window.CPR = {
      "x": "Uma cachoeira de 40 metros que custa uma caminhada e pouco mais. Leve roupa de banho: tem poço."
     },
     "los-haitises": {
-     "t": "Los Haitises e Cayo Levantado",
+     "t": "Dois em um: Los Haitises e Cayo Levantado",
      "dur": "7 a 8 horas",
      "sal": "Píer de Samaná",
      "x": "Dois lugares famosos, um só passeio: manguezais e cavernas taínas em Los Haitises, mais Cayo Levantado."
@@ -2828,13 +2828,13 @@ window.CPR = {
      "x": "Areia branca, coqueiros e a água fria do Caño Frío. A vista não tem preço; o passeio tem, e é baixo."
     },
     "cuatrimoto-samana": {
-     "t": "Quadriciclo por Samaná",
+     "t": "Samaná de quadriciclo, da montanha à praia",
      "dur": "3 horas e meia a 7 horas",
      "sal": "Samaná",
      "x": "Montanhas, coqueirais e praias escondidas de Samaná de quadriciclo, com diversão de sobra pelo que custa."
     },
     "damajagua": {
-     "t": "27 Cachoeiras de Damajagua e buggy",
+     "t": "Damajagua: poços, tobogãs e buggy",
      "dur": "2 a 6 horas e meia",
      "sal": "Puerto Plata, Sosúa e Cabarete",
      "x": "Tobogãs feitos pelo rio, capacete, colete e ainda buggy: aventura em dobro sem pagar em dobro."
@@ -2858,31 +2858,31 @@ window.CPR = {
      "x": "Primeiro água doce, depois mar: Laguna Azul e Playa Grande em um passeio econômico."
     },
     "cabalgata-puerto-plata": {
-     "t": "Cavalgada na praia em Puerto Plata",
+     "t": "Campo e mar a cavalo em Puerto Plata",
      "dur": "4 horas",
      "sal": "Puerto Plata",
      "x": "Campo e praia a cavalo em Puerto Plata, uma das cavalgadas mais acessíveis da costa."
     },
     "surf-cabarete": {
-     "t": "Aula de surfe em Cabarete",
+     "t": "Sua primeira onda em Cabarete",
      "dur": "3 horas e meia",
      "sal": "Playa Encuentro, Cabarete",
      "x": "Sua primeira onda sem comprar nada: aula para iniciantes com prancha incluída em Playa Encuentro."
     },
     "cola-de-pato": {
-     "t": "Canionismo em Cola de Pato",
+     "t": "Cola de Pato: rapel, saltos e cânion",
      "dur": "6 horas e meia a 10 horas e meia",
      "sal": "Cabarete e Sosúa",
      "x": "Rapel, saltos e escorregadores de pedra: muita adrenalina por um preço que surpreende."
     },
     "rafting-yaque": {
-     "t": "Rafting no rio Yaque del Norte",
+     "t": "Corredeiras em Jarabacoa: rafting sem gastar demais",
      "dur": "3 horas",
      "sal": "Jarabacoa",
      "x": "Corredeiras classe III e IV no rio mais longo do país: muita aventura pelo que custa, com guia, capacete e colete."
     },
     "parapente-jarabacoa": {
-     "t": "Parapente em Jarabacoa",
+     "t": "Jarabacoa do alto, com piloto",
      "dur": "15 a 30 minutos de voo",
      "sal": "Jarabacoa",
      "x": "Voe com piloto sobre o vale de Jarabacoa e a Cordilheira Central por menos do que imagina."
