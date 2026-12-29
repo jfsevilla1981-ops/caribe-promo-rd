@@ -187,6 +187,7 @@ function route(){
   else if(h==='creditos')html=credits();
   if(!html)html=home();
   app.innerHTML=html;
+  pagoPaypal();
   if(list)results();
   langLinks();
   const ck=document.getElementById('clock');
@@ -219,6 +220,18 @@ function langMenu(){
 document.querySelectorAll('[data-t]').forEach(el=>el.textContent=u(el.dataset.t));
 document.querySelectorAll('[data-t-ph]').forEach(el=>el.placeholder=u(el.dataset.tPh));
 document.querySelectorAll('[data-t-aria]').forEach(el=>el.setAttribute('aria-label',u(el.dataset.tAria)));
+// Pago con PayPal: el botón y el cobro viven en el servidor de Top. Mientras allí esté apagado, la ficha no cambia.
+let pagoScript;
+function pagoPaypal(){
+  const f=app.querySelector('form.book');if(!f||IS_PREVIEW)return;
+  const e=E.find(x=>x.id===f.dataset.book);if(!e||!(e.p>0))return;
+  pagoScript=pagoScript||new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://topexcursionspuntacana.com/pago-paypal.js';s.async=true;s.onload=ok;s.onerror=no;document.head.append(s)});
+  pagoScript.then(()=>window.PagoPaypal&&f.isConnected&&PagoPaypal.mount({form:f,product:e.id,lang:LANG,guests:'personas',read:async()=>{
+    const v=Object.fromEntries(new FormData(f)),ref=window.CPRReservas?await CPRReservas.listo:null;
+    return{name:v.name,email:v.email,date:v.fecha,hotel:v.hotel,phone:v.telefono,referral_receipt:ref&&ref.receipt||undefined}}}))
+    // "No pagas nada ahora" deja de ser cierto cuando aparece el pago.
+    .then(on=>{if(on)f.querySelectorAll(':scope > .total, :scope > .note').forEach(n=>{n.style.display='none'})}).catch(()=>{});
+}
 langMenu();
 
 document.getElementById('fdesc').textContent=S.pie.texto;document.getElementById('fnote').textContent=S.pie.nota;
