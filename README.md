@@ -12,4 +12,4 @@ Sitio 100 % estático (HTML, JS y fotos) publicado con GitHub Pages en caribepro
 - **Páginas generadas:** las portadas, el blog, `404.html`, `sitemap.xml` y `llms.txt` salen de las plantillas de `herramientas/paginas.mjs`; no se editan a mano. Llevan el contenido completo en el HTML para que Google y los asistentes de inteligencia artificial lo lean sin ejecutar JavaScript. Tras cambiar el blog, `i18n.js` o las plantillas:
   `node herramientas/generar-idiomas.mjs && node scripts/generar-feeds.mjs blog https://caribepromord.com "Caribe Promo RD" es,en`
   Al publicar desde el panel, las portadas y `llms.txt` se regeneran solas.
-- Créditos de fotos: página `#creditos` y `FUENTES.md`.
+- Créditos de fotos: página `#creditos`.

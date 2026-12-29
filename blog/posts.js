@@ -18,7 +18,7 @@ window.BLOG_POSTS = [
 { slug:"altos-de-chavon-la-romana", fecha:"2026-12-18", cat:"cultura", img:"/img/chavon1.webp", act:"2026-12-26", min:2, destacado:true,
   es:{ t:"Altos de Chavón sin gastar de más: qué pagas y qué ves",
        r:"La excursión cuesta desde US$69. Aquí tienes cómo sacarle partido y qué confirmar antes de ir.",
-       x:`¡Hola, viajeros! Altos de Chavón parece un pueblo mediterráneo del siglo XVI, pero se construyó a partir de 1976. Está sobre el río Chavón, en La Romana, y es un plan de medio día para pasear y hacer fotos.
+       x:`¡Hola, viajeros! Altos de Chavón tiene aire de aldea europea antigua, pero empezó a construirse en 1976. Está sobre el río Chavón, en La Romana, y es un plan de medio día para pasear y hacer fotos.
 
 ## Cuánto cuesta
 La excursión sale desde US$69 por persona, dura de 3 a 4 horas y parte de hoteles de Bayahíbe, La Romana y Punta Cana. Los visitantes que no se alojan en Casa de Campo pagan entrada al complejo, así que pregunta si ya está incluida.
