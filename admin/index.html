@@ -219,7 +219,7 @@ async function commit(files,msg){
   return c.sha;
 }
 function parseData(t){const m=t.match(/window\.CPR\s*=\s*([\s\S]*?);\s*$/);if(!m)throw new Error('data.js no tiene el formato esperado');return JSON.parse(m[1])}
-const serialize=o=>'// Contenido de Caribe Promo RD. Se edita desde caribepromord.com/admin/ (panel de administración).\n// Precios en US$ por persona (0 = gratis). Fuentes de precios en FUENTES.md.\nwindow.CPR = '+JSON.stringify(o,null,1)+';\n';
+const serialize=o=>'// Contenido de Caribe Promo RD. Se edita desde caribepromord.com/admin/ (panel de administración).\n// Precios en US$ por persona (0 = gratis).\nwindow.CPR = '+JSON.stringify(o,null,1)+';\n';
 
 /* ---------- estado ---------- */
 function getP(path){return path.split('.').reduce((o,k)=>o==null?o:o[k],C)}
